@@ -1,0 +1,73 @@
+project: OOBB clamp 5x5 - 15 mm lip
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 97498d5b368e5faa8669ed1a254bbe772bc174482a69d06d017a3ac7733ea540
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_clamp_5_width_5_height_15_depth
+    name: OOBB clamp 5x5 - 15 mm lip
+    source_stls:
+    - parts/oobb_part_holder_clamp_5_width_5_height_15_depth/3dpr.stl
+    source_sha256:
+    - 71f3e5b3f5361ddd97a4f604955462b039f275cf86fd0c8193945ddd2bc9850f
+    objects:
+    - name: Fixed base
+      filament: 2
+    - name: Sliding jaw
+      filament: 2
+    - name: Retaining cover
+      filament: 1
+    - name: Knurled thumbwheel
+      filament: 3
+    - name: Thumbwheel cap
+      filament: 3
+    printed_pieces: 5
+    notes: Print flat. Leave the guide bores clear. Keep the countersinks on both
+      covers facing up.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/clamp.3mf
+template_sha256: 5f096da579916c521f2998cc3b80cc816b28a6c9532d88638efbbea986a5dd56
+slice_validation:
+- file: working.3mf
+  sha256: 97498d5b368e5faa8669ed1a254bbe772bc174482a69d06d017a3ac7733ea540
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 5
+    filament_changes: 81
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 14006130
+    warnings: ''
+    pause_after_mm: []

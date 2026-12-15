@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Keep the exact bytes recorded in the history manifest.
+parts/**/history/*/*.scad -text
+parts/**/3dpr.stl binary
+*.3mf binary
+*.blend binary
+*.mp4 binary

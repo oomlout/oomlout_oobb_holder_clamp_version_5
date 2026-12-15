@@ -1,0 +1,17 @@
+<!-- oobb-print-projects:start -->
+# OOBB adjustable clamp print projects
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+Open a 3MF in Bambu Studio and select the listed plate.
+
+## Plates by file
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | [OOBB clamp 5x5 - 15 mm lip](../../parts/oobb_part_holder_clamp_5_width_5_height_15_depth) | 5 | Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up. |
+
+[Plate details (YAML)](plates.yaml) · [Project README](../../README.md)
+<!-- oobb-print-projects:end -->

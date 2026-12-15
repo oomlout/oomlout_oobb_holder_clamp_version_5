@@ -1,0 +1,352 @@
+{
+  "3dpr_1.scad": {
+    "note": "First three separate part recipes collected on one sheet for review. The original M6 side cutter left coincident nut-slot faces. Historical geometry only.",
+    "origin": "Reconstructed",
+    "sha256": "92790d5416bf7a8e06a67f1294a5f1ac0ee3af6b1218e1fc259cc40fd2633044",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "346e286b9599ce0f14083691eef565c8e38a866a6dfabee489144c3c0df4b544"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "990f9504064638dab852d5fbdd45cf1f27b60e89656ebc7d97052836479fae49"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Replaced the underside entry with a 10.4 mm slot and increased circle resolution from 50 to 96.",
+    "origin": "Reconstructed",
+    "sha256": "8d2563f7f95488d88130dd7077531251cd76351d3ef6e996471b2bdbf77461af",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "f5825f8504cd169588fbd4c6c938042eca0de7814ff644ec519678c1dc11c24e"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "ad685327ad0919d9d47bbf28af40280e746454191349caab2dd403ad408b1646"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Recovered the three saved SCAD exports after switching to OOBB hole arrays. Only their placement was reconstructed.",
+    "origin": "Recovered pieces",
+    "sha256": "df1512eb83a5b06e5ad307a404b202abc48999c41774ac389a3b76dbedba37cb",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "b712f750ccb4f1eff98e8a7843285fe59456cafe8b7e12edcffd5637746b2fcc"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "c76408d953227f957db7b3330aed651abb442d7b965862b5bc017534292fd60e"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Consolidated the fixed body, sliding body and cover under one 5 by 5 ID. Replayed the 8 mm print spacing and combined boolean operation.",
+    "origin": "Reconstructed",
+    "sha256": "c2532dd5cf9bfee9ad8395cea8db16133de1a2c249ae2987b267acd45f62207a",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "72f0e7dd7068daf53db3acc5e2875ff92d5bd50aa12d4605deee84d74e995c0f"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "3f0b48b20c8449f99c7b972ae414de248b892a6feb10d92013b6df20d98864a3"
+    }
+  },
+  "3dpr_5.scad": {
+    "note": "Five pieces. Added rounded catches, full base grid, ten side-fed slider nuts, 35 mm deck, recessed cover, jam nut pair and capped thumbwheel. This first slot design produced degenerate faces.",
+    "origin": "Reconstructed",
+    "sha256": "dc7f9ac7614b0af8b5bfef93c62e21b661500aafb3a397b10998612072192865",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "9e3d789008a2b70f7d7658c3c145c2df5d11274874714681a98359bab912e43b"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "c92a1437d01cfea7683fddc694c32966ba013e852014ed7b4601867f56bb5b37"
+    }
+  },
+  "3dpr_6.scad": {
+    "note": "Extended the ten loading cuts by 0.4 mm and relieved each face by 0.05 mm. The five solids passed mesh checks and Bambu Studio slicing.",
+    "origin": "Saved export",
+    "sha256": "47ff2bd19f7558b2eefd899f034532d1ff1df3445c0d1cd0519eb2771238a16f",
+    "captured_utc": "2026-12-15T10:22:30+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "438d0ac0a4cccd1e5e0ca97166c5908327df3af600fc46279db3039bf7c3e9b3"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "dcf3fbfd698b59a1ce40b1bbda045a22908e92fe90737520bba9503b5dacba9e"
+    }
+  },
+  "3dpr_7.scad": {
+    "note": "Squared the mating edges on the deck, raised lip and cover. Kept 7 mm plan corners and 1.5 mm edge rounds on exposed surfaces.",
+    "origin": "Generated",
+    "sha256": "76efd71da629df24e590351a0c67a906b5b800824afae7004d5958fff3b6239c",
+    "captured_utc": "2026-12-15T10:22:44+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "b5fcaa0c35dc937cb0f0501192118ceea1b9adbcf6d0d6ff93d2bb54bae75439"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "99041a7a70f0189e290286ba27ca8e79bc547768e23a68f9afdc05842b2ef73c"
+    }
+  },
+  "3dpr_8.scad": {
+    "note": "Moved the five edge-loading M6 nut pockets into the raised slider lip. Kept the five inner holes blind and plain.",
+    "origin": "Generated",
+    "sha256": "6b4069737de42b3ec0b939472efd30976ee01e369b918a02bffb6ec04d3d662d",
+    "captured_utc": "2026-12-15T10:23:01+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "21b7c48a3bc3ef1ff2e5507b8dd46312c9796c30188fb4a9d7d0988747b9a1e1"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "f96c0fe3a5547b24d8dafcddf4c726536ac64e14e96216d7af3f83a4569d199d"
+    }
+  },
+  "3dpr_9.scad": {
+    "note": "Replaced both overhead hooks with 12 mm returns in plan at the right ends. Left the top and left side open.",
+    "origin": "Generated",
+    "sha256": "c793499f020ff42829b1da616cc37a2b055ca2f08d35b2c41679212bc8ac88cf",
+    "captured_utc": "2026-12-15T10:24:02+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "88d46f1cc66fda5b64dc1544ce277528d419d60207f5637e929f502a34686ad4"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "3bdb9f7bfe84b2814f9f5a5382af6f03063d134c614cffed89550a4a2b1be398"
+    }
+  },
+  "3dpr_10.scad": {
+    "note": "Restored the 18 mm deck and 9 mm shaft centreline. Stopped plain M6 holes at Z14.25 and left extra material above the round double-nut recess.",
+    "origin": "Generated",
+    "sha256": "6fea5d35a220d2244b9a1401e8c379c0767295df70d5b18d08db0ee14a414870",
+    "captured_utc": "2026-12-15T10:24:12+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "92e4c3a5e52c3f0752f62937eab122e575911c2773c7dec1972ef68753800939"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "06a8b61ee92e2cf7c2e4e8d68de8e3afb5ce2bae257f9663d1178cfa1cfbe5b9"
+    }
+  },
+  "3dpr_11.scad": {
+    "note": "Removed the inset. The guide retaining plate now fits over the flat outside end, under the raised lip. Kept the covered slider 29 mm long.",
+    "origin": "Generated",
+    "sha256": "73970e30449d6704251c0a7b6db80e446e45f76dab1b1dd54b75e931d0674714",
+    "captured_utc": "2026-12-15T10:24:27+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "b838068037f279dcf30429701f48fff911a37289565f4600f4f8e1842bfdaf97"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "d1f9a024fa257cde7c528efcda30dd3579063a9c93a10805b038adecf0e89276"
+    }
+  },
+  "3dpr_12.scad": {
+    "note": "Added two split snap pins and stepped sockets at the end. Reversed the retainer print orientation to put the pins upright and the four countersinks against the bed.",
+    "origin": "Generated",
+    "sha256": "2d4cf7fa9d4786bae3163cc6bc48b9128a32c6d906af68439ec064a9b9da6101",
+    "captured_utc": "2026-12-15T10:24:51+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "16c9eca058221e184e88f5338a7b904280dc79a24183207037f2674489b4b7a3"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "12f7a3619cc3f5f5350b4de123f630ab25a839fdc884158de1d2bba77988efe2"
+    }
+  },
+  "3dpr_13.scad": {
+    "note": "Limited the overlap between the rounded return and the lip to avoid duplicate triangles at the right corner.",
+    "origin": "Generated",
+    "sha256": "ccc8e3a99ef189b07445cd1d8f9913e3512193b59cab4c3502d7f16b742200ce",
+    "captured_utc": "2026-12-15T10:25:21+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "6cd7a6d4888c028feadc9d7d634fd92a3e07a033e917ce5b7dc9c69a84538c6f"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "a5d50f0b3a8e48d6c43855d8020053db4c167afb55ff7c564777303998ac48df"
+    }
+  },
+  "3dpr_14.scad": {
+    "note": "Extended the overlapping length to 13 mm so the return has full support beside the corner hole. Kept the outer radii 2 mm apart.",
+    "origin": "Generated",
+    "sha256": "1f5937548ca7af13aaf0b85c3aac7c9488594f9ae919c6e85b1390f7f9bc6e19",
+    "captured_utc": "2026-12-15T10:25:28+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "fbf81b477187172693f6a8173c3b3ff6b1f021cc57fc72949a4d8bb06cc667bd"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "8a0f4e26c44f940635eff82772bf83a7d5cfd238965374c29d3c30b73c0132ff"
+    }
+  },
+  "3dpr_15.scad": {
+    "note": "Moved the retaining screws to X plus and minus 31.5 mm on the centreline so both drivers clear the thumbwheel. The split pins retain the centre.",
+    "origin": "Generated",
+    "sha256": "622b203f5ac69fd8cef5712433da489e278a7694f99bead263e8c8e3da2e7955",
+    "captured_utc": "2026-12-15T10:26:50+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "0c57cfaa9ce7f2d46d8a4d33bf63946f464db30019892497f4f21271e2c7ed26"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "05a77f59e508b4ce3524b7a1772adeee5d30f2f4360beb7a42fa97b6c9972056"
+    }
+  },
+  "3dpr_16.scad": {
+    "note": "Removed the M3 holes that cut into either raised leg of the fixed jaw. Preserved the M6 pattern and the M3 holes on the exposed deck.",
+    "origin": "Generated",
+    "sha256": "4490697844f3d159cbf2b9d4b69bea2515e8a325aa52c46e02c4797d0bc28003",
+    "captured_utc": "2026-12-15T10:34:05+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "fc8b69ec39e83ec62050e56873c498ddf4bba0127fc20c6e1079720fe911ff8a"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "3b50ef9b1d8aa7757f9a4c0089f730fbe7e455cf8b61139b3136a60e89cb225d"
+    }
+  },
+  "3dpr_17.scad": {
+    "note": "Removed the snap pins and sockets. The retainer now prints flat with its two M3 countersinks up.",
+    "origin": "Generated",
+    "sha256": "7d47b82dc12fc50ea185270dfe928b7cc661a805455530419150b3f83966da2c",
+    "captured_utc": "2026-12-15T10:34:15+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "9c484606fbc4a87edc24511ee811b0e3f15328e51f96e9deddb1c0b86164488d"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "28a4fe1cbd2905e61fb64dbf938eb85e45a0da52d9323c82e9edda6a97e03003"
+    }
+  },
+  "3dpr_18.scad": {
+    "note": "Added two narrow M3 nut slots accessed from the left and right sides. The retainer now takes M3 by 20 mm countersunk screws.",
+    "origin": "Generated",
+    "sha256": "d4731ad893d73dc056387bad2e016279d1d12dc434328d63d49e8b519868315e",
+    "captured_utc": "2026-12-15T10:34:31+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "dda5aa1161c170f7188fde2bcaf6e9a2431c992380eb7b69722cd83fb596fc79"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "a4d0bf7e6d364b6a436096bd31d96d399a72a9634ff16f56d267d4be30c42ea5"
+    }
+  },
+  "3dpr_19.scad": {
+    "note": "Cut the end cover and slider from one continuous rounded outline. Their joining faces are flat and the 7 mm ends flow across the seam.",
+    "origin": "Generated",
+    "sha256": "d358c098544c5a19b75fb7d9ccca8c283ff97d08fada06db6d52610277939a21",
+    "captured_utc": "2026-12-15T10:34:57+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "2c7b64d41690bf55a83e798c9644daedea6a0a14dbfe4f199a202e21f3639333"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "2ad20d6feef42b5d2421fa5e2d33b1352ab980c93e2cb9ae6fdd160f289893ac"
+    }
+  },
+  "3dpr_20.scad": {
+    "note": "Rounded exposed deck edges by 1.5 mm. Extended both uprights down through the round so the deck still meets each jaw at 90 degrees.",
+    "origin": "Generated",
+    "sha256": "531903d75a533d9b56c33bf3944a29f763ad14555778135b5b80eef2b371e67b",
+    "captured_utc": "2026-12-15T10:35:06+00:00",
+    "assembly": {
+      "origin": "Reconstructed",
+      "sha256": "ebbc7265a111649576b8b2161a683241d865d07587fe4bb9b37f7ed6a09e2349"
+    },
+    "exploded": {
+      "origin": "Reconstructed",
+      "sha256": "cd36f14b6a05fb561a4f8e02849488ea935ca4a7bef473b496e0763bab3a9339"
+    }
+  },
+  "3dpr_21.scad": {
+    "note": "Added a concave R7 seat inside each right-hand return. Extended the return to 14 mm to meet the outer R7 end tangentially.",
+    "origin": "Generated",
+    "sha256": "a6dfe3086a95ceb0ef388a816311637f9d5a24687c29bcbb147de8d651ce4cc0",
+    "captured_utc": "2026-12-15T10:41:51+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "be3993b2a99de696db61e7f24fdf42ec88388992a7d37d73b9c9c9de5483309b"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "e529bb5e86ca65acafca17ebd2607fcdb8b1833b05571ca8932e7addc2a7c729"
+    }
+  },
+  "3dpr_22.scad": {
+    "note": "Removed all five unused blind holes from the slider deck. Only the raised row has M6 holes and side-loading nut pockets.",
+    "origin": "Generated",
+    "sha256": "1e7e0a409d391fd8cc4a3a1a38e24b3cbff778bb64dee556c84939ac534f2a0e",
+    "captured_utc": "2026-12-15T10:42:12+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "f3c7f9ad93e873a8eef792887f6010955c2e00c2d95b8e075eebc59ea4185d09"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "feaa57effa64143c42cee29424cd204ae3bd539310ba22dd95a565176a941d40"
+    }
+  },
+  "3dpr_23.scad": {
+    "note": "Matched the cap to the 32 mm wheel and lined up all 40 rounded knurl grooves across the joint.",
+    "origin": "Generated",
+    "sha256": "5c45882c7f9fbe139119d9a72a612cc5c5ccaacdf15ebaab8f2918582d1a8031",
+    "captured_utc": "2026-12-15T10:42:27+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "00f8a33b7f7954ba14e3b1aca9f8a544649ba11b3d96b1ddf28a884a0b91279b"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f6c84bcadee28ce77666de96ae4080dcef32ec458c708b8736456156fa4c5e28"
+    }
+  },
+  "3dpr_24.scad": {
+    "note": "Rolled the exposed cap rim to R1.5. Kept the mating face flat and left the two countersunk screw seats clear.",
+    "origin": "Generated",
+    "sha256": "c0309a76246c5c79027fe44317c6c7bbbea099619ba21b8805d2ce8f653fa0a2",
+    "captured_utc": "2026-12-15T10:42:35+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "a46f368cdbec587da10691176961b519345ca4487ab5ad1fcd902199a16adb55"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "4284a9bb2216a4cf89ff0ffafed3f289dfa74661c5db73749d41e0491cf05e20"
+    }
+  },
+  "3dpr_25.scad": {
+    "note": "Changed the thumbwheel and cap to OOBB yellow in the print project, previews and assembly. The retainer stays black.",
+    "origin": "Generated",
+    "sha256": "2e5a109da3e6a9271ef5fa2714bf3494c1a39ce293c73fe87865da3a71471766",
+    "captured_utc": "2026-12-15T10:48:06+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "3206b636fabed6598cf729b1f96bf3de70ec19e218761ac88c9355b3b3adbe26"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "d19ef8ca3ce645fa1144c7c298184b86428e091a5f3557e94f5b3965cc60c862"
+    }
+  }
+}

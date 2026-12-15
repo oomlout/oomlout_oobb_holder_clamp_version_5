@@ -1,0 +1,532 @@
+axis: 9
+bip_39_2_word_array:
+- pyramid
+- cream
+bip_39_2_word_no_space: pyramidcream
+bip_39_2_word_space: pyramid cream
+bip_39_2_word_underscore: pyramid_cream
+bip_39_3_word_array:
+- pyramid
+- cream
+- food
+bip_39_3_word_no_space: pyramidcreamfood
+bip_39_3_word_space: pyramid cream food
+bip_39_3_word_underscore: pyramid_cream_food
+bip_39_full_array:
+- pyramid
+- cream
+- food
+- whip
+- dizzy
+- patient
+- budget
+- impose
+- rice
+- fish
+- industry
+- stage
+bip_39_full_no_space: pyramidcreamfoodwhipdizzypatientbudgetimposericefishindustrystage
+bip_39_full_space: pyramid cream food whip dizzy patient budget impose rice fish industry
+  stage
+bip_39_full_underscore: pyramid_cream_food_whip_dizzy_patient_budget_impose_rice_fish_industry_stage
+blind_floor: 14.25
+corner: 7
+cover: 3
+cover_height: 18
+cover_width: 74
+deck: 18
+depth: 15
+development_note: ''
+directory: parts/oobb_part_holder_clamp_5_width_5_height_15_depth
+document_oobb_development: true
+drive_length: 80
+drive_seat: 11.2
+edge: 1.5
+fit: 0.25
+guide_length: 65
+guide_seat: 4.3
+guide_x: 22.5
+height: 5
+id: oobb_part_holder_clamp_5_width_5_height_15_depth
+id_no_class: oobb_part_holder_clamp_5_width_5_height_15_depth
+id_no_size: oobb_part_holder_clamp_5_width_5_height_15_depth
+id_no_type: oobb_part_holder_clamp_5_width_5_height_15_depth
+id_oobb: oobb_part_holder_clamp_5_width_5_height_15_depth
+inside_radius: 7
+kwargs:
+  axis: 9
+  blind_floor: 14.25
+  corner: 7
+  cover: 3
+  cover_height: 18
+  cover_width: 74
+  deck: 18
+  depth: 15
+  development_note: ''
+  document_oobb_development: true
+  drive_length: 80
+  drive_seat: 11.2
+  edge: 1.5
+  filter: ''
+  fit: 0.25
+  guide_length: 65
+  guide_seat: 4.3
+  guide_x: 22.5
+  height: 5
+  inside_radius: 7
+  lip: 15
+  modes:
+  - 3dpr
+  - 'true'
+  moving_rows: 2
+  navigation: false
+  nut_length: 5.5
+  nut_wall: 3
+  oomp_mode: project
+  oomp_run: true
+  overwrite: true
+  pieces:
+  - height: 3
+    label: Fixed base
+    role: base
+    slot: 2
+    y: 0
+  - height: 2
+    label: Sliding jaw
+    role: slider
+    slot: 2
+    y: -44.5
+  - height: 1.2666666666666666
+    label: Retaining cover
+    role: cover
+    slot: 1
+    y: -76.0
+  - height: 2
+    label: Knurled thumbwheel
+    role: wheel
+    slot: 3
+    x: -20.0
+    y: -109.0
+  - height: 2
+    label: Thumbwheel cap
+    role: cap
+    slot: 3
+    x: 20.0
+    y: -109.0
+  return_length: 14
+  return_width: 15
+  screw_length: 20
+  screw_seat: 15.5
+  screw_x:
+  - -31
+  - 31
+  screw_z:
+  - 0
+  slot_offset: 4.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: clamp
+  taxonomy_5: 5_width
+  taxonomy_6: 5_height
+  taxonomy_7: 15_depth
+  typ: all
+  wheel_depth: 13
+  wheel_head: 4.4
+  wheel_radius: 16
+  wheel_screw_length: 12
+  wheel_screw_x: 10.5
+  wheel_standoff: 1.4
+  width: 5
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
+lip: 15
+md5: af065d6b7d34034207638fb92af5ccea
+md5_10: af065d6b7d
+md5_10_upper: AF065D6B7D
+md5_5: af065
+md5_5_upper: AF065
+md5_6: af065d
+md5_6_alpha: 6tun1
+md5_6_alpha_upper: 6TUN1
+md5_6_upper: AF065D
+moving_rows: 2
+name: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+name_no_class: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+name_no_size: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+name_no_type: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+name_proper: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+name_space: oobb part holder clamp 5 width 5 height 15 depth
+name_upper: OOBB PART HOLDER CLAMP 5 WIDTH 5 HEIGHT 15 DEPTH
+nut_length: 5.5
+nut_wall: 3
+oobb_details:
+  axis: 9
+  blind_floor: 14.25
+  corner: 7
+  cover: 3
+  cover_height: 18
+  cover_width: 74
+  deck: 18
+  depth: 15
+  development_note: ''
+  document_oobb_development: true
+  drive_length: 80
+  drive_seat: 11.2
+  edge: 1.5
+  fit: 0.25
+  guide_length: 65
+  guide_seat: 4.3
+  guide_x: 22.5
+  height: 5
+  inside_radius: 7
+  lip: 15
+  moving_rows: 2
+  nut_length: 5.5
+  nut_wall: 3
+  oobb_type: clamp
+  pieces: &id004
+  - height: 3
+    label: Fixed base
+    role: base
+    slot: 2
+    y: 0
+  - height: 2
+    label: Sliding jaw
+    role: slider
+    slot: 2
+    y: -44.5
+  - height: 1.2666666666666666
+    label: Retaining cover
+    role: cover
+    slot: 1
+    y: -76.0
+  - height: 2
+    label: Knurled thumbwheel
+    role: wheel
+    slot: 3
+    x: -20.0
+    y: -109.0
+  - height: 2
+    label: Thumbwheel cap
+    role: cap
+    slot: 3
+    x: 20.0
+    y: -109.0
+  return_length: 14
+  return_width: 15
+  run_scad: true
+  run_solidcraft: false
+  screw_length: 20
+  screw_seat: 15.5
+  screw_x: &id005
+  - -31
+  - 31
+  screw_z: &id006
+  - 0
+  slot_offset: 4.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: clamp
+  taxonomy_5: 5_width
+  taxonomy_6: 5_height
+  taxonomy_7: 15_depth
+  wheel_depth: 13
+  wheel_head: 4.4
+  wheel_radius: 16
+  wheel_screw_length: 12
+  wheel_screw_x: 10.5
+  wheel_standoff: 1.4
+  width: 5
+oobb_name: clamp
+oobb_type: clamp
+oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      axis: 9
+      blind_floor: 14.25
+      corner: 7
+      cover: 3
+      cover_height: 18
+      cover_width: 74
+      deck: 18
+      depth: 15
+      development_note: ''
+      directory: parts\oobb_part_holder_clamp_5_width_5_height_15_depth
+      document_oobb_development: true
+      drive_length: 80
+      drive_seat: 11.2
+      edge: 1.5
+      fit: 0.25
+      guide_length: 65
+      guide_seat: 4.3
+      guide_x: 22.5
+      height: 5
+      inside_radius: 7
+      lip: 15
+      moving_rows: 2
+      name: oobb_part_holder_clamp_5_width_5_height_15_depth
+      name_proper: Oobb Part Holder Clamp 5 Width 5 Height 15 Depth
+      name_space: oobb part holder clamp 5 width 5 height 15 depth
+      name_upper: OOBB PART HOLDER CLAMP 5 WIDTH 5 HEIGHT 15 DEPTH
+      nut_length: 5.5
+      nut_wall: 3
+      oobb_details:
+        axis: 9
+        blind_floor: 14.25
+        corner: 7
+        cover: 3
+        cover_height: 18
+        cover_width: 74
+        deck: 18
+        depth: 15
+        development_note: ''
+        document_oobb_development: true
+        drive_length: 80
+        drive_seat: 11.2
+        edge: 1.5
+        fit: 0.25
+        guide_length: 65
+        guide_seat: 4.3
+        guide_x: 22.5
+        height: 5
+        inside_radius: 7
+        lip: 15
+        moving_rows: 2
+        nut_length: 5.5
+        nut_wall: 3
+        oobb_type: clamp
+        pieces: &id001
+        - height: 3
+          label: Fixed base
+          role: base
+          slot: 2
+          y: 0
+        - height: 2
+          label: Sliding jaw
+          role: slider
+          slot: 2
+          y: -44.5
+        - height: 1.2666666666666666
+          label: Retaining cover
+          role: cover
+          slot: 1
+          y: -76.0
+        - height: 2
+          label: Knurled thumbwheel
+          role: wheel
+          slot: 3
+          x: -20.0
+          y: -109.0
+        - height: 2
+          label: Thumbwheel cap
+          role: cap
+          slot: 3
+          x: 20.0
+          y: -109.0
+        return_length: 14
+        return_width: 15
+        run_scad: true
+        run_solidcraft: false
+        screw_length: 20
+        screw_seat: 15.5
+        screw_x: &id002
+        - -31
+        - 31
+        screw_z: &id003
+        - 0
+        slot_offset: 4.5
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: holder
+        taxonomy_4: clamp
+        taxonomy_5: 5_width
+        taxonomy_6: 5_height
+        taxonomy_7: 15_depth
+        wheel_depth: 13
+        wheel_head: 4.4
+        wheel_radius: 16
+        wheel_screw_length: 12
+        wheel_screw_x: 10.5
+        wheel_standoff: 1.4
+        width: 5
+      oobb_type: clamp
+      pieces: *id001
+      return_length: 14
+      return_width: 15
+      run_scad: true
+      run_solidcraft: false
+      screw_length: 20
+      screw_seat: 15.5
+      screw_x: *id002
+      screw_z: *id003
+      slot_offset: 4.5
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: holder
+      taxonomy_4: clamp
+      taxonomy_5: 5_width
+      taxonomy_6: 5_height
+      taxonomy_7: 15_depth
+      taxonomy_8: ''
+      taxonomy_9: ''
+      url_chat: ''
+      wheel_depth: 13
+      wheel_head: 4.4
+      wheel_radius: 16
+      wheel_screw_length: 12
+      wheel_screw_x: 10.5
+      wheel_standoff: 1.4
+      width: 5
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_holder_clamp_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.pdf
+  retries_until_complete: 0
+oomp_key: oomp_oobb_part_holder_clamp_5_width_5_height_15_depth
+pieces: *id004
+project_name: C:\gh\oomlout_oobb_holder_clamp_version_5
+return_length: 14
+return_width: 15
+run_scad: true
+run_solidcraft: false
+screw_length: 20
+screw_seat: 15.5
+screw_x: *id005
+screw_z: *id006
+slot_offset: 4.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: holder
+taxonomy_3_capital: Holder
+taxonomy_3_first_letter: h
+taxonomy_3_first_letter_upper: H
+taxonomy_3_length_1: h
+taxonomy_3_length_2: ho
+taxonomy_3_length_3: hol
+taxonomy_3_length_4: hold
+taxonomy_3_length_5: holde
+taxonomy_3_upper: HOLDER
+taxonomy_3_upper_length_1: H
+taxonomy_3_upper_length_2: HO
+taxonomy_3_upper_length_3: HOL
+taxonomy_3_upper_length_4: HOLD
+taxonomy_3_upper_length_5: HOLDE
+taxonomy_4: clamp
+taxonomy_4_capital: Clamp
+taxonomy_4_first_letter: c
+taxonomy_4_first_letter_upper: C
+taxonomy_4_length_1: c
+taxonomy_4_length_2: cl
+taxonomy_4_length_3: cla
+taxonomy_4_length_4: clam
+taxonomy_4_length_5: clamp
+taxonomy_4_upper: CLAMP
+taxonomy_4_upper_length_1: C
+taxonomy_4_upper_length_2: CL
+taxonomy_4_upper_length_3: CLA
+taxonomy_4_upper_length_4: CLAM
+taxonomy_4_upper_length_5: CLAMP
+taxonomy_5: 5_width
+taxonomy_5_capital: 5 Width
+taxonomy_5_first_letter: '5'
+taxonomy_5_first_letter_upper: '5'
+taxonomy_5_length_1: '5'
+taxonomy_5_length_2: '5_'
+taxonomy_5_length_3: 5_w
+taxonomy_5_length_4: 5_wi
+taxonomy_5_length_5: 5_wid
+taxonomy_5_upper: 5_WIDTH
+taxonomy_5_upper_length_1: '5'
+taxonomy_5_upper_length_2: '5_'
+taxonomy_5_upper_length_3: 5_W
+taxonomy_5_upper_length_4: 5_WI
+taxonomy_5_upper_length_5: 5_WID
+taxonomy_6: 5_height
+taxonomy_6_capital: 5 Height
+taxonomy_6_first_letter: '5'
+taxonomy_6_first_letter_upper: '5'
+taxonomy_6_length_1: '5'
+taxonomy_6_length_2: '5_'
+taxonomy_6_length_3: 5_h
+taxonomy_6_length_4: 5_he
+taxonomy_6_length_5: 5_hei
+taxonomy_6_upper: 5_HEIGHT
+taxonomy_6_upper_length_1: '5'
+taxonomy_6_upper_length_2: '5_'
+taxonomy_6_upper_length_3: 5_H
+taxonomy_6_upper_length_4: 5_HE
+taxonomy_6_upper_length_5: 5_HEI
+taxonomy_7: 15_depth
+taxonomy_7_capital: 15 Depth
+taxonomy_7_first_letter: '1'
+taxonomy_7_first_letter_upper: '1'
+taxonomy_7_length_1: '1'
+taxonomy_7_length_2: '15'
+taxonomy_7_length_3: '15_'
+taxonomy_7_length_4: 15_d
+taxonomy_7_length_5: 15_de
+taxonomy_7_upper: 15_DEPTH
+taxonomy_7_upper_length_1: '1'
+taxonomy_7_upper_length_2: '15'
+taxonomy_7_upper_length_3: '15_'
+taxonomy_7_upper_length_4: 15_D
+taxonomy_7_upper_length_5: 15_DE
+taxonomy_8: ''
+taxonomy_9: ''
+url_chat: ''
+wheel_depth: 13
+wheel_head: 4.4
+wheel_radius: 16
+wheel_screw_length: 12
+wheel_screw_x: 10.5
+wheel_standoff: 1.4
+width: 5

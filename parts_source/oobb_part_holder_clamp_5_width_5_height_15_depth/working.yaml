@@ -1,0 +1,135 @@
+axis: 9
+blind_floor: 14.25
+corner: 7
+cover: 3
+cover_height: 18
+cover_width: 74
+deck: 18
+depth: 15
+development_note: ''
+document_oobb_development: true
+drive_length: 80
+drive_seat: 11.2
+edge: 1.5
+fit: 0.25
+guide_length: 65
+guide_seat: 4.3
+guide_x: 22.5
+height: 5
+inside_radius: 7
+lip: 15
+moving_rows: 2
+nut_length: 5.5
+nut_wall: 3
+oobb_details:
+  axis: 9
+  blind_floor: 14.25
+  corner: 7
+  cover: 3
+  cover_height: 18
+  cover_width: 74
+  deck: 18
+  depth: 15
+  development_note: ''
+  document_oobb_development: true
+  drive_length: 80
+  drive_seat: 11.2
+  edge: 1.5
+  fit: 0.25
+  guide_length: 65
+  guide_seat: 4.3
+  guide_x: 22.5
+  height: 5
+  inside_radius: 7
+  lip: 15
+  moving_rows: 2
+  nut_length: 5.5
+  nut_wall: 3
+  oobb_type: clamp
+  pieces: &id001
+  - height: 3
+    label: Fixed base
+    role: base
+    slot: 2
+    y: 0
+  - height: 2
+    label: Sliding jaw
+    role: slider
+    slot: 2
+    y: -44.5
+  - height: 1.2666666666666666
+    label: Retaining cover
+    role: cover
+    slot: 1
+    y: -76.0
+  - height: 2
+    label: Knurled thumbwheel
+    role: wheel
+    slot: 3
+    x: -20.0
+    y: -109.0
+  - height: 2
+    label: Thumbwheel cap
+    role: cap
+    slot: 3
+    x: 20.0
+    y: -109.0
+  return_length: 14
+  return_width: 15
+  run_scad: true
+  run_solidcraft: false
+  screw_length: 20
+  screw_seat: 15.5
+  screw_x: &id002
+  - -31
+  - 31
+  screw_z: &id003
+  - 0
+  slot_offset: 4.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: clamp
+  taxonomy_5: 5_width
+  taxonomy_6: 5_height
+  taxonomy_7: 15_depth
+  wheel_depth: 13
+  wheel_head: 4.4
+  wheel_radius: 16
+  wheel_screw_length: 12
+  wheel_screw_x: 10.5
+  wheel_standoff: 1.4
+  width: 5
+oobb_type: clamp
+pieces: *id001
+return_length: 14
+return_width: 15
+run_scad: true
+run_solidcraft: false
+screw_length: 20
+screw_seat: 15.5
+screw_x: *id002
+screw_z: *id003
+slot_offset: 4.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: clamp
+taxonomy_5: 5_width
+taxonomy_6: 5_height
+taxonomy_7: 15_depth
+taxonomy_8: ''
+taxonomy_9: ''
+wheel_depth: 13
+wheel_head: 4.4
+wheel_radius: 16
+wheel_screw_length: 12
+wheel_screw_x: 10.5
+wheel_standoff: 1.4
+width: 5

@@ -1,0 +1,8 @@
+/stl/
+/png/
+/source_files/frames/
+*.log
+__pycache__/
+*.new.mp4
+*.blend1
+/source_files/animation.lock

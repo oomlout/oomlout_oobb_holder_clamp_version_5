@@ -1,0 +1,162 @@
+{
+  "title": "OOBB clamp",
+  "revisions": {
+    "1": {
+      "title": "OOBB adjustable clamp",
+      "text": "Two guides steady the jaw. One screw sets the width.",
+      "split_y": -60,
+      "view": "assembled"
+    },
+    "2": {
+      "title": "Nut access",
+      "text": "A wider slot lets the fixed M6 nut slide in underneath.",
+      "split_y": -60,
+      "view": "assembled"
+    },
+    "3": {
+      "title": "Mounting grid",
+      "text": "OOBB arrays now place the mounting holes.",
+      "split_y": -60,
+      "view": "3dpr"
+    },
+    "4": {
+      "title": "One print layout",
+      "text": "All three parts share one print plate.",
+      "split_y": -60,
+      "view": "3dpr"
+    },
+    "5": {
+      "title": "Five pieces",
+      "text": "A knurled wheel and its cap join the rounded jaws.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "6": {
+      "title": "Slot clearance",
+      "text": "Extra clearance keeps the nut slots free of overlapping faces.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "7": {
+      "title": "Square joints",
+      "text": "The jaws meet the deck at 90 degrees.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "8": {
+      "title": "Five nut seats",
+      "text": "Only the raised row takes nuts.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "9": {
+      "title": "Right-hand stops",
+      "text": "Both catches wrap around the right end. The left stays open.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "10": {
+      "title": "Slimmer deck",
+      "text": "The deck drops to 18 mm. The lips stay 15 mm high.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "11": {
+      "title": "External cover",
+      "text": "An external plate holds the guide heads in place.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "12": {
+      "title": "Snap pins",
+      "text": "Two split pins locate the cover before fastening.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "13": {
+      "title": "Corner overlap",
+      "text": "A shorter overlap removes duplicate faces at the corner.",
+      "split_y": -65,
+      "view": "3dpr"
+    },
+    "14": {
+      "title": "Supported corner",
+      "text": "The longer joint supports the last hole on the right.",
+      "split_y": -65,
+      "view": "3dpr"
+    },
+    "15": {
+      "title": "Tool clearance",
+      "text": "Both cover screws stay accessible with the wheel fitted.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "16": {
+      "title": "Solid jaw faces",
+      "text": "The M3 grid stops short of the raised jaws.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "17": {
+      "title": "A flat cover",
+      "text": "The snap pins go. Both covers print countersinks up.",
+      "split_y": -65,
+      "view": "3dpr"
+    },
+    "18": {
+      "title": "Side entry",
+      "text": "Two M3 nuts slide in from the sides.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "19": {
+      "title": "One outline",
+      "text": "A continuous 7 mm corner runs across the seam.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "20": {
+      "title": "Rounded outer edges",
+      "text": "The 1.5 mm rounding stops at each joint.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "21": {
+      "title": "A corner that fits",
+      "text": "The inside radius matches the 7 mm plate corners.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "22": {
+      "title": "A clear deck",
+      "text": "Only the five holes in the raised lip remain.",
+      "split_y": -65,
+      "view": "3dpr"
+    },
+    "23": {
+      "title": "Matching knurls",
+      "text": "All 40 grooves line up across the wheel and cap.",
+      "split_y": -65,
+      "view": "exploded"
+    },
+    "24": {
+      "title": "Rounded rim",
+      "text": "A 1.5 mm radius softens the cap rim.",
+      "split_y": -65,
+      "view": "assembled"
+    },
+    "25": {
+      "title": "Thumbwheel and cap",
+      "text": "The wheel and cap turn together. The black retainer stays fixed.",
+      "split_y": -65,
+      "yellow_y": -90,
+      "view": "assembled"
+    }
+  },
+  "clamp": true,
+  "camera": [
+    28,
+    53
+  ],
+  "span_mm": 248
+}
