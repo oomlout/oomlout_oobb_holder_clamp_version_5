@@ -92,7 +92,7 @@ def build_desk(scene, floor, source, film):
     back = cy + uv_height/2
     pencil_dir = Vector((cos(.18),sin(.18),0))
     def section(name,start,end,r1,r2,mat,sides=6):
-        loc = Vector((-.052,back+.032,.00155))+pencil_dir*((start+end)*.0005/scale)
+        loc = Vector((-.048,back+.024,.00155))+pencil_dir*((start+end)*.0005/scale)
         bpy.ops.mesh.primitive_cone_add(vertices=sides,radius1=.001*r1,radius2=.001*r2,
                                         depth=(end-start)*.001/scale,location=loc)
         obj = bpy.context.object

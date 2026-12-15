@@ -1,0 +1,1554 @@
+{
+  "configuration_title": "5 \u00d7 5 adjustable clamp",
+  "style": {
+    "border": "000000",
+    "border_radius_mm": 3,
+    "border_width_pt": 3,
+    "component_border_width_pt": 1.1,
+    "columns": 2,
+    "rows": 2,
+    "font_body_pt": 7,
+    "font_code_pt": 6.4,
+    "font_url_prefix_pt": 4.8,
+    "gutter_mm": 4,
+    "margin_mm": 6,
+    "page_mm": [
+      297,
+      210
+    ],
+    "quantity_pt": 5.8,
+    "quantity_shift_mm": 1,
+    "thumbnail_height_mm": 8.5
+  },
+  "book": {
+    "cover_title": "5 \u00d7 5 adjustable clamp",
+    "cover_subtitle": "OOBB / 15 mm lips / M6 adjustment",
+    "project_name": "oomlout_oobb_holder_clamp_version_5",
+    "project_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5",
+    "logo_svg": "source_file/assembly/oomlout-LOGO-unshaded-vector.svg",
+    "logo_symbol_subpaths": 3,
+    "details_title": "Print and assembly",
+    "details": [
+      "Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm of smooth shank measured from under the head. Deburr the cut ends.",
+      "Slide 5 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole.",
+      "Slide one M3 nut in from each end. Keep the flats against the roof and floor of the slots.",
+      "Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
+      "Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.",
+      "Align the knurls and countersinks. Fit both M3 \u00d7 12 mm screws through the cap into the wheel nuts.",
+      "Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.",
+      "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.",
+      "Pass the shaft through the slider and nest the nut pair in the round pocket. Match the sloping faces and secure the retainer with two M3 \u00d7 20 mm screws.",
+      "Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over.",
+      "Start both guides together. Turn the wheel to engage the centre screw. Check that the jaws stay parallel and the wheel turns freely.",
+      "AI-generated CAD images and instructions. Errors possible. Physical fit remains untested."
+    ],
+    "summary_title": "Printed parts",
+    "hardware_title": "Hardware",
+    "summary_view": "book_cover",
+    "signature_pages": 4,
+    "summary_step": true,
+    "viewer_layout": "a4-landscape-four-step",
+    "viewer_start": "page-01"
+  },
+  "parts": {
+    "base": {
+      "key": "base",
+      "name": "Fixed base",
+      "quantity": 1,
+      "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__base",
+      "identity_source": "3dpr_base.stl"
+    },
+    "slider": {
+      "key": "slider",
+      "name": "Sliding jaw",
+      "quantity": 1,
+      "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__slider",
+      "identity_source": "3dpr_slider.stl"
+    },
+    "cover": {
+      "key": "cover",
+      "name": "Retaining cover",
+      "quantity": 1,
+      "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cover",
+      "identity_source": "3dpr_cover.stl"
+    },
+    "wheel": {
+      "key": "wheel",
+      "name": "Knurled thumbwheel",
+      "quantity": 1,
+      "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__wheel",
+      "identity_source": "3dpr_wheel.stl"
+    },
+    "cap": {
+      "key": "cap",
+      "name": "Thumbwheel cap",
+      "quantity": 1,
+      "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cap",
+      "identity_source": "3dpr_cap.stl"
+    },
+    "drive": {
+      "key": "drive",
+      "name": "M6 \u00d7 80 hex set screw",
+      "id": "hardware_set_screw_m6_80_mm_length",
+      "quantity": 1,
+      "md5": "d3637ca222636e17bd491971ed18feca",
+      "md5_6_alpha": "88xh8",
+      "short_url": "https://oom.lt/a/88xh8",
+      "short_label": "oom.lt/a/88xh8",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
+    },
+    "guides": {
+      "key": "guides",
+      "name": "M6 \u00d7 100 hex bolt",
+      "id": "hardware_bolt_m6_100_mm_length",
+      "quantity": 2,
+      "md5": "7cdac27767a444baf4dc8175bee4a683",
+      "md5_6_alpha": "4vdmq",
+      "short_url": "https://oom.lt/a/4vdmq",
+      "short_label": "oom.lt/a/4vdmq",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length"
+    },
+    "long": {
+      "key": "long",
+      "name": "M3 \u00d7 20 countersunk hex screw",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+      "quantity": 2,
+      "md5": "c5188373a5b20a13a3b281d530b25c6a",
+      "md5_6_alpha": "7oupv",
+      "short_url": "https://oom.lt/a/7oupv",
+      "short_label": "oom.lt/a/7oupv",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+    },
+    "m3": {
+      "key": "m3",
+      "name": "M3 hex nut",
+      "id": "hardware_nut_m3",
+      "quantity": 4,
+      "md5": "632d2f1cf592d38bafebf6dcced02499",
+      "md5_6_alpha": "3vb5b",
+      "short_url": "https://oom.lt/a/3vb5b",
+      "short_label": "oom.lt/a/3vb5b",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+    },
+    "m6": {
+      "key": "m6",
+      "name": "M6 hex nut",
+      "id": "hardware_nut_m6",
+      "quantity": 8,
+      "md5": "0c5aa07f0758332d210758db9c5a2270",
+      "md5_6_alpha": "hcps",
+      "short_url": "https://oom.lt/a/hcps",
+      "short_label": "oom.lt/a/hcps",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+    },
+    "short": {
+      "key": "short",
+      "name": "M3 \u00d7 12 countersunk hex screw",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+      "quantity": 2,
+      "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+      "md5_6_alpha": "1qf1u",
+      "short_url": "https://oom.lt/a/1qf1u",
+      "short_label": "oom.lt/a/1qf1u",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+    }
+  },
+  "steps": [
+    {
+      "action": "Slide 5 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole.",
+      "add": [
+        "slider",
+        "lip"
+      ],
+      "offsets": {
+        "lip": [
+          0,
+          -14,
+          0
+        ]
+      },
+      "title": "Load the raised jaw",
+      "number": 1,
+      "key": "step_01",
+      "loose_parts": {
+        "slider": 1,
+        "m6": 5
+      },
+      "instances": [
+        "slider",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          -18.900000000000002,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          -18.900000000000002,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          -18.900000000000002,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          -18.900000000000002,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          -18.900000000000002,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Slide one M3 nut in from each end. Keep the flats against the roof and floor of the slots.",
+      "add": [
+        "side"
+      ],
+      "offsets": {
+        "side": [
+          "out",
+          15,
+          0
+        ]
+      },
+      "title": "Fit the side nuts",
+      "number": 2,
+      "key": "step_02",
+      "loose_parts": {
+        "m3": 2
+      },
+      "instances": [
+        "slider",
+        "side_-31.0",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_-31.0": [
+          -20.25,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_31.0": [
+          20.25,
+          0.0,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
+      "add": [
+        "guides"
+      ],
+      "offsets": {
+        "guides": [
+          0,
+          -21,
+          0
+        ]
+      },
+      "title": "Insert the guides",
+      "number": 3,
+      "key": "step_03",
+      "loose_parts": {
+        "guides": 2
+      },
+      "instances": [
+        "slider",
+        "guides_-22.5",
+        "side_-31.0",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "guides_22.5",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          0.0,
+          -28.35,
+          0.0
+        ],
+        "side_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          0.0,
+          -28.35,
+          0.0
+        ],
+        "side_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.",
+      "add": [
+        "wheel",
+        "wheel_nuts",
+        "drive"
+      ],
+      "eye": [
+        0.19,
+        -0.69,
+        1.25
+      ],
+      "offsets": {
+        "drive": [
+          0,
+          -25,
+          0
+        ],
+        "wheel_nuts": [
+          0,
+          26,
+          0
+        ]
+      },
+      "title": "Load the wheel",
+      "number": 4,
+      "key": "step_04",
+      "loose_parts": {
+        "wheel": 1,
+        "m3": 2,
+        "drive": 1
+      },
+      "instances": [
+        "slider",
+        "wheel",
+        "guides_-22.5",
+        "side_-31.0",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_-31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          35.1,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          -33.75,
+          0.0
+        ],
+        "lip_-30.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_0.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          35.1,
+          0.0
+        ],
+        "guides_22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_30.0": [
+          90.0,
+          14.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Align the knurls and countersinks. Fit both M3 \u00d7 12 mm screws through the cap into the wheel nuts.",
+      "add": [
+        "cap",
+        "short"
+      ],
+      "offsets": {
+        "cap": [
+          0,
+          -9,
+          0
+        ],
+        "short": [
+          0,
+          -23,
+          0
+        ]
+      },
+      "title": "Secure the cap",
+      "number": 5,
+      "key": "step_05",
+      "loose_parts": {
+        "cap": 1,
+        "short": 2
+      },
+      "instances": [
+        "slider",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          -12.15,
+          0.0
+        ],
+        "guides_-22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_-31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          -31.05,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_0.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "short_10.5": [
+          0.0,
+          -31.05,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_30.0": [
+          90.0,
+          14.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.",
+      "add": [
+        "cover"
+      ],
+      "offsets": {
+        "cover": [
+          0,
+          28,
+          0
+        ]
+      },
+      "title": "Slide on the retainer",
+      "number": 6,
+      "key": "step_06",
+      "loose_parts": {
+        "cover": 1
+      },
+      "instances": [
+        "slider",
+        "cover",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "cover": [
+          0.0,
+          37.800000000000004,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_-31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_0.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "short_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "side_31.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_15.0": [
+          90.0,
+          14.0,
+          0.0
+        ],
+        "lip_30.0": [
+          90.0,
+          14.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.",
+      "add": [
+        "jam"
+      ],
+      "eye": [
+        0.64,
+        0.95,
+        0.8
+      ],
+      "offsets": {
+        "jam": [
+          0,
+          17,
+          0
+        ]
+      },
+      "title": "Lock the nuts",
+      "number": 7,
+      "key": "step_07",
+      "loose_parts": {
+        "m6": 2
+      },
+      "instances": [
+        "slider",
+        "cover",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "jam_-1",
+        "jam_1",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "cover": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "side_-31.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jam_-1": [
+          0.0,
+          22.950000000000003,
+          0.0
+        ],
+        "jam_1": [
+          0.0,
+          33.75,
+          0.0
+        ],
+        "lip_-30.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "lip_0.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "short_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "side_31.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "lip_15.0": [
+          -90.0,
+          14.0,
+          0.0
+        ],
+        "lip_30.0": [
+          -90.0,
+          14.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Pass the shaft through the slider and nest the nut pair in the round pocket. Match the sloping faces and secure the retainer with two M3 \u00d7 20 mm screws.",
+      "add": [
+        "long"
+      ],
+      "offsets": {
+        "drive_group": [
+          0,
+          -19,
+          0
+        ],
+        "long": [
+          0,
+          -39,
+          0
+        ]
+      },
+      "title": "Trap the guides",
+      "number": 8,
+      "key": "step_08",
+      "loose_parts": {
+        "long": 2
+      },
+      "instances": [
+        "slider",
+        "cover",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "long_-31.0",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "jam_-1",
+        "jam_1",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "long_31.0",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cover": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "guides_-22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_-31.0": [
+          0.0,
+          -52.650000000000006,
+          0.0
+        ],
+        "side_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "jam_-1": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "jam_1": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_10.5": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          -25.650000000000002,
+          0.0
+        ],
+        "guides_22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_31.0": [
+          0.0,
+          -52.650000000000006,
+          0.0
+        ],
+        "side_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over.",
+      "add": [
+        "base",
+        "fixed"
+      ],
+      "eye": [
+        0.43,
+        -1,
+        -0.91
+      ],
+      "offsets": {
+        "base_group": [
+          0,
+          28,
+          0
+        ],
+        "fixed": [
+          0,
+          0,
+          -28
+        ]
+      },
+      "title": "Load the fixed plate",
+      "number": 9,
+      "key": "step_09",
+      "loose_parts": {
+        "base": 1,
+        "m6": 1
+      },
+      "instances": [
+        "base",
+        "slider",
+        "cover",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "long_-31.0",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "jam_-1",
+        "jam_1",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "fixed_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "long_31.0",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "base": [
+          0.0,
+          37.800000000000004,
+          0.0
+        ],
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cover": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jam_-1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jam_1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed_0.0": [
+          0.0,
+          0.0,
+          -37.800000000000004
+        ],
+        "short_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "action": "Start both guides together. Turn the wheel to engage the centre screw. Check that the jaws stay parallel and the wheel turns freely.",
+      "add": [],
+      "offsets": {
+        "base_group": [
+          0,
+          12,
+          0
+        ]
+      },
+      "title": "Engage the screw",
+      "number": 10,
+      "key": "step_10",
+      "loose_parts": {},
+      "instances": [
+        "base",
+        "slider",
+        "cover",
+        "wheel",
+        "cap",
+        "guides_-22.5",
+        "long_-31.0",
+        "side_-31.0",
+        "short_-10.5",
+        "wheel_nuts_-10.5",
+        "drive_0.0",
+        "jam_-1",
+        "jam_1",
+        "lip_-30.0",
+        "lip_-15.0",
+        "lip_0.0",
+        "fixed_0.0",
+        "short_10.5",
+        "wheel_nuts_10.5",
+        "guides_22.5",
+        "long_31.0",
+        "side_31.0",
+        "lip_15.0",
+        "lip_30.0"
+      ],
+      "positions_mm": {
+        "base": [
+          0.0,
+          16.200000000000003,
+          0.0
+        ],
+        "slider": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cover": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cap": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_-22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_-31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "short_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_-10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "drive_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jam_-1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "jam_1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-30.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_-15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_0.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed_0.0": [
+          0.0,
+          16.200000000000003,
+          0.0
+        ],
+        "short_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wheel_nuts_10.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "guides_22.5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "long_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "side_31.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_15.0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lip_30.0": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "printed_keys": [
+    "base",
+    "slider",
+    "cover",
+    "wheel",
+    "cap"
+  ],
+  "physical_item_count": 24,
+  "print_layout_sha256": "25fa61a299da35631a2fc89d7718f36e9566ca1b4652c9927e96d510c26b16c5",
+  "summary_inventory": {
+    "printed": [
+      {
+        "key": "base",
+        "name": "Fixed base",
+        "quantity": 1,
+        "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__base",
+        "identity_source": "3dpr_base.stl"
+      },
+      {
+        "key": "slider",
+        "name": "Sliding jaw",
+        "quantity": 1,
+        "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__slider",
+        "identity_source": "3dpr_slider.stl"
+      },
+      {
+        "key": "cover",
+        "name": "Retaining cover",
+        "quantity": 1,
+        "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cover",
+        "identity_source": "3dpr_cover.stl"
+      },
+      {
+        "key": "wheel",
+        "name": "Knurled thumbwheel",
+        "quantity": 1,
+        "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__wheel",
+        "identity_source": "3dpr_wheel.stl"
+      },
+      {
+        "key": "cap",
+        "name": "Thumbwheel cap",
+        "quantity": 1,
+        "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cap",
+        "identity_source": "3dpr_cap.stl"
+      }
+    ],
+    "hardware": [
+      {
+        "key": "drive",
+        "name": "M6 \u00d7 80 hex set screw",
+        "id": "hardware_set_screw_m6_80_mm_length",
+        "quantity": 1,
+        "md5": "d3637ca222636e17bd491971ed18feca",
+        "md5_6_alpha": "88xh8",
+        "short_url": "https://oom.lt/a/88xh8",
+        "short_label": "oom.lt/a/88xh8",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
+      },
+      {
+        "key": "guides",
+        "name": "M6 \u00d7 100 hex bolt",
+        "id": "hardware_bolt_m6_100_mm_length",
+        "quantity": 2,
+        "md5": "7cdac27767a444baf4dc8175bee4a683",
+        "md5_6_alpha": "4vdmq",
+        "short_url": "https://oom.lt/a/4vdmq",
+        "short_label": "oom.lt/a/4vdmq",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length"
+      },
+      {
+        "key": "long",
+        "name": "M3 \u00d7 20 countersunk hex screw",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "quantity": 2,
+        "md5": "c5188373a5b20a13a3b281d530b25c6a",
+        "md5_6_alpha": "7oupv",
+        "short_url": "https://oom.lt/a/7oupv",
+        "short_label": "oom.lt/a/7oupv",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+      },
+      {
+        "key": "m3",
+        "name": "M3 hex nut",
+        "id": "hardware_nut_m3",
+        "quantity": 4,
+        "md5": "632d2f1cf592d38bafebf6dcced02499",
+        "md5_6_alpha": "3vb5b",
+        "short_url": "https://oom.lt/a/3vb5b",
+        "short_label": "oom.lt/a/3vb5b",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+      },
+      {
+        "key": "m6",
+        "name": "M6 hex nut",
+        "id": "hardware_nut_m6",
+        "quantity": 8,
+        "md5": "0c5aa07f0758332d210758db9c5a2270",
+        "md5_6_alpha": "hcps",
+        "short_url": "https://oom.lt/a/hcps",
+        "short_label": "oom.lt/a/hcps",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+      },
+      {
+        "key": "short",
+        "name": "M3 \u00d7 12 countersunk hex screw",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+        "quantity": 2,
+        "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+        "md5_6_alpha": "1qf1u",
+        "short_url": "https://oom.lt/a/1qf1u",
+        "short_label": "oom.lt/a/1qf1u",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+      }
+    ]
+  },
+  "book_pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "summary",
+      "number": 11
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "printed_piece_count": 5
+}

@@ -1,13 +1,21 @@
 {
   "scales": {
-    "3dpr": 1.25,
-    "assembled": 1.1,
-    "exploded": 1.46,
-    "mixed": 1.46
+    "3dpr": 1.0,
+    "assembled": 1.0,
+    "exploded": 1.0,
+    "mixed": 1.0
   },
   "desk": "#009EA5",
   "pencil": "#FEC600",
   "ink": "#131619",
-  "camera_yaw_degrees": -12,
-  "model_accent": "primary"
+  "camera_yaw_degrees": -11,
+  "model_accent": "primary",
+  "camera_elevation_degrees": 38,
+  "front_mm": {
+    "3dpr": 122,
+    "assembled": 104,
+    "exploded": 147,
+    "mixed": 147
+  },
+  "lens_mm": 50
 }

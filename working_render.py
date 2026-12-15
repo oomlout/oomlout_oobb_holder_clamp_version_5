@@ -48,7 +48,10 @@ def main(folder, data, **kwargs):
     with log.open("w") as out:
         result = subprocess.run([blender, "--background", "--factory-startup", "--python-exit-code", "1",
                                  "--python", str(ROOT / "components/clamp_views.py"), "--",
-                                 str(config), str(folder)], stdout=out, stderr=subprocess.STDOUT)
+                                 str(config), str(work)], stdout=out, stderr=subprocess.STDOUT)
     if result.returncode:
         raise RuntimeError(f"Blender failed. See {log}")
+    for view in jobs:
+        image = work / f"{view}.png"
+        image.replace(folder / image.name)
 

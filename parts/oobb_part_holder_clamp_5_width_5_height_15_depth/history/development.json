@@ -348,5 +348,75 @@
       "origin": "Generated",
       "sha256": "d19ef8ca3ce645fa1144c7c298184b86428e091a5f3557e94f5b3965cc60c862"
     }
+  },
+  "3dpr_26.scad": {
+    "note": "Relieved the slider pocket to Ø14 × 12.6 mm and centred the two M6 jam nuts to reduce binding during adjustment.",
+    "origin": "Generated",
+    "sha256": "17d85189dcf7cb4f097c65f92bf18f4464040f9440031b0b31c4354e7de2b4c8",
+    "captured_utc": "2026-12-15T13:29:16+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "984cacfa24631e16e8c7484ff4dc64ada05f9a1e5a98e0ad6951231f04cf65ac"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "21ef786980067b612c8e119ef5e55f18f3c85c2f33e3b0ebef3c08cf5e3e9cf3"
+    }
+  },
+  "3dpr_27.scad": {
+    "note": "Replaced the overhang above the guide retainer with matching 45-degree faces on the slider and cover.",
+    "origin": "Generated",
+    "sha256": "96e449654e9b93696df180a0c0f35e97405632ccd764c5d806a86c9bd4f3404e",
+    "captured_utc": "2026-12-15T13:30:02+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "6ea6bc437bba4fef2b7725babacbb3746b76f58e1c612ef8f034332eacfaaacf"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "c47282d76a027de60b3ee492e5b0b018c551c8955e8100e797002f434367e2ae"
+    }
+  },
+  "3dpr_28.scad": {
+    "note": "Narrowed the side-loading M3 retainer nut slots to 5.75 mm across the flats so the nuts cannot turn.",
+    "origin": "Generated",
+    "sha256": "b8885bc1abf464fdb7ced611ffeada5960dfe1fff1f599e75205fd2ee4d37954",
+    "captured_utc": "2026-12-15T13:31:14+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "7a4c7f87f0c97a9078f698046d5cbfcdb843715876a3044edb5a5cbb97109304"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f84d819b3a0dce5c3bb81efddd047e6ad56fbbc46ff1cb2b7faad4cf74da0fe9"
+    }
+  },
+  "3dpr_29.scad": {
+    "note": "Added top-opening M6 nut recesses at columns 2 and 4 on both facing edges, with matching through-holes on the slider.",
+    "origin": "Generated",
+    "sha256": "e1c347e9cc13a613b126bc1e3c120ec93fa13597b7711e4868a3e442a729ce59",
+    "captured_utc": "2026-12-15T13:32:07+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "d9a8ace7e880f32f79510085844da64a91b226cb7d32a06863b6bf6590b205c7"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "72a88070fbe7a9fe4e0df92cd3a9df9e7aff01fdaa297208b98c570d4e98bdd0"
+    }
+  },
+  "3dpr_30.scad": {
+    "note": "5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into the existing thumbwheel depth.",
+    "origin": "Generated",
+    "sha256": "25bc2e666b31a807a19460dfff555729abd5e4fcaf93c81a3a18a92b4a09d180",
+    "captured_utc": "2026-12-15T20:49:08+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "bd35ed3d7c0ed190d06e38b87d787a103a46b2454d96982bdf57359fee36530a"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "18efeaea5e0ca777c60198ec8a3cacd00be4202a88a7c1f63c2bbb11353b1d2d"
+    }
   }
 }

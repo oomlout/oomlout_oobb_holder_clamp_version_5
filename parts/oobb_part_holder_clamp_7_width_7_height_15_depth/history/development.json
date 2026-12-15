@@ -1,0 +1,16 @@
+{
+  "3dpr_1.scad": {
+    "note": "7x7 clamp with a 14 mm diameter, 3 mm rear boss recessed into the existing thumbwheel depth.",
+    "origin": "Generated",
+    "sha256": "4e743ca7ee4ff21844108a57f01646c1328ad470d11fe097ed782505754fab53",
+    "captured_utc": "2026-12-15T20:49:19+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "98a2f264824ae3fc6a1dff1be274f964de283f2c3fd0c3ab024b64ee7e5f1aa6"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "39b6f834e6b00d65faed882cb99a13b06311f5221c563ef98df24aaded27bd39"
+    }
+  }
+}

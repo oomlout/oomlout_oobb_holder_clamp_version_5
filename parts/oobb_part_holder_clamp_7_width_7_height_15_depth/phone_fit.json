@@ -1,0 +1,26 @@
+{
+  "opening_mm": 88.98027038574219,
+  "end_setback_mm": 7,
+  "position_mm": [
+    -44.5,
+    14.509864807128906,
+    18
+  ],
+  "interference_mm3": {
+    "rear / base": 7.579122514774402e-14,
+    "rear / slider": 1.0231815394945443e-12,
+    "rear / steel": 0.0,
+    "front / base": 0.0,
+    "front / slider": 0.0,
+    "front / steel": 0.0,
+    "phone / base": 0.0,
+    "phone / slider": 0.0,
+    "phone / steel": 0.0,
+    "m3_nut_-60_-37.5 / base": 0.0,
+    "m3_countersunk_12_-60_-37.5 / base": 0.0,
+    "m3_nut_-60_37.5 / slider": 0.0,
+    "m3_nut_-60_37.5 / steel": 0.0,
+    "m3_countersunk_12_-60_37.5 / slider": 0.0,
+    "m3_countersunk_12_-60_37.5 / steel": 0.0
+  }
+}

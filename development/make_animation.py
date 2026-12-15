@@ -119,9 +119,57 @@ def mesh_all(scads):
         cache.write_text(json.dumps(hashes, indent=2) + "\n")
 
 
+def reuse_unchanged_slides(film):
+    """After appending revisions, keep shots before the first new model can enter."""
+    timeline = SOURCE / f"timeline_{film}.json"
+    cache = SOURCE / "frames" / film / "keys.json"
+    if film == "mixed" or not timeline.exists() or not cache.exists():
+        return
+    old = list(json.loads(timeline.read_bytes())["shots"])
+    revisions = sorted((file.stem.split("_")[-1] for file in (HERE / "3dpr").glob("3dpr_*.scad")
+                        if file.stem.split("_")[-1].isdigit()), key=int)
+    if len(old) < 2 or len(old) >= len(revisions) or revisions[:len(old)] != old:
+        return
+    story_path = SOURCE / "story.json"
+    story = json.loads(story_path.read_bytes()) if story_path.exists() else {}
+    style = json.loads((SOURCE / "style.json").read_bytes())
+    poses = {key: {field: value for field,value in info.items() if field not in ("title","text")}
+             for key,info in story.get("revisions",{}).items()}
+    # Match build_motion's inputs exactly. Any style, geometry or script change
+    # invalidates the earlier digest. Overlays are encoded again for all frames.
+    base = hashlib.sha256()
+    for name in ("scene.py","motion.py","views.py","style.json","workbench.json","workbench.py",
+                 "mat_art.py","oomlout.svg",f"mat_{film}.json"):
+        base.update((SOURCE/name).read_bytes())
+
+    def key(numbers,settings):
+        digest = base.copy()
+        digest.update(json.dumps([film,settings,story.get("clamp")],sort_keys=True).encode())
+        for number in numbers:
+            digest.update((HERE/"stl"/f"{film}_{number}.stl").read_bytes())
+        return digest.hexdigest()
+
+    previous = key(old,{n:poses[n] for n in old if n in poses})
+    current = key(revisions,poses)
+    cutoff = (len(old)-1)*style["frames_per_revision"] - style["transition_frames"]
+    keys = json.loads(cache.read_bytes())
+    kept = 0
+    for frame, digest in keys.items():
+        if int(frame) <= cutoff and digest == previous:
+            keys[frame] = current
+            kept += 1
+    if kept:
+        temp = cache.with_suffix(".tmp")
+        temp.write_text(json.dumps(keys),encoding="utf-8")
+        temp.replace(cache)
+        print("Reusing",kept,"unchanged renders for",film,flush=True)
+
+
 def build_scene(film):
     from source_files.mat_art import prepare
     prepare(film)
+    if '--force' not in sys.argv:
+        reuse_unchanged_slides(film)
     blender = program("blender", "BLENDER_EXE")
     command = [blender, "--background", "--factory-startup", "--python-exit-code", "1",
                "--python", str(SOURCE / "scene.py"),

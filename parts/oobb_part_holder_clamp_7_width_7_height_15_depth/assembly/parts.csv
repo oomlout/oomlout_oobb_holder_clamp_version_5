@@ -1,0 +1,12 @@
+key,name,quantity,id,md5,md5_6_alpha,short_url,identity_source
+base,Fixed base,1,oobb_part_holder_clamp_7_width_7_height_15_depth__base,,,,3dpr_base.stl
+slider,Sliding jaw,1,oobb_part_holder_clamp_7_width_7_height_15_depth__slider,,,,3dpr_slider.stl
+cover,Retaining cover,1,oobb_part_holder_clamp_7_width_7_height_15_depth__cover,,,,3dpr_cover.stl
+wheel,Knurled thumbwheel,1,oobb_part_holder_clamp_7_width_7_height_15_depth__wheel,,,,3dpr_wheel.stl
+cap,Thumbwheel cap,1,oobb_part_holder_clamp_7_width_7_height_15_depth__cap,,,,3dpr_cap.stl
+drive,M6 × 80 hex set screw,1,hardware_set_screw_m6_80_mm_length,d3637ca222636e17bd491971ed18feca,88xh8,https://oom.lt/a/88xh8,https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length
+guides,M6 × 100 hex bolt,2,hardware_bolt_m6_100_mm_length,7cdac27767a444baf4dc8175bee4a683,4vdmq,https://oom.lt/a/4vdmq,https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length
+long,M3 × 20 countersunk hex screw,2,hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length,c5188373a5b20a13a3b281d530b25c6a,7oupv,https://oom.lt/a/7oupv,https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+m3,M3 hex nut,4,hardware_nut_m3,632d2f1cf592d38bafebf6dcced02499,3vb5b,https://oom.lt/a/3vb5b,https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
+m6,M6 hex nut,10,hardware_nut_m6,0c5aa07f0758332d210758db9c5a2270,hcps,https://oom.lt/a/hcps,https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6
+short,M3 × 12 countersunk hex screw,2,hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length,2c6fb230ab08b4e2319686abe673d7e1,1qf1u,https://oom.lt/a/1qf1u,https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length

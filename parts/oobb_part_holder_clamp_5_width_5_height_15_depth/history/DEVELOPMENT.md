@@ -33,5 +33,10 @@ Run [make_animation.py](make_animation.py) to regenerate the STL and PNG views a
 | [3dpr_23.scad](3dpr/3dpr_23.scad) | [Generated](assembled/assembled_23.scad) | [Generated](exploded/exploded_23.scad) | Generated | Matched the cap to the 32 mm wheel and lined up all 40 rounded knurl grooves across the joint. |
 | [3dpr_24.scad](3dpr/3dpr_24.scad) | [Generated](assembled/assembled_24.scad) | [Generated](exploded/exploded_24.scad) | Generated | Rolled the exposed cap rim to R1.5. Kept the mating face flat and left the two countersunk screw seats clear. |
 | [3dpr_25.scad](3dpr/3dpr_25.scad) | [Generated](assembled/assembled_25.scad) | [Generated](exploded/exploded_25.scad) | Generated | Changed the thumbwheel and cap to OOBB yellow in the print project, previews and assembly. The retainer stays black. |
+| [3dpr_26.scad](3dpr/3dpr_26.scad) | [Generated](assembled/assembled_26.scad) | [Generated](exploded/exploded_26.scad) | Generated | Relieved the slider pocket to Ø14 × 12.6 mm and centred the two M6 jam nuts to reduce binding during adjustment. |
+| [3dpr_27.scad](3dpr/3dpr_27.scad) | [Generated](assembled/assembled_27.scad) | [Generated](exploded/exploded_27.scad) | Generated | Replaced the overhang above the guide retainer with matching 45-degree faces on the slider and cover. |
+| [3dpr_28.scad](3dpr/3dpr_28.scad) | [Generated](assembled/assembled_28.scad) | [Generated](exploded/exploded_28.scad) | Generated | Narrowed the side-loading M3 retainer nut slots to 5.75 mm across the flats so the nuts cannot turn. |
+| [3dpr_29.scad](3dpr/3dpr_29.scad) | [Generated](assembled/assembled_29.scad) | [Generated](exploded/exploded_29.scad) | Generated | Added top-opening M6 nut recesses at columns 2 and 4 on both facing edges, with matching through-holes on the slider. |
+| [3dpr_30.scad](3dpr/3dpr_30.scad) | [Generated](assembled/assembled_30.scad) | [Generated](exploded/exploded_30.scad) | Generated | 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into the existing thumbwheel depth. |
 
 See [development.json](development.json) for UTC capture times and SHA-256 hashes.

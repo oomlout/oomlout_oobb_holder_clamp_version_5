@@ -119,6 +119,18 @@ difference() {
 				cylinder(h = 44, r = 3.25);
 			}
 		}
+		translate(v = [-15.0, -15.0, 12.8]) {
+			cylinder(h = 6.2, r = 7);
+		}
+		translate(v = [-22.0, -23.0, 12.8]) {
+			cube(size = [14, 8, 6.2]);
+		}
+		translate(v = [15.0, -15.0, 12.8]) {
+			cylinder(h = 6.2, r = 7);
+		}
+		translate(v = [8.0, -23.0, 12.8]) {
+			cube(size = [14, 8, 6.2]);
+		}
 		translate(v = [-5.2, -19.0, 0]) {
 			cube(size = [10.4, 5.5, 9]);
 		}

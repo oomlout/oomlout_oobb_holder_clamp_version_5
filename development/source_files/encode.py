@@ -30,9 +30,9 @@ def counter(number, count, style):
     draw = ImageDraw.Draw(layer)
     face = font(round(.042*h),True)
     slash = round(.06*w)
-    baseline = layer.height-round(.041*h)
-    draw.text((slash,baseline),str(number),font=face,anchor="rs",fill=style["accent"])
-    draw.text((slash,baseline),f"/{count}",font=face,anchor="ls",fill=style["accent"])
+    baseline = layer.height-round(.026*h)
+    draw.text((slash,baseline),str(number),font=face,anchor="rs",fill=style.get("desk_ink","#071C20"))
+    draw.text((slash,baseline),f"/{count}",font=face,anchor="ls",fill=style.get("desk_ink","#071C20"))
     return layer
 
 
@@ -51,18 +51,18 @@ def caption(shot, style):
         body = font(size)
         if draw.textlength(note,font=body) <= limit:
             break
-    draw.text((layer.width//2,layer.height-round(.143*h)),shot["title"],
-              font=title,anchor="ms",fill=style["ink"])
+    draw.text((layer.width//2,layer.height-round(.126*h)),shot["title"],
+              font=title,anchor="ms",fill=style.get("desk_ink","#071C20"))
     if draw.textlength(note,font=body) > limit:
         import textwrap
         lines = textwrap.wrap(note, width=max(10,int(len(note)*.94*limit/draw.textlength(note,font=body))))
         note = "\n".join(lines)
-    draw.multiline_text((layer.width//2,layer.height-round(.103*h)),note,
-                        font=body,anchor="mm",align="center",fill="#274249")
+    draw.multiline_text((layer.width//2,layer.height-round(.087*h)),note,
+                        font=body,anchor="mm",align="center",fill=style.get("desk_ink","#071C20"))
     return layer
 
 
-def lower_third(layers, counters, index, progress):
+def lower_third(layers, counters, index, progress, exit_progress=0):
     """Slide the copy with the models. Change the number once as they cross."""
     layer = layers[index]
     w,h = layer.size
@@ -77,6 +77,10 @@ def lower_third(layers, counters, index, progress):
             index += 1
     strip.paste(layer,(0,0))
     strip.alpha_composite(counters[index])
+    if exit_progress > 0:
+        outgoing = Image.new("RGBA",(w,h))
+        outgoing.paste(strip,(-round(w*smooth(exit_progress)),0))
+        return outgoing
     return strip
 
 
@@ -135,6 +139,9 @@ def encode(history, ffmpeg, film="mixed"):
                 if field in note:
                     shot[field] = note[field]
     frames = timeline["frames"]
+    closeup = timeline["closeup"]
+    exit_end = closeup.get("exit_end", closeup["start"])
+    exit_start = closeup.get("exit_start",exit_end-style["transition_frames"])
     w,h = style["width"],style["height"]
     transition = style["transition_frames"]
     hold = style["frames_per_revision"]
@@ -147,15 +154,16 @@ def encode(history, ffmpeg, film="mixed"):
     last = None
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as process:
         for i,frame in enumerate(frames):
-            if frame != last:
+            leaving = min(1,max(0,(i+1-exit_start)/(exit_end-exit_start)))
+            if (frame,leaving) != last:
                 index = min(i//hold,len(shots)-1)
                 t = (i+1-(index+1)*hold+transition)/transition
-                layer = lower_third(layers,counters,index,t)
+                layer = lower_third(layers,counters,index,t,leaving)
                 with Image.open(source/"frames"/film/f"{frame:05}.png") as rendered:
                     image = rendered.convert("RGB")
                     image.paste(layer,(0,h-layer.height),layer)
                     packet = image.tobytes()
-                last = frame
+                last = frame,leaving
             process.stdin.write(packet)
         process.stdin.close()
         if process.wait():

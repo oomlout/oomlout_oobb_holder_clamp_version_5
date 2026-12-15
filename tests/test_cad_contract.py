@@ -53,14 +53,15 @@ class CadContractTests(unittest.TestCase):
             source = Path("working_manual.yaml")
             source.write_text("options:\n- {type_name: hole_cover, diameter: 40, depth: 15, hole_top_diameter: 30}\n")
             populate.main()
-            first = writer.call_args.args[0][1]
+            *clamps, first = writer.call_args.args[0]
+            self.assertEqual([part["width"] for part in clamps], [5, 7])
             self.assertEqual(first["oobb_details"]["oobb_type"], "hole_cover")
             with source.open("a") as handle:
                 handle.write("- {type_name: hole_cover, diameter: 45, depth: 15, hole_top_diameter: 30}\n")
                 handle.write("- {taxonomy_1: hardware, taxonomy_2: bearing}\n")
             saved = source.read_bytes()
             populate.main()
-            _, original, variant, bearing = writer.call_args.args[0]
+            original, variant, bearing = writer.call_args.args[0][len(clamps):]
             self.assertEqual(original, first)
             self.assertNotEqual(original["taxonomy_4"], variant["taxonomy_4"])
             self.assertEqual(bearing["taxonomy_2"], "bearing")

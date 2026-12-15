@@ -55,17 +55,17 @@ module hardware() {
     on_axis(0, under_head-4-explode*2) drive();
     on_axis(0, nut_wall) rotate([0,0,90]) hex_ring(10,5,3.01);
     // The nuts lock against one another and turn inside the slider.
-    for (i=[0,1]) on_axis(0, seat+drive_seat-10+5*i-explode*0.6)
-        rotate([0,0,20*i]) hex_ring(10,5,3.01);
+    for (i=[0,1]) on_axis(0, seat+drive_seat/2+(i-1)*jam_nut_thickness-explode*0.6)
+        rotate([0,0,20*i]) hex_ring(10,jam_nut_thickness,3.01);
     for (x=screw_x,z=screw_z) translate([0,0,z]) {
         on_axis(x, outer+0.45-explode*2) m3_screw(screw_length);
         on_axis(x, outer+screw_seat) hex_ring(5.5,2.5,1.51);
     }
     for (x=[-wheel_screw_x,wheel_screw_x]) {
         on_axis(x, wheel_front-cover+0.45-explode*3.7) m3_screw(wheel_screw_length);
-        on_axis(x, wheel_back-7.5-explode*2) rotate([0,0,90]) hex_ring(5.5,2.5,1.51);
+        on_axis(x, wheel_back-wheel_nut_seat-explode*2) rotate([0,0,90]) hex_ring(5.5,2.5,1.51);
     }
-    for (x=[-30:15:30])
+    for (x=[-(width-1)*7.5:15:(width-1)*7.5])
         translate([x, slider_y-7.5-explode*0.55, deck+slot_offset+0.25])
             rotate([0,0,90]) hex_ring(10,5,3.01);
 }
@@ -74,7 +74,7 @@ if (!hardware_only) {
     color("#00B1B7") translate([0,fixed/2,0]) import("3dpr_base.stl");
     color("#00B1B7") translate([0,slider_y,0]) import("3dpr_slider.stl");
     color("#121212") translate([0,seat-explode,axis]) rotate([90,0,0]) import("3dpr_cover.stl");
-    color("#FEC600") translate([0,wheel_back-explode*2,axis]) rotate([90,0,0]) import("3dpr_wheel.stl");
+    color("#FEC600") translate([0,wheel_front-explode*2,axis]) rotate([-90,0,0]) import("3dpr_wheel.stl");
     color("#FEC600") translate([0,wheel_front-explode*2.9,axis]) rotate([90,0,0]) import("3dpr_cap.stl");
 }
 color("#ADB5BD") hardware();

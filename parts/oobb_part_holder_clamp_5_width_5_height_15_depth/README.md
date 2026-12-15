@@ -1,67 +1,132 @@
-# 5 × 5 clamp · 15 mm lip
+# OOBB 5 × 5 adjustable clamp
 
-![Clamp at full opening](assembled.png)
+AI-generated CAD images and instructions. Errors possible.
 
-[Editable 3MF](working.3mf) · [Full print plate](3dpr.stl) · [OpenSCAD layout](3dpr.scad) · [Slice results](plates.yaml)
+## Summary
 
-The closed footprint refers to the two plates on the 15 mm grid. The 18 mm deck carries 15 mm lips for 33 mm total height. The wheel extends about 7 mm below the deck. Allow clearance at the bench edge.
+Hold an OOBB plate between two 15 mm lips. This size opens from 44 to 74 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
-## Print one of each
+[![Assembled clamp](assembled.png)](assembled.png)
 
-![Print orientation](3dpr.png)
+This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
 
-| Printed piece | PLA | Mesh | Source |
+## Details
+
+[![Printed parts in their assembled positions](printed.png)](printed.png)
+
+The 5 × 3 base and 5 × 2 slider share a 15 mm grid. The 18 mm deck and 15 mm lips give a total height of 33 mm. Allow 7 mm below the deck for the wheel to turn.
+
+Columns 2 and 4 have matching M6 holes on both sides of the joint. The edge openings are 14 mm wide and 5.2 mm deep. Keep mounting screws clear of the three horizontal bores.
+
+[Adjustable assembly](assembly.scad) · [Exploded model](exploded.scad) · [Drive section](drive.png) · [Full print layout](3dpr.stl) · [OpenSCAD source](3dpr.scad)
+
+| Print one of each | PLA | Files |
+| --- | --- | --- |
+| Fixed base | Teal | [STL](3dpr_base.stl) · [SCAD](3dpr_base.scad) |
+| Sliding jaw | Teal | [STL](3dpr_slider.stl) · [SCAD](3dpr_slider.scad) |
+| Retaining cover | Black | [STL](3dpr_cover.stl) · [SCAD](3dpr_cover.scad) |
+| Knurled thumbwheel | Yellow | [STL](3dpr_wheel.stl) · [SCAD](3dpr_wheel.scad) |
+| Thumbwheel cap | Yellow | [STL](3dpr_cap.stl) · [SCAD](3dpr_cap.scad) |
+
+<details>
+<summary>Design history and videos</summary>
+
+![Development preview](history/source_files/workbench_preview.png)
+
+[Print layout](history/development_3dpr.mp4) · [Assembly](history/development_assembled.mp4) · [Exploded](history/development_exploded.mp4)
+
+[Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
+
+The early 5 × 5 layouts and assembly views include reconstructions. Use the current print files above.
+</details>
+
+## Parts
+
+[![Exploded assembly and hardware](retainer.png)](retainer.png)
+
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
 | --- | --- | --- | --- |
-| Fixed base | Teal | [STL](3dpr_base.stl) | [SCAD](3dpr_base.scad) |
-| Sliding jaw | Teal | [STL](3dpr_slider.stl) | [SCAD](3dpr_slider.scad) |
-| Retaining cover | Black | [STL](3dpr_cover.stl) | [SCAD](3dpr_cover.scad) |
-| Knurled thumbwheel | Yellow | [STL](3dpr_wheel.stl) | [SCAD](3dpr_wheel.scad) |
-| Thumbwheel cap | Yellow | [STL](3dpr_cap.stl) | [SCAD](3dpr_cap.scad) |
+| 1 | OOBB clamp 5x5 - 15 mm lip | 5 | Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up. |
 
-The P1S project uses a 0.4 mm nozzle, 0.2 mm layers, four walls and 30% tri-hexagon infill. Supports are off to keep the guide ways open. Check bridging, nut entries and the fit of each guide before assembly. Both countersunk covers print face up. Slot 1 is black, slot 2 teal and slot 3 yellow. STL files carry geometry only.
+[Plate details (YAML)](plates.yaml)
 
-## Hardware
+[Print orientation](3dpr.png) · [All printed parts and hardware](assembly/parts.csv) · [Illustrated inventory](assembly/pages/page_03.png)
 
-| Quantity | Item |
-| ---: | --- |
-| 1 | M6 × 80 fully threaded external hex head set screw, 1 mm pitch |
-| 2 | M6 partially threaded hex head bolts with at least 65 mm of smooth shank each |
-| 8 | M6 nuts, 10 mm across flats and 5 mm thick. Five for the lip, two to lock together and one for the base |
-| 2 | M3 × 20 countersunk screws for the retainer |
-| 2 | M3 × 12 countersunk screws for the wheel cap |
-| 4 | M3 nuts, 5.5 mm across flats |
+### Hardware for one clamp
 
-The M6 heads are modelled at 10 mm across flats and 4 mm high. Measure the actual fasteners before cutting the guides.
+| Qty | Specification | OOMP ID | Short link |
+| ---: | --- | --- | --- |
+| 1 | [M6 × 80 hex set screw](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length) | [hardware_set_screw_m6_80_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length) | [88xh8](https://oom.lt/a/88xh8) |
+| 2 | [M6 × 100 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [hardware_bolt_m6_100_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [4vdmq](https://oom.lt/a/4vdmq) |
+| 2 | [M3 × 20 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length) | [7oupv](https://oom.lt/a/7oupv) |
+| 4 | [M3 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [hardware_nut_m3](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [3vb5b](https://oom.lt/a/3vb5b) |
+| 8 | [M6 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hardware_nut_m6](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hcps](https://oom.lt/a/hcps) |
+| 2 | [M3 × 12 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [1qf1u](https://oom.lt/a/1qf1u) |
+
+Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose partially threaded guide bolts with at least 65 mm of smooth shank. Measure before cutting. The M6 heads are 10 mm across flats and 4 mm tall. The M6 nuts are 10 mm across flats and 5 mm thick.
 
 ## Assembly
 
-[Adjustable model](assembly.scad) · [Exploded model](exploded.scad)
+[Open the illustrated guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_holder_clamp_5_width_5_height_15_depth/assembly/assembly_instructions.html) · [Printable PDF](assembly/assembly_instructions.pdf) · [Download offline HTML](https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/raw/refs/heads/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth/assembly/assembly_instructions.html) · [Contact sheet](assembly/contact_sheet.png)
 
-![Separated parts and hardware](retainer.png)
+### Preparation
 
-1. Remove the threaded ends from the two guide bolts. Finish each smooth shank to 65 mm from the underside of the head and deburr the cut. Check that both slide in the fixed plate.
-2. Slide the five M6 nuts into the raised jaw from the outer face. Insert the two M3 retainer nuts through the side slots. Push the smooth guides through the sliding jaw until the heads sit in their hex recesses.
-3. Seat the fully threaded screw head in the yellow wheel. Fit two M3 nuts into the back of the wheel. Align the knurls and secure the cap with the two shorter countersunk screws.
-4. Feed the shaft through the black retainer with the countersinks facing the wheel. Thread on two M6 nuts. Lock them against each other with two thin spanners before seating them in the round pocket. The pair occupies roughly 14.2 to 24.2 mm from the underside of the hex head. Leave the wheel free to turn, with about 1.4 mm between it and the cover.
-5. Fit the retainer over the heads and jam nuts. Secure it with the two longer M3 countersunk screws. Check that the locked pair rotates with the shaft inside the 11.2 mm pocket.
-6. Insert the last M6 nut from beneath the fixed plate. Align the guides and turn the wheel to engage the screw. Seat the plate against both inside R7 corners on the right. A five-column plate projects 15 mm past the open left end.
+Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm of smooth shank measured from under the head. Deburr the cut ends. Leave the guide bores free of support material. Print the wheel with the cap face down and the Ø14 × 3 mm standoff up. The wheel stays 13 mm deep. Both countersunk covers print face up.
 
-![Centre section showing the screw and locked nuts](drive.png)
+### Build
 
-The CAD fit check uses 44, 59 and 74 mm openings. At 74 mm the guides still engage by 12.3 mm. There is no travel stop. Keep mounting screws clear of the three horizontal ways wherever the grid intersects them. This design has yet to be physically tested.
+1. **Load the raised jaw**. Slide 5 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole.
 
-## Design history
+    [![Load the raised jaw](presentation/images/thumbnails/step_01.png)](assembly/cards/step_01.png)
 
-[![Clamp on the Oomlout cutting mat](history/source_files/workbench_preview.png)](history/development_assembled.mp4)
+2. **Fit the side nuts**. Slide one M3 nut in from each end. Keep the flats against the roof and floor of the slots.
 
-| View | Movie | Blender scene |
-| --- | --- | --- |
-| Print layouts | [Print layout](history/development_3dpr_latest.mp4) | [Print layout](history/source_files/development_3dpr.blend) |
-| Assembled clamps | [Assembled](history/development_assembled.mp4) | [Assembled](history/source_files/development_assembled.blend) |
-| Exploded assemblies | [Exploded](history/development_exploded.mp4) | [Exploded](history/source_files/development_exploded.blend) |
+    [![Fit the side nuts](presentation/images/thumbnails/step_02.png)](assembly/cards/step_02.png)
 
-[Revision notes and source files](history/DEVELOPMENT.md) · [Rebuild the films](history/make_animation.py)
+3. **Insert the guides**. Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.
 
-The films use a white [A2 cutting mat](history/source_files/mat_assembled.svg) with a [black symbol](history/source_files/oomlout.svg) and a centimetre grid numbered every 5 cm. Only the pencil is yellow in the films. The wheel and cap appear teal here and print in yellow. [Scene and artwork settings](history/source_files/README.md)
+    [![Insert the guides](presentation/images/thumbnails/step_03.png)](assembly/cards/step_03.png)
 
-Print revisions 1–5 were reconstructed from the available design records and saved pieces. Revision 6 preserves a saved layout. Assembly and exploded views through revision 20 were reconstructed. Earlier stages can have defects. Use the current print project above.
+4. **Load the wheel**. Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.
+
+    [![Load the wheel](presentation/images/thumbnails/step_04.png)](assembly/cards/step_04.png)
+
+5. **Secure the cap**. Align the knurls and countersinks. Fit both M3 × 12 mm screws through the cap into the wheel nuts.
+
+    [![Secure the cap](presentation/images/thumbnails/step_05.png)](assembly/cards/step_05.png)
+
+6. **Slide on the retainer**. Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.
+
+    [![Slide on the retainer](presentation/images/thumbnails/step_06.png)](assembly/cards/step_06.png)
+
+7. **Lock the nuts**. Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.
+
+    [![Lock the nuts](presentation/images/thumbnails/step_07.png)](assembly/cards/step_07.png)
+
+8. **Trap the guides**. Pass the shaft through the slider and nest the nut pair in the round pocket. Match the sloping faces and secure the retainer with two M3 × 20 mm screws.
+
+    [![Trap the guides](presentation/images/thumbnails/step_08.png)](assembly/cards/step_08.png)
+
+9. **Load the fixed plate**. Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over.
+
+    [![Load the fixed plate](presentation/images/thumbnails/step_09.png)](assembly/cards/step_09.png)
+
+10. **Engage the screw**. Start both guides together. Turn the wheel to engage the centre screw. Check that the jaws stay parallel and the wheel turns freely.
+
+    [![Engage the screw](presentation/images/thumbnails/step_10.png)](assembly/cards/step_10.png)
+
+### Adjustment
+
+[![Completed clamp](studio_thumbnail.png)](assembly/cards/step_11.png)
+
+Centre the locked nuts in the Ø14 × 12.6 mm pocket. With 5 mm nuts, allow 1.2 mm at each end. The standoff should clear the retainer by 1.4 mm, leaving 4.4 mm behind the rim. [See the drive section](drive.png).
+
+Seat a standard R7 plate against the two right-hand stops. A plate wider than the jaws can project to the left.
+
+Stop at 74 mm. There is no mechanical travel stop. The guides still engage by 12.3 mm at this opening. Dimensions are from CAD and physical fit remains untested.

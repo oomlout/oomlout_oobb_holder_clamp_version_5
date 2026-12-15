@@ -37,6 +37,8 @@ def main(**kwargs):
     import working_assembly
     import working_render
     import working_readme
+    import working_showcase
+    import working_book
     import working_history
     import subprocess
     import sys
@@ -48,6 +50,9 @@ def main(**kwargs):
     working_3mf.main(**kwargs)
     for folder, data in records(**kwargs):
         working_render.main(folder, data)
+        if data["width"] == 7:
+            working_showcase.main(folder, data)
+        working_book.main(folder, data)
         if data.get("document_oobb_development", False):
             working_history.main(folder, data)
             if make_movie:

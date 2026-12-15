@@ -11,6 +11,12 @@ module oobb_rounded_rectangle_edges(size, radius, radius_top, radius_bottom) {
           translate([x,y,0]) rotate_extrude()
             polygon(concat([[0,0]],lower,upper,[[0,depth]]));
     }
+// Extrude a cut in the YZ plane along the width of the jaw.
+module clamp_seam_cut(span, profile) {
+    rotate([90, 0, 90])
+        linear_extrude(height=span+2, center=true) polygon(profile);
+}
+
 
 difference() {
 	union() {
@@ -18,7 +24,7 @@ difference() {
 			rotate(a = [-90, 0, 0]) {
 				difference() {
 					union() {
-						oobb_rounded_rectangle_edges(radius = 7, radius_bottom = 1.5, radius_top = 0, size = [74, 29, 18]);
+						oobb_rounded_rectangle_edges(radius = 7, radius_bottom = 1.5, radius_top = 0, size = [74, 29, 21]);
 					}
 					union();
 				}
@@ -26,7 +32,7 @@ difference() {
 		}
 	}
 	union() {
-		translate(v = [-31, 0, 3]) {
+		translate(v = [-31.0, 0, 3]) {
 			rotate(a = [0, 0, 0]) {
 				difference() {
 					union() {
@@ -47,7 +53,7 @@ difference() {
 				}
 			}
 		}
-		translate(v = [31, 0, 3]) {
+		translate(v = [31.0, 0, 3]) {
 			rotate(a = [0, 0, 0]) {
 				difference() {
 					union() {
@@ -67,9 +73,12 @@ difference() {
 					union();
 				}
 			}
+		}
+		translate(v = [0, 9.0, 0]) {
+			clamp_seam_cut(profile = [[-1, -1], [5, -1], [5, 4], [4, 4]], span = 74);
 		}
 		translate(v = [-37.5, -9.5, -29]) {
-			cube(size = [75, 19, 29]);
+			cube(size = [75, 22, 29]);
 		}
 		cylinder(h = 3, r = 3.25);
 	}

@@ -37,11 +37,89 @@ class HistoryTest(unittest.TestCase):
 
 
 class ClampTest(unittest.TestCase):
-    def setUp(self):
-        self.part, self.data = next(records())
+    width = 5
 
-    def test_one_plate(self):
-        self.assertEqual(len(list(records())), 1)
+    def setUp(self):
+        self.part, self.data = next(records(width=self.width))
+
+    def test_updated_print_geometry(self):
+        import numpy as np
+        import trimesh
+        from scipy.spatial import cKDTree
+        from working_assembly import check_drive_clearance, production, volume
+        meshes = list(trimesh.load_scene(self.part/"working.3mf").geometry.values())
+        parts = {}
+        for spec, mesh in zip(self.data["pieces"], meshes, strict=True):
+            role = spec["role"]
+            part = trimesh.load_mesh(self.part / f"3dpr_{role}.stl")
+            parts[role] = part
+            self.assertTrue(mesh.is_volume)
+            self.assertEqual(len(mesh.faces),len(part.faces))
+            self.assertAlmostEqual(mesh.volume, part.volume, delta=.001)
+            distances, _ = cKDTree(mesh.vertices).query(part.vertices-part.bounds[0])
+            self.assertLess(max(distances), .0001)
+
+        def overlap(role, probe):
+            hit = trimesh.boolean.intersection([parts[role],probe],engine="manifold")
+            return abs(volume(hit))
+
+        self.assertEqual((self.data["drive_radius"],self.data["drive_seat"]), (7,12.6))
+        check_drive_clearance(dict(production(self.part,self.data,1)),self.data,-30)
+        # Both parts meet on a plane rising from Z18 to Z21 over the 3 mm cover.
+        for role in ("slider", "cover"):
+            mesh = parts[role]
+            sloped = np.isclose(np.abs(mesh.face_normals[:,1:]), 2**-.5, atol=.00001).all(axis=1)
+            self.assertGreater(mesh.area_faces[sloped].sum(), 240)
+        offset = (self.width-3)*7.5
+        screw = (self.width*15-1)/2 - 6
+        for side in (-1,1):
+            # A 5.5 mm across-flats M3 nut enters along X but cannot turn 30 degrees.
+            track = trimesh.creation.box([7,2.5,5.5])
+            track.apply_translation([side*(screw+3.5),2.5,9])
+            self.assertLess(overlap("slider",track),.001)
+            nut = trimesh.creation.cylinder(radius=5.5/np.sqrt(3),height=2.5,sections=6)
+            nut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0]))
+            nut.apply_translation([side*screw,2.5,9])
+            self.assertLess(overlap("slider",nut),.001)
+            nut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/6,[0,1,0],[side*screw,2.5,9]))
+            self.assertGreater(overlap("slider",nut),.1)
+            for role,row,edge in (("base",-offset,-offset-7),("slider",7.5,14.5)):
+                # The M6 shaft, a slim socket and the open path to the facing edge.
+                bolt = trimesh.creation.cylinder(radius=3.1,height=19,sections=48)
+                bolt.apply_translation([offset*side,row,9])
+                self.assertLess(overlap(role,bolt),.001)
+                tool = trimesh.creation.cylinder(radius=6.8,height=5.1,sections=64)
+                tool.apply_translation([offset*side,row,15.45])
+                self.assertLess(overlap(role,tool),.001)
+                entry = trimesh.creation.box([13.6,7,5.1])
+                entry.apply_translation([offset*side,(row+edge)/2,15.45])
+                self.assertLess(overlap(role,entry),.001)
+
+    def test_thumbwheel_standoff(self):
+        import numpy as np
+        import trimesh
+        from working_assembly import production
+        wheel = trimesh.load_mesh(self.part/"3dpr_wheel.stl")
+        vertices = wheel.vertices
+        radii = np.linalg.norm(vertices[:, :2], axis=1)
+        np.testing.assert_allclose(wheel.bounds[:,2], [0,13], atol=.001)
+        self.assertAlmostEqual(vertices[radii>7.001,2].max(), 10, delta=.001)
+        self.assertAlmostEqual(radii.max(), 16, delta=.001)
+        section = wheel.section(plane_origin=[0,0,11.5],plane_normal=[0,0,1])
+        loops = sorted(np.linalg.norm(path[:,:2], axis=1).max() for path in section.discrete)
+        np.testing.assert_allclose(loops, [3.25,7], atol=.001)
+        parts = dict(production(self.part, self.data, 1))
+        cover = parts["cover"].bounds[0,1]
+        self.assertAlmostEqual(cover-parts["wheel"].bounds[1,1], 1.4, delta=.001)
+        self.assertAlmostEqual(cover-parts["cap"].bounds[1,1], 14.4, delta=.001)
+
+    def test_print_projects(self):
+        from working_assembly import dimensions
+        self.assertEqual([d["width"] for _,d in records()], [5,7])
+        sizes = dimensions(self.data)
+        self.assertEqual(sizes["fixed"],(self.width-2)*15-1)
+        self.assertEqual(sizes["moving"],29)
+        self.assertEqual(sizes["minimum"]+1, (self.width-2)*15-1)
         self.assertEqual(self.data["deck"],18)
         self.assertEqual(self.data["depth"],15)
         self.assertEqual(self.data["inside_radius"],7)
@@ -53,21 +131,24 @@ class ClampTest(unittest.TestCase):
             obj = yaml.safe_load((directory / "plates.yaml").read_bytes())
             file = directory / obj["files"][0]["file"]
             self.assertEqual(sha256(file.read_bytes()).hexdigest(),obj["slice_validation"][0]["sha256"])
-            result = obj["slice_validation"][0]["plates"][0]
-            self.assertEqual(result["objects"],5)
-            self.assertEqual(result["warnings"],"")
+            count = 1 if directory == self.part else 2
+            results = obj["slice_validation"][0]["plates"]
+            self.assertEqual(len(results),count)
+            for result in results:
+                self.assertEqual(result["objects"],5)
+                self.assertEqual(result["warnings"],"")
             with ZipFile(file) as project:
                 config = json.loads(project.read("Metadata/project_settings.config"))
                 self.assertEqual(config["filament_colour"][2],"#FEC600")
                 settings = ElementTree.fromstring(project.read("Metadata/model_settings.config"))
                 slots = [int(node.find("metadata[@key='extruder']").get("value"))
                          for node in settings.findall("object")]
-                self.assertEqual(slots,plate.filaments)
+                self.assertEqual(slots,plate.filaments*count)
 
     def test_sources(self):
         history = self.part / "history"
         index = json.loads((history / "development.json").read_bytes())
-        self.assertGreaterEqual(len(index),25)
+        self.assertGreaterEqual(len(index),30 if self.width==5 else 1)
         for view,file,key in (("3dpr","3dpr",None),("assembled","assembly","assembly"),
                               ("exploded","exploded","exploded")):
             self.assertEqual(len(list((history / view).iterdir())), len(index))
@@ -89,7 +170,7 @@ class ClampTest(unittest.TestCase):
         numbers = list(versions(history))
         style = json.loads((source / "style.json").read_bytes())
         expected = (len(numbers) * style["frames_per_revision"] + style["transition_frames"]
-                    + style["fps"] * (2+style.get("turn_seconds",6)))
+                    + 2 * round(.25 * style["fps"]) + style["fps"] * (2+style.get("turn_seconds",6)))
         reference = None
         for view in ("3dpr", "assembled", "exploded"):
             timeline = json.loads((source / f"timeline_{view}.json").read_bytes())
@@ -97,7 +178,13 @@ class ClampTest(unittest.TestCase):
             self.assertEqual({shot["view"] for shot in timeline["shots"].values()}, {view})
             self.assertEqual(len(timeline["frames"]), expected)
             self.assertEqual(timeline["closeup"]["degrees"],360)
-            self.assertGreater(timeline["closeup"]["zoom"],1)
+            close = timeline["closeup"]
+            self.assertGreater(close["zoom"],1)
+            self.assertLess(close["exit_start"],close["exit_end"])
+            self.assertLess(close["exit_end"],close["start"])
+            self.assertEqual(close["zoom_end"]-close["start"],style["fps"])
+            self.assertLess(close["zoom_end"],close["turn"])
+            self.assertTrue(all(n==close["zoom_end"] for n in timeline["frames"][close["zoom_end"]-1:close["turn"]]))
             self.assertEqual(timeline["closeup"]["finish"]-timeline["closeup"]["turn"],
                              style["fps"]*style.get("turn_seconds",6))
             if reference is None:
@@ -137,6 +224,11 @@ class ClampTest(unittest.TestCase):
             self.assertEqual(layer.crop((slash,top,layer.width,h)).tobytes(),fixed)
             self.assertLess(layer.getbbox()[2],w*.12)
             if number == len(shots)-1:
+                held = lower_third(captions,counters,number,0)
+                leaving = lower_third(captions,counters,number,0,.5)
+                self.assertEqual(leaving.crop((0,0,w//2,held.height)).tobytes(),
+                                 held.crop((w//2,0,w,held.height)).tobytes())
+                self.assertIsNone(lower_third(captions,counters,number,0,1).getbbox())
                 continue
             for t in (0,.25,.49,.5,.75,1):
                 strip = lower_third(captions,counters,number,t)
@@ -159,7 +251,7 @@ class ClampTest(unittest.TestCase):
         settings = json.loads((source / "workbench.json").read_bytes())
         for film in ("3dpr", "assembled", "exploded"):
             scale = settings["scales"][film]
-            svg, metric = draw_mat(factor=scale)
+            svg, metric = draw_mat(factor=scale, front_mm=settings["front_mm"][film])
             exported = (source / f"mat_{film}.svg").read_text(encoding="utf-8")
             self.assertEqual(exported,svg)
             record = json.loads((source / f"mat_{film}.json").read_bytes())
@@ -169,7 +261,7 @@ class ClampTest(unittest.TestCase):
             labels = [node.text for node in tree.findall(".//{*}text")]
             self.assertEqual((metric["width"],metric["height"]), (594,420))
             self.assertEqual((tree.get("width"),tree.get("height")), ("594mm","420mm"))
-            self.assertEqual(labels, [str(i) for i in range(5,56,5)] + [str(i) for i in range(5,31,5)])
+            self.assertEqual(labels, [])
             self.assertNotIn("oomlout",svg.lower())
             self.assertNotIn("#FEC600",svg.upper())
             mark = ElementTree.parse(source / "oomlout.svg").find(".//{*}path")
@@ -177,8 +269,14 @@ class ClampTest(unittest.TestCase):
             self.assertEqual(mark.get("d").lower().count("m"),3)
             self.assertIn(mark.get("d"),svg)
             grid = tree.findall(".//{*}g[@stroke]/{*}path")
-            self.assertEqual(len(grid),56+31)
-            self.assertNotEqual(settings["camera_yaw_degrees"],0)
+            self.assertEqual(len(grid),57+40)
+            self.assertEqual(grid[0].get("d"), "M17 15 l0 390")
+            self.assertEqual(grid[-1].get("d"), "M17 405 l560 0")
+            self.assertGreaterEqual(min(float(line.get("stroke-width")) for line in grid), .4)
+            self.assertIn("translate(262 19.5)",svg)
+            self.assertEqual(settings["camera_yaw_degrees"],-11)
+            self.assertEqual(settings["camera_elevation_degrees"],38)
+            self.assertEqual(settings["lens_mm"],50)
             self.assertEqual(settings["model_accent"], "primary")
             with Image.open(source / f"mat_{film}.png") as image:
                 expected_height = image.width * metric["height"] / metric["width"]
@@ -200,3 +298,7 @@ class ClampTest(unittest.TestCase):
             style = json.loads((source / "style.json").read_bytes())
             self.assertEqual(image.size, (style["width"],style["height"]))
             image.verify()
+
+
+class LargeClampTest(ClampTest):
+    width = 7

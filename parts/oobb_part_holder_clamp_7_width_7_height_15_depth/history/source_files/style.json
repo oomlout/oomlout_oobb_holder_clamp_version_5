@@ -1,0 +1,51 @@
+{
+  "title": "OOBB development",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frames_per_revision": 78,
+  "fade_frames": 16,
+  "final_hold_frames": 72,
+  "samples": 6,
+  "primary": "#00B1B7",
+  "secondary": "#151719",
+  "yellow": "#FEC600",
+  "steel": "#ADB5BD",
+  "background": "#F6F4EF",
+  "ink": "#182B30",
+  "accent": "#006B71",
+  "roughness": 0.38,
+  "lights": [
+    [
+      "Key",
+      [
+        -2,
+        -3,
+        5
+      ],
+      2.8,
+      0.43
+    ],
+    [
+      "Fill",
+      [
+        3,
+        -1,
+        3
+      ],
+      1.25,
+      0.32
+    ],
+    [
+      "Rim",
+      [
+        0,
+        4,
+        4
+      ],
+      2.3,
+      0.28
+    ]
+  ],
+  "transition_frames": 22
+}

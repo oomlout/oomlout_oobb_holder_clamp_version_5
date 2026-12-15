@@ -151,6 +151,41 @@
       "split_y": -65,
       "yellow_y": -90,
       "view": "assembled"
+    },
+    "26": {
+      "title": "More room for the jam nuts",
+      "text": "A wider, deeper pocket lets the locked pair turn inside the slider.",
+      "split_y": -65,
+      "yellow_y": -90,
+      "view": "assembled"
+    },
+    "27": {
+      "title": "A sloping joint",
+      "text": "Matching 45° faces let the jaw and retainer print without a flat overhang.",
+      "split_y": -65,
+      "yellow_y": -90,
+      "view": "assembled"
+    },
+    "28": {
+      "title": "Captive retainer nuts",
+      "text": "The M3 nuts slide in along their flats and stay put as the screws tighten.",
+      "split_y": -65,
+      "yellow_y": -90,
+      "view": "assembled"
+    },
+    "29": {
+      "title": "Access from both jaws",
+      "text": "Rounded recesses open towards each other at columns 2 and 4.",
+      "split_y": -65,
+      "yellow_y": -90,
+      "view": "assembled"
+    },
+    "30": {
+      "title": "Thumbwheel standoff",
+      "text": "A 14 mm boss raises the grip by 3 mm within the original wheel depth.",
+      "split_y": -61.5,
+      "yellow_y": -89,
+      "view": "assembled"
     }
   },
   "clamp": true,

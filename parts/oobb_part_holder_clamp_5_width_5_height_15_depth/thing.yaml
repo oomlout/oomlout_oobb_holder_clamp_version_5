@@ -1,3 +1,5 @@
+access_depth: 5.2
+access_radius: 7
 axis: 9
 bip_39_2_word_array:
 - pyramid
@@ -30,17 +32,21 @@ bip_39_full_space: pyramid cream food whip dizzy patient budget impose rice fish
   stage
 bip_39_full_underscore: pyramid_cream_food_whip_dizzy_patient_budget_impose_rice_fish_industry_stage
 blind_floor: 14.25
+boss_depth: 3
+boss_diameter: 14
 corner: 7
 cover: 3
 cover_height: 18
 cover_width: 74
 deck: 18
 depth: 15
-development_note: ''
+development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into the
+  existing thumbwheel depth.
 directory: parts/oobb_part_holder_clamp_5_width_5_height_15_depth
 document_oobb_development: true
 drive_length: 80
-drive_seat: 11.2
+drive_radius: 7
+drive_seat: 12.6
 edge: 1.5
 fit: 0.25
 guide_length: 65
@@ -53,19 +59,26 @@ id_no_size: oobb_part_holder_clamp_5_width_5_height_15_depth
 id_no_type: oobb_part_holder_clamp_5_width_5_height_15_depth
 id_oobb: oobb_part_holder_clamp_5_width_5_height_15_depth
 inside_radius: 7
+jam_nut_thickness: 5
 kwargs:
+  access_depth: 5.2
+  access_radius: 7
   axis: 9
   blind_floor: 14.25
+  boss_depth: 3
+  boss_diameter: 14
   corner: 7
   cover: 3
   cover_height: 18
   cover_width: 74
   deck: 18
   depth: 15
-  development_note: ''
+  development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+    the existing thumbwheel depth.
   document_oobb_development: true
   drive_length: 80
-  drive_seat: 11.2
+  drive_radius: 7
+  drive_seat: 12.6
   edge: 1.5
   filter: ''
   fit: 0.25
@@ -74,7 +87,9 @@ kwargs:
   guide_x: 22.5
   height: 5
   inside_radius: 7
+  jam_nut_thickness: 5
   lip: 15
+  make_movie: false
   modes:
   - 3dpr
   - 'true'
@@ -113,13 +128,14 @@ kwargs:
     slot: 3
     x: 20.0
     y: -109.0
+  retainer_flats: 5.75
   return_length: 14
   return_width: 15
   screw_length: 20
   screw_seat: 15.5
   screw_x:
-  - -31
-  - 31
+  - -31.0
+  - 31.0
   screw_z:
   - 0
   slot_offset: 4.5
@@ -133,6 +149,7 @@ kwargs:
   typ: all
   wheel_depth: 13
   wheel_head: 4.4
+  wheel_nut_seat: 7.5
   wheel_radius: 16
   wheel_screw_length: 12
   wheel_screw_x: 10.5
@@ -142,6 +159,7 @@ link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/p
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
 lip: 15
+make_movie: false
 md5: af065d6b7d34034207638fb92af5ccea
 md5_10: af065d6b7d
 md5_10_upper: AF065D6B7D
@@ -162,18 +180,24 @@ name_upper: OOBB PART HOLDER CLAMP 5 WIDTH 5 HEIGHT 15 DEPTH
 nut_length: 5.5
 nut_wall: 3
 oobb_details:
+  access_depth: 5.2
+  access_radius: 7
   axis: 9
   blind_floor: 14.25
+  boss_depth: 3
+  boss_diameter: 14
   corner: 7
   cover: 3
   cover_height: 18
   cover_width: 74
   deck: 18
   depth: 15
-  development_note: ''
+  development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+    the existing thumbwheel depth.
   document_oobb_development: true
   drive_length: 80
-  drive_seat: 11.2
+  drive_radius: 7
+  drive_seat: 12.6
   edge: 1.5
   fit: 0.25
   guide_length: 65
@@ -181,6 +205,7 @@ oobb_details:
   guide_x: 22.5
   height: 5
   inside_radius: 7
+  jam_nut_thickness: 5
   lip: 15
   moving_rows: 2
   nut_length: 5.5
@@ -214,6 +239,7 @@ oobb_details:
     slot: 3
     x: 20.0
     y: -109.0
+  retainer_flats: 5.75
   return_length: 14
   return_width: 15
   run_scad: true
@@ -221,8 +247,8 @@ oobb_details:
   screw_length: 20
   screw_seat: 15.5
   screw_x: &id005
-  - -31
-  - 31
+  - -31.0
+  - 31.0
   screw_z: &id006
   - 0
   slot_offset: 4.5
@@ -235,6 +261,7 @@ oobb_details:
   taxonomy_7: 15_depth
   wheel_depth: 13
   wheel_head: 4.4
+  wheel_nut_seat: 7.5
   wheel_radius: 16
   wheel_screw_length: 12
   wheel_screw_x: 10.5
@@ -249,19 +276,25 @@ oomlout_ai_roboclick_1:
     convert_to_pdf: false
     convert_to_png: false
     dict_data:
+      access_depth: 5.2
+      access_radius: 7
       axis: 9
       blind_floor: 14.25
+      boss_depth: 3
+      boss_diameter: 14
       corner: 7
       cover: 3
       cover_height: 18
       cover_width: 74
       deck: 18
       depth: 15
-      development_note: ''
+      development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+        the existing thumbwheel depth.
       directory: parts\oobb_part_holder_clamp_5_width_5_height_15_depth
       document_oobb_development: true
       drive_length: 80
-      drive_seat: 11.2
+      drive_radius: 7
+      drive_seat: 12.6
       edge: 1.5
       fit: 0.25
       guide_length: 65
@@ -269,6 +302,7 @@ oomlout_ai_roboclick_1:
       guide_x: 22.5
       height: 5
       inside_radius: 7
+      jam_nut_thickness: 5
       lip: 15
       moving_rows: 2
       name: oobb_part_holder_clamp_5_width_5_height_15_depth
@@ -278,18 +312,24 @@ oomlout_ai_roboclick_1:
       nut_length: 5.5
       nut_wall: 3
       oobb_details:
+        access_depth: 5.2
+        access_radius: 7
         axis: 9
         blind_floor: 14.25
+        boss_depth: 3
+        boss_diameter: 14
         corner: 7
         cover: 3
         cover_height: 18
         cover_width: 74
         deck: 18
         depth: 15
-        development_note: ''
+        development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed
+          into the existing thumbwheel depth.
         document_oobb_development: true
         drive_length: 80
-        drive_seat: 11.2
+        drive_radius: 7
+        drive_seat: 12.6
         edge: 1.5
         fit: 0.25
         guide_length: 65
@@ -297,6 +337,7 @@ oomlout_ai_roboclick_1:
         guide_x: 22.5
         height: 5
         inside_radius: 7
+        jam_nut_thickness: 5
         lip: 15
         moving_rows: 2
         nut_length: 5.5
@@ -330,6 +371,7 @@ oomlout_ai_roboclick_1:
           slot: 3
           x: 20.0
           y: -109.0
+        retainer_flats: 5.75
         return_length: 14
         return_width: 15
         run_scad: true
@@ -337,8 +379,8 @@ oomlout_ai_roboclick_1:
         screw_length: 20
         screw_seat: 15.5
         screw_x: &id002
-        - -31
-        - 31
+        - -31.0
+        - 31.0
         screw_z: &id003
         - 0
         slot_offset: 4.5
@@ -351,6 +393,7 @@ oomlout_ai_roboclick_1:
         taxonomy_7: 15_depth
         wheel_depth: 13
         wheel_head: 4.4
+        wheel_nut_seat: 7.5
         wheel_radius: 16
         wheel_screw_length: 12
         wheel_screw_x: 10.5
@@ -358,6 +401,7 @@ oomlout_ai_roboclick_1:
         width: 5
       oobb_type: clamp
       pieces: *id001
+      retainer_flats: 5.75
       return_length: 14
       return_width: 15
       run_scad: true
@@ -385,6 +429,7 @@ oomlout_ai_roboclick_1:
       url_chat: ''
       wheel_depth: 13
       wheel_head: 4.4
+      wheel_nut_seat: 7.5
       wheel_radius: 16
       wheel_screw_length: 12
       wheel_screw_x: 10.5
@@ -400,6 +445,7 @@ oomlout_ai_roboclick_1:
 oomp_key: oomp_oobb_part_holder_clamp_5_width_5_height_15_depth
 pieces: *id004
 project_name: C:\gh\oomlout_oobb_holder_clamp_version_5
+retainer_flats: 5.75
 return_length: 14
 return_width: 15
 run_scad: true
@@ -523,6 +569,8 @@ taxonomy_7_upper_length_5: 15_DE
 taxonomy_8: ''
 taxonomy_9: ''
 thing:
+  access_depth: 5.2
+  access_radius: 7
   axis: 9
   bip_39_2_word_array:
   - pyramid
@@ -555,6 +603,8 @@ thing:
     industry stage
   bip_39_full_underscore: pyramid_cream_food_whip_dizzy_patient_budget_impose_rice_fish_industry_stage
   blind_floor: 14.25
+  boss_depth: 3
+  boss_diameter: 14
   classification: oobb
   color: ''
   components:
@@ -752,6 +802,114 @@ thing:
       - 0
       shape: cylinder
       type: negative
+  - - depth: 6.2
+      h: 6.2
+      inclusion: laser
+      pos:
+      - -15.0
+      - -15.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 3dpr
+      pos:
+      - -15.0
+      - -15.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 'true'
+      pos:
+      - -15.0
+      - -15.0
+      - 12.8
+      r: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - - pos:
+        - -22.0
+        - -23.0
+        - 12.8
+        shape: cube
+        size:
+        - 14
+        - 8
+        - 6.2
+        type: negative
+  - - depth: 6.2
+      h: 6.2
+      inclusion: laser
+      pos:
+      - 15.0
+      - -15.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 3dpr
+      pos:
+      - 15.0
+      - -15.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 'true'
+      pos:
+      - 15.0
+      - -15.0
+      - 12.8
+      r: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - - pos:
+        - 8.0
+        - -23.0
+        - 12.8
+        shape: cube
+        size:
+        - 14
+        - 8
+        - 6.2
+        type: negative
   - - objects:
       - clearance: ''
         depth: 5.5
@@ -1986,16 +2144,27 @@ thing:
       - 0
       type: rotation
       typetype: positive
-  - - - pos:
-        - -38.5
-        - -60.0
-        - -1
-        shape: cube
-        size:
-        - 77
-        - 4
-        - 19
-        type: negative
+  - - module: clamp_seam_cut
+      module_kwargs:
+        profile:
+        - - -4
+          - -1
+        - - 0
+          - -1
+        - - 0
+          - 18
+        - - -4
+          - 22
+        span: 74
+      pos:
+      - 0
+      - -56.0
+      - 0
+      shape: raw_scad
+      source: "// Extrude a cut in the YZ plane along the width of the jaw.\nmodule\
+        \ clamp_seam_cut(span, profile) {\n    rotate([90, 0, 90])\n        linear_extrude(height=span+2,\
+        \ center=true) polygon(profile);\n}\n"
+      type: negative
   - - module: clamp_lip
       module_kwargs:
         edge: 1.5
@@ -2156,6 +2325,198 @@ thing:
       - 0
       shape: cylinder
       type: negative
+  - - depth: 20
+      h: 20
+      inclusion: laser
+      pos:
+      - -15.0
+      - -37.0
+      - -1
+      r: 3.0
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 20
+      h: 20
+      inclusion: 3dpr
+      pos:
+      - -15.0
+      - -37.0
+      - -1
+      r: 3.25
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 20
+      h: 20
+      inclusion: 'true'
+      pos:
+      - -15.0
+      - -37.0
+      - -1
+      r: 3.0
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - depth: 6.2
+      h: 6.2
+      inclusion: laser
+      pos:
+      - -15.0
+      - -37.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 3dpr
+      pos:
+      - -15.0
+      - -37.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 'true'
+      pos:
+      - -15.0
+      - -37.0
+      - 12.8
+      r: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - - pos:
+        - -22.0
+        - -37.0
+        - 12.8
+        shape: cube
+        size:
+        - 14
+        - 8
+        - 6.2
+        type: negative
+  - - depth: 20
+      h: 20
+      inclusion: laser
+      pos:
+      - 15.0
+      - -37.0
+      - -1
+      r: 3.0
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 20
+      h: 20
+      inclusion: 3dpr
+      pos:
+      - 15.0
+      - -37.0
+      - -1
+      r: 3.25
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 20
+      h: 20
+      inclusion: 'true'
+      pos:
+      - 15.0
+      - -37.0
+      - -1
+      r: 3.0
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - depth: 6.2
+      h: 6.2
+      inclusion: laser
+      pos:
+      - 15.0
+      - -37.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 3dpr
+      pos:
+      - 15.0
+      - -37.0
+      - 12.8
+      r: 7
+      radius: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+    - depth: 6.2
+      h: 6.2
+      inclusion: 'true'
+      pos:
+      - 15.0
+      - -37.0
+      - 12.8
+      r: 7
+      rot:
+      - 0
+      - 0
+      - 0
+      shape: cylinder
+      type: negative
+  - - - pos:
+        - 8.0
+        - -37.0
+        - 12.8
+        shape: cube
+        size:
+        - 14
+        - 8
+        - 6.2
+        type: negative
   - - objects:
       - clearance: ''
         depth: 4.3
@@ -2634,44 +2995,44 @@ thing:
       - 0
       type: rotation
       typetype: negative
-  - - depth: 11.2
-      h: 11.2
+  - - depth: 12.6
+      h: 12.6
       inclusion: laser
       pos:
       - 0
       - -56.0
       - 9
-      r: 6.25
-      radius: 6.25
+      r: 7
+      radius: 7
       rot:
       - -90
       - 0
       - 0
       shape: cylinder
       type: negative
-    - depth: 11.2
-      h: 11.2
+    - depth: 12.6
+      h: 12.6
       inclusion: 3dpr
       pos:
       - 0
       - -56.0
       - 9
-      r: 6.25
-      radius: 6.25
+      r: 7
+      radius: 7
       rot:
       - -90
       - 0
       - 0
       shape: cylinder
       type: negative
-    - depth: 11.2
-      h: 11.2
+    - depth: 12.6
+      h: 12.6
       inclusion: 'true'
       pos:
       - 0
       - -56.0
       - 9
-      r: 6.25
+      r: 7
       rot:
       - -90
       - 0
@@ -2682,7 +3043,7 @@ thing:
       h: 21.5
       inclusion: laser
       pos:
-      - -31
+      - -31.0
       - -59.0
       - 9
       r: 1.5
@@ -2696,7 +3057,7 @@ thing:
       h: 21.5
       inclusion: 3dpr
       pos:
-      - -31
+      - -31.0
       - -59.0
       - 9
       r: 1.8
@@ -2710,7 +3071,7 @@ thing:
       h: 21.5
       inclusion: 'true'
       pos:
-      - -31
+      - -31.0
       - -59.0
       - 9
       r: 1.5
@@ -2723,106 +3084,16 @@ thing:
   - - objects:
       - - - clearance: side
             depth: 3
-            inclusion: laser
-            pos:
-            - 0
-            - -2.7483316189099156
-            - 0
-            shape: cube
-            sides: 6
-            size:
-            - 7
-            - 5.496663237819831
-            - 3
-            type: positive
-      - clearance: side
-        depth: 3
-        height: 3
-        inclusion: laser
-        pos:
-        - 0
-        - 0
-        - 0
-        r: 3.1734999999999998
-        shape: polyg
-        sides: 6
-        type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - -0.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - -0.6
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - 3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - 3.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - clearance: side
-            depth: 3
             inclusion: 3dpr
             pos:
             - 0
-            - -2.9981799479017264
+            - -2.875
             - 0
             shape: cube
             sides: 6
             size:
-            - 7
-            - 5.996359895803453
+            - 7.5
+            - 5.75
             - 3
             type: positive
       - clearance: side
@@ -2833,97 +3104,7 @@ thing:
         - 0
         - 0
         - 0
-        r: 3.4619999999999997
-        shape: polyg
-        sides: 6
-        type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - -0.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - -0.6
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - 3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - 3.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - clearance: side
-            depth: 3
-            inclusion: 'true'
-            pos:
-            - 0
-            - -2.7483316189099156
-            - 0
-            shape: cube
-            sides: 6
-            size:
-            - 7
-            - 5.496663237819831
-            - 3
-            type: positive
-      - clearance: side
-        depth: 3
-        height: 3
-        inclusion: 'true'
-        pos:
-        - 0
-        - 0
-        - 0
-        r: 3.1734999999999998
+        r: 3.3197640478403483
         shape: polyg
         sides: 6
         type: positive
@@ -2992,7 +3173,7 @@ thing:
                   - 0.3
                   type: positive
       pos:
-      - -31
+      - -31.0
       - -40.5
       - 9
       rot:
@@ -3001,24 +3182,213 @@ thing:
       - 0
       type: rotation
       typetype: negative
-  - - - depth: 15
-        height: 2
+  - - objects:
+      - - - clearance: side
+            depth: 3
+            inclusion: 'true'
+            pos:
+            - 0
+            - -2.75
+            - 0
+            shape: cube
+            sides: 6
+            size:
+            - 7.5
+            - 5.5
+            - 3
+            type: positive
+      - clearance: side
+        depth: 3
+        height: 3
+        inclusion: 'true'
         pos:
-        - -38.2
-        - -43.55
-        - 5.95
-        shape: cube
-        size:
-        - 7.4
-        - 3.1
-        - 6.1
-        type: negative
-        width: 5
+        - 0
+        - 0
+        - 0
+        r: 3.1754264805429417
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 3.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - -31.0
+      - -40.5
+      - 9
+      rot:
+      - 90
+      - 180
+      - 0
+      type: rotation
+      typetype: negative
+  - - objects:
+      - - - clearance: side
+            depth: 3
+            inclusion: laser
+            pos:
+            - 0
+            - -2.75
+            - 0
+            shape: cube
+            sides: 6
+            size:
+            - 7.5
+            - 5.5
+            - 3
+            type: positive
+      - clearance: side
+        depth: 3
+        height: 3
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1754264805429417
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 3.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - -31.0
+      - -40.5
+      - 9
+      rot:
+      - 90
+      - 180
+      - 0
+      type: rotation
+      typetype: negative
   - - depth: 21.5
       h: 21.5
       inclusion: laser
       pos:
-      - 31
+      - 31.0
       - -59.0
       - 9
       r: 1.5
@@ -3032,7 +3402,7 @@ thing:
       h: 21.5
       inclusion: 3dpr
       pos:
-      - 31
+      - 31.0
       - -59.0
       - 9
       r: 1.8
@@ -3046,7 +3416,7 @@ thing:
       h: 21.5
       inclusion: 'true'
       pos:
-      - 31
+      - 31.0
       - -59.0
       - 9
       r: 1.5
@@ -3059,106 +3429,16 @@ thing:
   - - objects:
       - - - clearance: side
             depth: 3
-            inclusion: laser
-            pos:
-            - 0
-            - -2.7483316189099156
-            - 0
-            shape: cube
-            sides: 6
-            size:
-            - 7
-            - 5.496663237819831
-            - 3
-            type: positive
-      - clearance: side
-        depth: 3
-        height: 3
-        inclusion: laser
-        pos:
-        - 0
-        - 0
-        - 0
-        r: 3.1734999999999998
-        shape: polyg
-        sides: 6
-        type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - -0.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - -0.6
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - 3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - 3.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - clearance: side
-            depth: 3
             inclusion: 3dpr
             pos:
             - 0
-            - -2.9981799479017264
+            - -2.875
             - 0
             shape: cube
             sides: 6
             size:
-            - 7
-            - 5.996359895803453
+            - 7.5
+            - 5.75
             - 3
             type: positive
       - clearance: side
@@ -3169,97 +3449,7 @@ thing:
         - 0
         - 0
         - 0
-        r: 3.4619999999999997
-        shape: polyg
-        sides: 6
-        type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - -0.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - -0.6
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -3.25
-                  - 3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 6.5
-                  - 0.3
-                  type: positive
-          - - - - clearance: side
-                  depth: 3
-                  inclusion: 3dpr
-                  pos:
-                  - -1.75
-                  - -1.75
-                  - 3.3
-                  rotX: 0
-                  rotY: 0
-                  rotZ: 0
-                  shape: cube
-                  size:
-                  - 3.5
-                  - 3.5
-                  - 0.3
-                  type: positive
-      - - - clearance: side
-            depth: 3
-            inclusion: 'true'
-            pos:
-            - 0
-            - -2.7483316189099156
-            - 0
-            shape: cube
-            sides: 6
-            size:
-            - 7
-            - 5.496663237819831
-            - 3
-            type: positive
-      - clearance: side
-        depth: 3
-        height: 3
-        inclusion: 'true'
-        pos:
-        - 0
-        - 0
-        - 0
-        r: 3.1734999999999998
+        r: 3.3197640478403483
         shape: polyg
         sides: 6
         type: positive
@@ -3328,7 +3518,7 @@ thing:
                   - 0.3
                   type: positive
       pos:
-      - 31
+      - 31.0
       - -40.5
       - 9
       rot:
@@ -3337,19 +3527,208 @@ thing:
       - 0
       type: rotation
       typetype: negative
-  - - - depth: 15
-        height: 2
+  - - objects:
+      - - - clearance: side
+            depth: 3
+            inclusion: 'true'
+            pos:
+            - 0
+            - -2.75
+            - 0
+            shape: cube
+            sides: 6
+            size:
+            - 7.5
+            - 5.5
+            - 3
+            type: positive
+      - clearance: side
+        depth: 3
+        height: 3
+        inclusion: 'true'
         pos:
-        - 30.8
-        - -43.55
-        - 5.95
-        shape: cube
-        size:
-        - 7.4
-        - 3.1
-        - 6.1
-        type: negative
-        width: 5
+        - 0
+        - 0
+        - 0
+        r: 3.1754264805429417
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 3.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - 31.0
+      - -40.5
+      - 9
+      rot:
+      - 90
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
+  - - objects:
+      - - - clearance: side
+            depth: 3
+            inclusion: laser
+            pos:
+            - 0
+            - -2.75
+            - 0
+            shape: cube
+            sides: 6
+            size:
+            - 7.5
+            - 5.5
+            - 3
+            type: positive
+      - clearance: side
+        depth: 3
+        height: 3
+        inclusion: laser
+        pos:
+        - 0
+        - 0
+        - 0
+        r: 3.1754264805429417
+        shape: polyg
+        sides: 6
+        type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - -0.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - -0.6
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      - - - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -3.25
+                  - 3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 6.5
+                  - 0.3
+                  type: positive
+          - - - - clearance: side
+                  depth: 3
+                  inclusion: 3dpr
+                  pos:
+                  - -1.75
+                  - -1.75
+                  - 3.3
+                  rotX: 0
+                  rotY: 0
+                  rotZ: 0
+                  shape: cube
+                  size:
+                  - 3.5
+                  - 3.5
+                  - 0.3
+                  type: positive
+      pos:
+      - 31.0
+      - -40.5
+      - 9
+      rot:
+      - 90
+      - 0
+      - 0
+      type: rotation
+      typetype: negative
   - - depth: 17.5
       h: 17.5
       inclusion: laser
@@ -4022,13 +4401,13 @@ thing:
         - 5.6
         type: negative
         width: 5
-  - - depth: 17.5
-      h: 17.5
+  - - depth: 16.75
+      h: 16.75
       inclusion: laser
       pos:
       - 0.0
       - -52.0
-      - 16.5
+      - 17.25
       r: 3.0
       rot:
       - 0
@@ -4036,13 +4415,13 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 17.5
-      h: 17.5
+    - depth: 16.75
+      h: 16.75
       inclusion: 3dpr
       pos:
       - 0.0
       - -52.0
-      - 16.5
+      - 17.25
       r: 3.25
       rot:
       - 0
@@ -4050,13 +4429,13 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 17.5
-      h: 17.5
+    - depth: 16.75
+      h: 16.75
       inclusion: 'true'
       pos:
       - 0.0
       - -52.0
-      - 16.5
+      - 17.25
       r: 3.0
       rot:
       - 0
@@ -5039,7 +5418,7 @@ thing:
           size:
           - 74
           - 29
-          - 18
+          - 21
         pos:
         - 0
         - 0
@@ -5064,6 +5443,27 @@ thing:
       - 0
       type: rotation
       typetype: positive
+  - - module: clamp_seam_cut
+      module_kwargs:
+        profile:
+        - - -1
+          - -1
+        - - 5
+          - -1
+        - - 5
+          - 4
+        - - 4
+          - 4
+        span: 74
+      pos:
+      - 0
+      - -67.0
+      - 0
+      shape: raw_scad
+      source: "// Extrude a cut in the YZ plane along the width of the jaw.\nmodule\
+        \ clamp_seam_cut(span, profile) {\n    rotate([90, 0, 90])\n        linear_extrude(height=span+2,\
+        \ center=true) polygon(profile);\n}\n"
+      type: negative
   - - - pos:
         - -37.5
         - -85.5
@@ -5071,7 +5471,7 @@ thing:
         shape: cube
         size:
         - 75
-        - 19
+        - 22
         - 29
         type: negative
   - - depth: 3
@@ -5247,7 +5647,7 @@ thing:
           shape: cylinder
           type: positive
       pos:
-      - -31
+      - -31.0
       - -76.0
       - 3
       rot:
@@ -5387,7 +5787,7 @@ thing:
           shape: cylinder
           type: positive
       pos:
-      - 31
+      - 31.0
       - -76.0
       - 3
       rot:
@@ -5396,8 +5796,8 @@ thing:
       - 0
       type: rotation
       typetype: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos: &id007
       - -20.0
@@ -5407,23 +5807,49 @@ thing:
       radius: 16
       shape: cylinder
       type: positive
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos: *id007
       r: 16
       radius: 16
       shape: cylinder
       type: positive
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos: *id007
       r: 16
       shape: cylinder
       type: positive
-  - - depth: 13
-      h: 13
+  - - depth: 3
+      h: 3
+      inclusion: laser
+      pos: &id008
+      - -20.0
+      - -109.0
+      - 10.0
+      r: 7.0
+      radius: 7.0
+      shape: cylinder
+      type: positive
+    - depth: 3
+      h: 3
+      inclusion: 3dpr
+      pos: *id008
+      r: 7.0
+      radius: 7.0
+      shape: cylinder
+      type: positive
+    - depth: 3
+      h: 3
+      inclusion: 'true'
+      pos: *id008
+      r: 7.0
+      shape: cylinder
+      type: positive
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -4.049322660269953
@@ -5437,8 +5863,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -4.049322660269953
@@ -5452,8 +5878,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -4.049322660269953
@@ -5466,8 +5892,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -4.442081273637175
@@ -5481,8 +5907,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -4.442081273637175
@@ -5496,8 +5922,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -4.442081273637175
@@ -5510,8 +5936,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -5.217927479819412
@@ -5525,8 +5951,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -5.217927479819412
@@ -5540,8 +5966,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -5.217927479819412
@@ -5554,8 +5980,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -6.357757370334523
@@ -5569,8 +5995,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -6.357757370334523
@@ -5584,8 +6010,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -6.357757370334523
@@ -5598,8 +6024,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -7.833504550399505
@@ -5613,8 +6039,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -7.833504550399505
@@ -5628,8 +6054,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -7.833504550399505
@@ -5642,8 +6068,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -9.60883122671706
@@ -5657,8 +6083,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -9.60883122671706
@@ -5672,8 +6098,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -9.60883122671706
@@ -5686,8 +6112,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -11.640022964544817
@@ -5701,8 +6127,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -11.640022964544817
@@ -5716,8 +6142,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -11.640022964544817
@@ -5730,8 +6156,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -13.877065082158563
@@ -5745,8 +6171,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -13.877065082158563
@@ -5760,8 +6186,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -13.877065082158563
@@ -5774,8 +6200,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -16.26487417830551
@@ -5789,8 +6215,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -16.26487417830551
@@ -5804,8 +6230,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -16.26487417830551
@@ -5818,8 +6244,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -18.74465446835448
@@ -5833,8 +6259,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -18.74465446835448
@@ -5848,8 +6274,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -18.74465446835448
@@ -5862,8 +6288,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -21.255345531645517
@@ -5877,8 +6303,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -21.255345531645517
@@ -5892,8 +6318,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -21.255345531645517
@@ -5906,8 +6332,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -23.735125821694485
@@ -5921,8 +6347,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -23.735125821694485
@@ -5936,8 +6362,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -23.735125821694485
@@ -5950,8 +6376,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -26.122934917841434
@@ -5965,8 +6391,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -26.122934917841434
@@ -5980,8 +6406,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -26.122934917841434
@@ -5994,8 +6420,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -28.35997703545518
@@ -6009,8 +6435,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -28.35997703545518
@@ -6024,8 +6450,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -28.35997703545518
@@ -6038,8 +6464,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -30.391168773282935
@@ -6053,8 +6479,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -30.391168773282935
@@ -6068,8 +6494,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -30.391168773282935
@@ -6082,8 +6508,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -32.1664954496005
@@ -6097,8 +6523,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -32.1664954496005
@@ -6112,8 +6538,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -32.1664954496005
@@ -6126,8 +6552,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -33.642242629665475
@@ -6141,8 +6567,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -33.642242629665475
@@ -6156,8 +6582,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -33.642242629665475
@@ -6170,8 +6596,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -34.78207252018059
@@ -6185,8 +6611,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -34.78207252018059
@@ -6200,8 +6626,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -34.78207252018059
@@ -6214,8 +6640,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -35.55791872636283
@@ -6229,8 +6655,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -35.55791872636283
@@ -6244,8 +6670,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -35.55791872636283
@@ -6258,8 +6684,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -35.95067733973005
@@ -6273,8 +6699,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -35.95067733973005
@@ -6288,8 +6714,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -35.95067733973005
@@ -6302,8 +6728,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -35.95067733973005
@@ -6317,8 +6743,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -35.95067733973005
@@ -6332,8 +6758,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -35.95067733973005
@@ -6346,8 +6772,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -35.55791872636283
@@ -6361,8 +6787,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -35.55791872636283
@@ -6376,8 +6802,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -35.55791872636283
@@ -6390,8 +6816,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -34.78207252018059
@@ -6405,8 +6831,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -34.78207252018059
@@ -6420,8 +6846,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -34.78207252018059
@@ -6434,8 +6860,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -33.642242629665475
@@ -6449,8 +6875,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -33.642242629665475
@@ -6464,8 +6890,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -33.642242629665475
@@ -6478,8 +6904,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -32.166495449600504
@@ -6493,8 +6919,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -32.166495449600504
@@ -6508,8 +6934,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -32.166495449600504
@@ -6522,8 +6948,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -30.391168773282946
@@ -6537,8 +6963,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -30.391168773282946
@@ -6552,8 +6978,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -30.391168773282946
@@ -6566,8 +6992,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -28.359977035455177
@@ -6581,8 +7007,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -28.359977035455177
@@ -6596,8 +7022,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -28.359977035455177
@@ -6610,8 +7036,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -26.122934917841434
@@ -6625,8 +7051,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -26.122934917841434
@@ -6640,8 +7066,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -26.122934917841434
@@ -6654,8 +7080,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -23.735125821694496
@@ -6669,8 +7095,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -23.735125821694496
@@ -6684,8 +7110,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -23.735125821694496
@@ -6698,8 +7124,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -21.255345531645528
@@ -6713,8 +7139,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -21.255345531645528
@@ -6728,8 +7154,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -21.255345531645528
@@ -6742,8 +7168,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -18.744654468354476
@@ -6757,8 +7183,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -18.744654468354476
@@ -6772,8 +7198,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -18.744654468354476
@@ -6786,8 +7212,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -16.264874178305508
@@ -6801,8 +7227,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -16.264874178305508
@@ -6816,8 +7242,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -16.264874178305508
@@ -6830,8 +7256,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -13.877065082158573
@@ -6845,8 +7271,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -13.877065082158573
@@ -6860,8 +7286,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -13.877065082158573
@@ -6874,8 +7300,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -11.640022964544826
@@ -6889,8 +7315,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -11.640022964544826
@@ -6904,8 +7330,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -11.640022964544826
@@ -6918,8 +7344,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -9.608831226717058
@@ -6933,8 +7359,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -9.608831226717058
@@ -6948,8 +7374,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -9.608831226717058
@@ -6962,8 +7388,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -7.833504550399503
@@ -6977,8 +7403,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -7.833504550399503
@@ -6992,8 +7418,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -7.833504550399503
@@ -7006,8 +7432,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -6.3577573703345305
@@ -7021,8 +7447,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -6.3577573703345305
@@ -7036,8 +7462,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -6.3577573703345305
@@ -7050,8 +7476,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -5.217927479819416
@@ -7065,8 +7491,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -5.217927479819416
@@ -7080,8 +7506,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -5.217927479819416
@@ -7094,8 +7520,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -4.442081273637173
@@ -7109,8 +7535,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -4.442081273637173
@@ -7124,8 +7550,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -4.442081273637173
@@ -7138,8 +7564,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -4.049322660269953
@@ -7153,8 +7579,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -4.049322660269953
@@ -7168,8 +7594,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -4.049322660269953
@@ -7456,15 +7882,15 @@ thing:
       pos:
       - -20.0
       - -109.0
-      - 8.6
+      - 0
       rot:
       - 0
       - 0
       - 0
       type: rotation
       typetype: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -30.5
@@ -7477,8 +7903,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -30.5
@@ -7491,8 +7917,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -30.5
@@ -7507,8 +7933,8 @@ thing:
       type: negative
   - - objects:
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: laser
         pos:
         - 0
@@ -7519,7 +7945,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7535,7 +7961,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7551,12 +7977,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7567,12 +7993,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7583,8 +8009,8 @@ thing:
                   - 0.3
                   type: positive
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: 3dpr
         pos:
         - 0
@@ -7595,7 +8021,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7611,7 +8037,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7627,12 +8053,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7643,12 +8069,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7659,8 +8085,8 @@ thing:
                   - 0.3
                   type: positive
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: 'true'
         pos:
         - 0
@@ -7671,7 +8097,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7687,7 +8113,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7703,12 +8129,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7719,12 +8145,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7737,15 +8163,15 @@ thing:
       pos:
       - -30.5
       - -109.0
-      - 0
+      - 5.5
       rot:
       - 0
       - 0
       - 90
       type: rotation
       typetype: negative
-  - - depth: 13
-      h: 13
+  - - depth: 10
+      h: 10
       inclusion: laser
       pos:
       - -9.5
@@ -7758,8 +8184,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 3dpr
       pos:
       - -9.5
@@ -7772,8 +8198,8 @@ thing:
       - 0
       shape: cylinder
       type: negative
-    - depth: 13
-      h: 13
+    - depth: 10
+      h: 10
       inclusion: 'true'
       pos:
       - -9.5
@@ -7788,8 +8214,8 @@ thing:
       type: negative
   - - objects:
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: laser
         pos:
         - 0
@@ -7800,7 +8226,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7816,7 +8242,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7832,12 +8258,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7848,12 +8274,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7864,8 +8290,8 @@ thing:
                   - 0.3
                   type: positive
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: 3dpr
         pos:
         - 0
@@ -7876,7 +8302,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7892,7 +8318,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7908,12 +8334,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7924,12 +8350,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -7940,8 +8366,8 @@ thing:
                   - 0.3
                   type: positive
       - clearance: ''
-        depth: 7.5
-        height: 7.5
+        depth: 4.5
+        height: 4.5
         inclusion: 'true'
         pos:
         - 0
@@ -7952,7 +8378,7 @@ thing:
         sides: 6
         type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7968,7 +8394,7 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
@@ -7984,12 +8410,12 @@ thing:
                   - 0.3
                   type: positive
       - - - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -3.25
-                  - 7.5
+                  - 4.5
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -8000,12 +8426,12 @@ thing:
                   - 0.3
                   type: positive
           - - - - clearance: ''
-                  depth: 7.5
+                  depth: 4.5
                   inclusion: 3dpr
                   pos:
                   - -1.75
                   - -1.75
-                  - 7.8
+                  - 4.8
                   rotX: 0
                   rotY: 0
                   rotZ: 0
@@ -8018,7 +8444,7 @@ thing:
       pos:
       - -9.5
       - -109.0
-      - 0
+      - 5.5
       rot:
       - 0
       - 0
@@ -10190,6 +10616,54 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
+  - depth: 6.2
+    pos:
+    - -15.0
+    - -15.0
+    - 12.8
+    radius: 7
+    radius_name: ''
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - pos:
+    - -15.0
+    - -19.0
+    - 12.8
+    shape: oobb_cube_center
+    size:
+    - 14
+    - 8
+    - 6.2
+    type: negative
+    zz: bottom
+  - depth: 6.2
+    pos:
+    - 15.0
+    - -15.0
+    - 12.8
+    radius: 7
+    radius_name: ''
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - pos:
+    - 15.0
+    - -19.0
+    - 12.8
+    shape: oobb_cube_center
+    size:
+    - 14
+    - 8
+    - 6.2
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 5.5
     overhang: true
@@ -10204,18 +10678,24 @@ thing:
     - 90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -10224,7 +10704,9 @@ thing:
     guide_x: 22.5
     height: 3
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -10239,14 +10721,15 @@ thing:
     - 0
     - -16.25
     - 0
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -10266,14 +10749,19 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
     wheel_standoff: 1.4
     width: 5
     zz: bottom
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     both_holes: false
     corner: 7
     cover: 3
@@ -10281,10 +10769,12 @@ thing:
     cover_width: 74
     deck: 18
     depth: 100
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -10294,7 +10784,9 @@ thing:
     height: 3
     holes: all
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -10309,14 +10801,15 @@ thing:
     - 0
     - 0
     - 0
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_holes
@@ -10332,6 +10825,7 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -10525,17 +11019,27 @@ thing:
     top_edge: 1.5
     type: positive
     width_mm: 74
-  - pos:
+  - module: clamp_seam_cut
+    module_kwargs:
+      profile:
+      - - -4
+        - -1
+      - - 0
+        - -1
+      - - 0
+        - 18
+      - - -4
+        - 22
+      span: 74
+    pos:
     - 0
-    - -58.0
-    - -1
-    shape: oobb_cube_center
-    size:
-    - 77
-    - 4
-    - 19
+    - -56.0
+    - 0
+    shape: raw_scad
+    source: "// Extrude a cut in the YZ plane along the width of the jaw.\nmodule\
+      \ clamp_seam_cut(span, profile) {\n    rotate([90, 0, 90])\n        linear_extrude(height=span+2,\
+      \ center=true) polygon(profile);\n}\n"
     type: negative
-    zz: bottom
   - module: clamp_lip
     module_kwargs:
       edge: 1.5
@@ -10606,6 +11110,78 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
+  - depth: 20
+    pos:
+    - -15.0
+    - -37.0
+    - -1
+    radius_name: m6
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - depth: 6.2
+    pos:
+    - -15.0
+    - -37.0
+    - 12.8
+    radius: 7
+    radius_name: ''
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - pos:
+    - -15.0
+    - -33.0
+    - 12.8
+    shape: oobb_cube_center
+    size:
+    - 14
+    - 8
+    - 6.2
+    type: negative
+    zz: bottom
+  - depth: 20
+    pos:
+    - 15.0
+    - -37.0
+    - -1
+    radius_name: m6
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - depth: 6.2
+    pos:
+    - 15.0
+    - -37.0
+    - 12.8
+    radius: 7
+    radius_name: ''
+    rot:
+    - 0
+    - 0
+    - 0
+    shape: oobb_hole
+    type: negative
+  - pos:
+    - 15.0
+    - -33.0
+    - 12.8
+    shape: oobb_cube_center
+    size:
+    - 14
+    - 8
+    - 6.2
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 4.3
     overhang: true
@@ -10634,12 +11210,12 @@ thing:
     - 0
     shape: oobb_nut
     type: negative
-  - depth: 11.2
+  - depth: 12.6
     pos:
     - 0
     - -56.0
     - 9
-    radius: 6.25
+    radius: 7
     radius_name: ''
     rot:
     - -90
@@ -10649,7 +11225,7 @@ thing:
     type: negative
   - depth: 21.5
     pos:
-    - -31
+    - -31.0
     - -59.0
     - 9
     radius_name: m3
@@ -10660,11 +11236,13 @@ thing:
     shape: oobb_hole
     type: negative
   - clearance: side
-    clearance_side_length: 7
+    clearance_side_length: 7.5
+    clearance_tightness: -0.14223595215965146
     depth: 3
+    mode: 3dpr
     overhang: true
     pos:
-    - -31
+    - -31.0
     - -40.5
     - 9
     radius_name: m3
@@ -10674,77 +11252,43 @@ thing:
     - 0
     shape: oobb_nut
     type: negative
-  - axis: 9
-    blind_floor: 14.25
-    corner: 7
-    cover: 3
-    cover_height: 18
-    cover_width: 74
-    deck: 18
-    depth: 15
-    development_note: ''
-    document_oobb_development: true
-    drive_length: 80
-    drive_seat: 11.2
-    edge: 1.5
-    filter: ''
-    fit: 0.25
-    guide_length: 65
-    guide_seat: 4.3
-    guide_x: 22.5
-    height: 2
-    inside_radius: 7
-    lip: 15
-    modes:
-    - 3dpr
-    - 'true'
-    moving_rows: 2
-    navigation: false
-    nut_length: 5.5
-    nut_wall: 3
-    oomp_mode: project
-    oomp_run: true
-    overwrite: true
+  - clearance: side
+    clearance_side_length: 7.5
+    clearance_tightness: 0.0019264805429419773
+    depth: 3
+    mode: 'true'
+    overhang: true
     pos:
-    - -34.5
-    - -42.0
+    - -31.0
+    - -40.5
     - 9
-    return_length: 14
-    return_width: 15
-    save_type: all
-    screw_length: 20
-    screw_seat: 15.5
-    screw_x:
-    - -31
-    - 31
-    screw_z:
+    radius_name: m3
+    rot:
+    - 90
+    - 180
     - 0
-    shape: oobb_cube_center
-    size:
-    - 7.4
-    - 3.1
-    - 6.1
-    slot_offset: 4.5
-    taxonomy_1: oobb
-    taxonomy_2: part
-    taxonomy_3: holder
-    taxonomy_4: clamp
-    taxonomy_5: 5_width
-    taxonomy_6: 5_height
-    taxonomy_7: 15_depth
-    typ: all
+    shape: oobb_nut
     type: negative
-    wheel_depth: 13
-    wheel_head: 4.4
-    wheel_radius: 16
-    wheel_screw_length: 12
-    wheel_screw_x: 10.5
-    wheel_standoff: 1.4
-    width: 5
-    zz: middle
+  - clearance: side
+    clearance_side_length: 7.5
+    clearance_tightness: 0.0019264805429419773
+    depth: 3
+    mode: laser
+    overhang: true
+    pos:
+    - -31.0
+    - -40.5
+    - 9
+    radius_name: m3
+    rot:
+    - 90
+    - 180
+    - 0
+    shape: oobb_nut
+    type: negative
   - depth: 21.5
     pos:
-    - 31
+    - 31.0
     - -59.0
     - 9
     radius_name: m3
@@ -10755,11 +11299,13 @@ thing:
     shape: oobb_hole
     type: negative
   - clearance: side
-    clearance_side_length: 7
+    clearance_side_length: 7.5
+    clearance_tightness: -0.14223595215965146
     depth: 3
+    mode: 3dpr
     overhang: true
     pos:
-    - 31
+    - 31.0
     - -40.5
     - 9
     radius_name: m3
@@ -10769,74 +11315,40 @@ thing:
     - 0
     shape: oobb_nut
     type: negative
-  - axis: 9
-    blind_floor: 14.25
-    corner: 7
-    cover: 3
-    cover_height: 18
-    cover_width: 74
-    deck: 18
-    depth: 15
-    development_note: ''
-    document_oobb_development: true
-    drive_length: 80
-    drive_seat: 11.2
-    edge: 1.5
-    filter: ''
-    fit: 0.25
-    guide_length: 65
-    guide_seat: 4.3
-    guide_x: 22.5
-    height: 2
-    inside_radius: 7
-    lip: 15
-    modes:
-    - 3dpr
-    - 'true'
-    moving_rows: 2
-    navigation: false
-    nut_length: 5.5
-    nut_wall: 3
-    oomp_mode: project
-    oomp_run: true
-    overwrite: true
+  - clearance: side
+    clearance_side_length: 7.5
+    clearance_tightness: 0.0019264805429419773
+    depth: 3
+    mode: 'true'
+    overhang: true
     pos:
-    - 34.5
-    - -42.0
+    - 31.0
+    - -40.5
     - 9
-    return_length: 14
-    return_width: 15
-    save_type: all
-    screw_length: 20
-    screw_seat: 15.5
-    screw_x:
-    - -31
-    - 31
-    screw_z:
+    radius_name: m3
+    rot:
+    - 90
     - 0
-    shape: oobb_cube_center
-    size:
-    - 7.4
-    - 3.1
-    - 6.1
-    slot_offset: 4.5
-    taxonomy_1: oobb
-    taxonomy_2: part
-    taxonomy_3: holder
-    taxonomy_4: clamp
-    taxonomy_5: 5_width
-    taxonomy_6: 5_height
-    taxonomy_7: 15_depth
-    typ: all
+    - 0
+    shape: oobb_nut
     type: negative
-    wheel_depth: 13
-    wheel_head: 4.4
-    wheel_radius: 16
-    wheel_screw_length: 12
-    wheel_screw_x: 10.5
-    wheel_standoff: 1.4
-    width: 5
-    zz: middle
+  - clearance: side
+    clearance_side_length: 7.5
+    clearance_tightness: 0.0019264805429419773
+    depth: 3
+    mode: laser
+    overhang: true
+    pos:
+    - 31.0
+    - -40.5
+    - 9
+    radius_name: m3
+    rot:
+    - 90
+    - 0
+    - 0
+    shape: oobb_nut
+    type: negative
   - depth: 17.5
     pos:
     - -30.0
@@ -10864,18 +11376,24 @@ thing:
     - -90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -10884,7 +11402,9 @@ thing:
     guide_x: 22.5
     height: 2
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -10899,14 +11419,15 @@ thing:
     - -30.0
     - -56.0
     - 22.45
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -10926,6 +11447,7 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -10959,18 +11481,24 @@ thing:
     - -90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -10979,7 +11507,9 @@ thing:
     guide_x: 22.5
     height: 2
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -10994,14 +11524,15 @@ thing:
     - -15.0
     - -56.0
     - 22.45
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -11021,17 +11552,18 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
     wheel_standoff: 1.4
     width: 5
     zz: bottom
-  - depth: 17.5
+  - depth: 16.75
     pos:
     - 0.0
     - -52.0
-    - 16.5
+    - 17.25
     radius_name: m6
     rot:
     - 0
@@ -11054,18 +11586,24 @@ thing:
     - -90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -11074,7 +11612,9 @@ thing:
     guide_x: 22.5
     height: 2
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -11089,14 +11629,15 @@ thing:
     - 0.0
     - -56.0
     - 22.45
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -11116,6 +11657,7 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -11149,18 +11691,24 @@ thing:
     - -90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -11169,7 +11717,9 @@ thing:
     guide_x: 22.5
     height: 2
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -11184,14 +11734,15 @@ thing:
     - 15.0
     - -56.0
     - 22.45
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -11211,6 +11762,7 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -11244,18 +11796,24 @@ thing:
     - -90
     shape: oobb_nut
     type: negative
-  - axis: 9
+  - access_depth: 5.2
+    access_radius: 7
+    axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -11264,7 +11822,9 @@ thing:
     guide_x: 22.5
     height: 2
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -11279,14 +11839,15 @@ thing:
     - 30.0
     - -56.0
     - 22.45
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     shape: oobb_cube_center
@@ -11306,6 +11867,7 @@ thing:
     type: negative
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -11329,19 +11891,40 @@ thing:
     size:
     - 74
     - 29
-    - 18
-    thickness: 18
+    - 21
+    thickness: 21
     top_edge: 0
     type: positive
     width_mm: 74
+  - module: clamp_seam_cut
+    module_kwargs:
+      profile:
+      - - -1
+        - -1
+      - - 5
+        - -1
+      - - 5
+        - 4
+      - - 4
+        - 4
+      span: 74
+    pos:
+    - 0
+    - -67.0
+    - 0
+    shape: raw_scad
+    source: "// Extrude a cut in the YZ plane along the width of the jaw.\nmodule\
+      \ clamp_seam_cut(span, profile) {\n    rotate([90, 0, 90])\n        linear_extrude(height=span+2,\
+      \ center=true) polygon(profile);\n}\n"
+    type: negative
   - pos:
     - 0
-    - -76.0
+    - -74.5
     - 0
     shape: oobb_cube_center
     size:
     - 75
-    - 19
+    - 22
     - 29
     type: negative
     zz: top
@@ -11361,7 +11944,7 @@ thing:
     nut_include: false
     overhang: true
     pos:
-    - -31
+    - -31.0
     - -76.0
     - 3
     radius_name: m3
@@ -11371,13 +11954,13 @@ thing:
     nut_include: false
     overhang: true
     pos:
-    - 31
+    - 31.0
     - -76.0
     - 3
     radius_name: m3
     shape: oobb_screw_countersunk
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -20.0
     - -109.0
@@ -11386,7 +11969,16 @@ thing:
     shape: oobb_cylinder
     type: positive
     zz: bottom
-  - depth: 13
+  - depth: 3
+    pos:
+    - -20.0
+    - -109.0
+    - 10
+    radius: 7.0
+    shape: oobb_cylinder
+    type: positive
+    zz: bottom
+  - depth: 10
     pos:
     - -4.049322660269953
     - -107.74465446835448
@@ -11399,7 +11991,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -4.442081273637175
     - -105.26487417830552
@@ -11412,7 +12004,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -5.217927479819412
     - -102.87706508215857
@@ -11425,7 +12017,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -6.357757370334523
     - -100.64002296454481
@@ -11438,7 +12030,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -7.833504550399505
     - -98.60883122671706
@@ -11451,7 +12043,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -9.60883122671706
     - -96.83350455039951
@@ -11464,7 +12056,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -11.640022964544817
     - -95.35775737033453
@@ -11477,7 +12069,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -13.877065082158563
     - -94.21792747981941
@@ -11490,7 +12082,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -16.26487417830551
     - -93.44208127363717
@@ -11503,7 +12095,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -18.74465446835448
     - -93.04932266026995
@@ -11516,7 +12108,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -21.255345531645517
     - -93.04932266026995
@@ -11529,7 +12121,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -23.735125821694485
     - -93.44208127363717
@@ -11542,7 +12134,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -26.122934917841434
     - -94.21792747981941
@@ -11555,7 +12147,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -28.35997703545518
     - -95.35775737033453
@@ -11568,7 +12160,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -30.391168773282935
     - -96.83350455039951
@@ -11581,7 +12173,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -32.1664954496005
     - -98.60883122671706
@@ -11594,7 +12186,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -33.642242629665475
     - -100.64002296454481
@@ -11607,7 +12199,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -34.78207252018059
     - -102.87706508215857
@@ -11620,7 +12212,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -35.55791872636283
     - -105.26487417830552
@@ -11633,7 +12225,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -35.95067733973005
     - -107.74465446835448
@@ -11646,7 +12238,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -35.95067733973005
     - -110.2553455316455
@@ -11659,7 +12251,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -35.55791872636283
     - -112.73512582169448
@@ -11672,7 +12264,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -34.78207252018059
     - -115.12293491784143
@@ -11685,7 +12277,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -33.642242629665475
     - -117.35997703545519
@@ -11698,7 +12290,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -32.166495449600504
     - -119.39116877328293
@@ -11711,7 +12303,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -30.391168773282946
     - -121.16649544960049
@@ -11724,7 +12316,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -28.359977035455177
     - -122.64224262966547
@@ -11737,7 +12329,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -26.122934917841434
     - -123.78207252018059
@@ -11750,7 +12342,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -23.735125821694496
     - -124.55791872636283
@@ -11763,7 +12355,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -21.255345531645528
     - -124.95067733973005
@@ -11776,7 +12368,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -18.744654468354476
     - -124.95067733973005
@@ -11789,7 +12381,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -16.264874178305508
     - -124.55791872636283
@@ -11802,7 +12394,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -13.877065082158573
     - -123.78207252018059
@@ -11815,7 +12407,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -11.640022964544826
     - -122.64224262966547
@@ -11828,7 +12420,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -9.608831226717058
     - -121.16649544960049
@@ -11841,7 +12433,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -7.833504550399503
     - -119.39116877328294
@@ -11854,7 +12446,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -6.3577573703345305
     - -117.35997703545519
@@ -11867,7 +12459,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -5.217927479819416
     - -115.12293491784145
@@ -11880,7 +12472,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -4.442081273637173
     - -112.73512582169448
@@ -11893,7 +12485,7 @@ thing:
     - 0
     shape: oobb_hole
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -4.049322660269953
     - -110.25534553164552
@@ -11924,7 +12516,7 @@ thing:
     pos:
     - -20.0
     - -109.0
-    - 8.6
+    - 0
     radius_name: m6
     rot:
     - 0
@@ -11932,7 +12524,7 @@ thing:
     - 0
     shape: oobb_nut
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -30.5
     - -109.0
@@ -11945,12 +12537,12 @@ thing:
     shape: oobb_hole
     type: negative
   - clearance: ''
-    depth: 7.5
+    depth: 4.5
     overhang: true
     pos:
     - -30.5
     - -109.0
-    - 0
+    - 5.5
     radius_name: m3
     rot:
     - 0
@@ -11958,7 +12550,7 @@ thing:
     - 90
     shape: oobb_nut
     type: negative
-  - depth: 13
+  - depth: 10
     pos:
     - -9.5
     - -109.0
@@ -11971,12 +12563,12 @@ thing:
     shape: oobb_hole
     type: negative
   - clearance: ''
-    depth: 7.5
+    depth: 4.5
     overhang: true
     pos:
     - -9.5
     - -109.0
-    - 0
+    - 5.5
     radius_name: m3
     rot:
     - 0
@@ -12602,9 +13194,13 @@ thing:
   - oobb_hole_shape_negative_type_m6_radius_name_44_depth_-22.5_-22.0_9_pos_-90_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_44_depth_0_-22.0_9_pos_-90_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_44_depth_22.5_-22.0_9_pos_-90_0_0_rot
+  - oobb_hole_shape_negative_type_6.2_depth_-15.0_-15.0_12.8_pos_7_radius_0_0_0_rot
+  - oobb_cube_center_shape_negative_type_-15.0_-19.0_12.8_pos_14_8_6.2_size_bottom_zz
+  - oobb_hole_shape_negative_type_6.2_depth_15.0_-15.0_12.8_pos_7_radius_0_0_0_rot
+  - oobb_cube_center_shape_negative_type_15.0_-19.0_12.8_pos_14_8_6.2_size_bottom_zz
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_0_-19.0_9_pos_0_90_90_rot_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_0_-16.25_0_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_3_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_5.5_9_size
-  - oobb_holes_shape_negative_type_100_depth_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_3_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_all_holes_false_both_holes
+  - oobb_cube_center_shape_negative_type_15_depth_0_-16.25_0_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_3_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_5.5_9_size
+  - oobb_holes_shape_negative_type_100_depth_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_3_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_all_holes_false_both_holes
   - oobb_hole_shape_negative_type_m3_radius_name_18_depth_-30.0_-7.5_0_pos_0_0_0_rot
   - oobb_hole_shape_negative_type_m3_radius_name_18_depth_-22.5_-15.0_0_pos_0_0_0_rot
   - oobb_hole_shape_negative_type_m3_radius_name_18_depth_-22.5_-7.5_0_pos_0_0_0_rot
@@ -12620,7 +13216,17 @@ thing:
   - oobb_hole_shape_negative_type_m3_radius_name_18_depth_15.0_-7.5_0_pos_0_0_0_rot
   - oobb_hole_shape_negative_type_m3_radius_name_18_depth_22.5_-15.0_0_pos_0_0_0_rot
   - oobb_rounded_rectangle_rounded_shape_positive_type_0_-44.5_0_pos_74_width_mm_7_corner_1.5_edge_29_length_18_thickness_1.5_top_edge_74_29_18_size_7_radius_1.5_radius_rounded_1.5_radius_top_1.5_radius_bottom
-  - oobb_cube_center_shape_negative_type_0_-58.0_-1_pos_77_4_19_size_bottom_zz
+  - 'raw_scad_shape_negative_type_0_-56.0_0_pos_//extrudeacutintheyzplanealongthewidthofthejaw.
+
+    moduleclamp_seam_cut(span_profile){
+
+    rotate(90_0_90)
+
+    linear_extrude(height=span+2_center=true)polygon(profile);
+
+    }
+
+    _source_clamp_seam_cut_module_{''span'':74_''profile'':-4_-1_0_-1_0_18_-4_22}_module_kwargs'
   - 'raw_scad_shape_positive_type_0_-59.0_16.5_pos_//offsettheentirelsectionateachheight.theinsidearcexpandsas
 
     //theoutsidearcsshrink_sotheedgeroundfollowstheconcavecorner.
@@ -12677,82 +13283,102 @@ thing:
   - oobb_hole_shape_negative_type_m6_radius_name_29_depth_-22.5_-59.0_9_pos_-90_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_29_depth_0_-59.0_9_pos_-90_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_29_depth_22.5_-59.0_9_pos_-90_0_0_rot
+  - oobb_hole_shape_negative_type_m6_radius_name_20_depth_-15.0_-37.0_-1_pos_0_0_0_rot
+  - oobb_hole_shape_negative_type_6.2_depth_-15.0_-37.0_12.8_pos_7_radius_0_0_0_rot
+  - oobb_cube_center_shape_negative_type_-15.0_-33.0_12.8_pos_14_8_6.2_size_bottom_zz
+  - oobb_hole_shape_negative_type_m6_radius_name_20_depth_15.0_-37.0_-1_pos_0_0_0_rot
+  - oobb_hole_shape_negative_type_6.2_depth_15.0_-37.0_12.8_pos_7_radius_0_0_0_rot
+  - oobb_cube_center_shape_negative_type_15.0_-33.0_12.8_pos_14_8_6.2_size_bottom_zz
   - oobb_nut_shape_negative_type_m6_radius_name_4.3_depth_-22.5_-56.0_9_pos_true_overhang_-90_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_4.3_depth_22.5_-56.0_9_pos_true_overhang_-90_0_0_rot
-  - oobb_hole_shape_negative_type_11.2_depth_0_-56.0_9_pos_-90_0_0_rot_6.25_radius
-  - oobb_hole_shape_negative_type_m3_radius_name_21.5_depth_-31_-59.0_9_pos_-90_0_0_rot
-  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-31_-40.5_9_pos_90_180_0_rot_side_clearance_7_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_-34.5_-42.0_9_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_7.4_3.1_6.1_size_middle_zz
-  - oobb_hole_shape_negative_type_m3_radius_name_21.5_depth_31_-59.0_9_pos_-90_0_0_rot
-  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_31_-40.5_9_pos_90_0_0_rot_side_clearance_7_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_34.5_-42.0_9_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_7.4_3.1_6.1_size_middle_zz
+  - oobb_hole_shape_negative_type_12.6_depth_0_-56.0_9_pos_-90_0_0_rot_7_radius
+  - oobb_hole_shape_negative_type_m3_radius_name_21.5_depth_-31.0_-59.0_9_pos_-90_0_0_rot
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-31.0_-40.5_9_pos_90_180_0_rot_side_clearance_7.5_clearance_side_length_-0.14223595215965146_clearance_tightness_3dpr_mode_true_overhang
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-31.0_-40.5_9_pos_90_180_0_rot_side_clearance_7.5_clearance_side_length_0.0019264805429419773_clearance_tightness_true_mode_true_overhang
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-31.0_-40.5_9_pos_90_180_0_rot_side_clearance_7.5_clearance_side_length_0.0019264805429419773_clearance_tightness_laser_mode_true_overhang
+  - oobb_hole_shape_negative_type_m3_radius_name_21.5_depth_31.0_-59.0_9_pos_-90_0_0_rot
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_31.0_-40.5_9_pos_90_0_0_rot_side_clearance_7.5_clearance_side_length_-0.14223595215965146_clearance_tightness_3dpr_mode_true_overhang
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_31.0_-40.5_9_pos_90_0_0_rot_side_clearance_7.5_clearance_side_length_0.0019264805429419773_clearance_tightness_true_mode_true_overhang
+  - oobb_nut_shape_negative_type_m3_radius_name_3_depth_31.0_-40.5_9_pos_90_0_0_rot_side_clearance_7.5_clearance_side_length_0.0019264805429419773_clearance_tightness_laser_mode_true_overhang
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_-30.0_-52.0_16.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_-30.0_-52.0_22.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_-30.0_-56.0_22.45_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
+  - oobb_cube_center_shape_negative_type_15_depth_-30.0_-56.0_22.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_-15.0_-52.0_16.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_-15.0_-52.0_22.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_-15.0_-56.0_22.45_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
-  - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_0.0_-52.0_16.5_pos_0_0_0_rot
+  - oobb_cube_center_shape_negative_type_15_depth_-15.0_-56.0_22.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
+  - oobb_hole_shape_negative_type_m6_radius_name_16.75_depth_0.0_-52.0_17.25_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_0.0_-52.0_22.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_0.0_-56.0_22.45_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
+  - oobb_cube_center_shape_negative_type_15_depth_0.0_-56.0_22.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_15.0_-52.0_16.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_15.0_-52.0_22.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_15.0_-56.0_22.45_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
+  - oobb_cube_center_shape_negative_type_15_depth_15.0_-56.0_22.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_30.0_-52.0_16.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_30.0_-52.0_22.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - oobb_cube_center_shape_negative_type_15_depth_30.0_-56.0_22.45_pos_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_9_axis_14.25_blind_floor_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_true_document_oobb_development_80_drive_length_11.2_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31_31_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
-  - oobb_rounded_rectangle_rounded_shape_positive_type_0_-85.0_-11.5_pos_74_width_mm_29_length_18_thickness_0_top_edge_-90_0_0_rot_74_29_18_size_7_radius_1.5_radius_rounded_0_radius_top_1.5_radius_bottom
-  - oobb_cube_center_shape_negative_type_0_-76.0_0_pos_75_19_29_size_top_zz
+  - oobb_cube_center_shape_negative_type_15_depth_30.0_-56.0_22.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_9_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_7_corner_3_cover_18_cover_height_74_cover_width_18_deck_5x5clampwitha14mmdiameter_3mmrearbossrecessedintotheexistingthumbwheeldepth._development_note_true_document_oobb_development_80_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.25_fit_65_guide_length_4.3_guide_seat_22.5_guide_x_2_height_7_inside_radius_5_jam_nut_thickness_15_lip_2_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_14_return_length_15_return_width_20_screw_length_15.5_screw_seat_-31.0_31.0_screw_x_0_screw_z_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_5_width_taxonomy_5_5_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_5_width_bottom_zz_10.4_8.4_5.6_size
+  - oobb_rounded_rectangle_rounded_shape_positive_type_0_-85.0_-11.5_pos_74_width_mm_29_length_21_thickness_0_top_edge_-90_0_0_rot_74_29_21_size_7_radius_1.5_radius_rounded_0_radius_top_1.5_radius_bottom
+  - 'raw_scad_shape_negative_type_0_-67.0_0_pos_//extrudeacutintheyzplanealongthewidthofthejaw.
+
+    moduleclamp_seam_cut(span_profile){
+
+    rotate(90_0_90)
+
+    linear_extrude(height=span+2_center=true)polygon(profile);
+
+    }
+
+    _source_clamp_seam_cut_module_{''span'':74_''profile'':-1_-1_5_-1_5_4_4_4}_module_kwargs'
+  - oobb_cube_center_shape_negative_type_0_-74.5_0_pos_75_22_29_size_top_zz
   - oobb_hole_shape_negative_type_m6_radius_name_3_depth_0_-76.0_0_pos_0_0_0_rot
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3_depth_-31_-76.0_3_pos_false_nut_include_true_overhang
-  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3_depth_31_-76.0_3_pos_false_nut_include_true_overhang
-  - oobb_cylinder_shape_positive_type_13_depth_-20.0_-109.0_0_pos_16_radius_bottom_zz
-  - oobb_hole_shape_negative_type_13_depth_-4.049322660269953_-107.74465446835448_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-4.442081273637175_-105.26487417830552_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-5.217927479819412_-102.87706508215857_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-6.357757370334523_-100.64002296454481_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-7.833504550399505_-98.60883122671706_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-9.60883122671706_-96.83350455039951_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-11.640022964544817_-95.35775737033453_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-13.877065082158563_-94.21792747981941_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-16.26487417830551_-93.44208127363717_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-18.74465446835448_-93.04932266026995_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-21.255345531645517_-93.04932266026995_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-23.735125821694485_-93.44208127363717_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-26.122934917841434_-94.21792747981941_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-28.35997703545518_-95.35775737033453_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-30.391168773282935_-96.83350455039951_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-32.1664954496005_-98.60883122671706_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-33.642242629665475_-100.64002296454481_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-34.78207252018059_-102.87706508215857_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-35.55791872636283_-105.26487417830552_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-35.95067733973005_-107.74465446835448_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-35.95067733973005_-110.2553455316455_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-35.55791872636283_-112.73512582169448_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-34.78207252018059_-115.12293491784143_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-33.642242629665475_-117.35997703545519_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-32.166495449600504_-119.39116877328293_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-30.391168773282946_-121.16649544960049_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-28.359977035455177_-122.64224262966547_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-26.122934917841434_-123.78207252018059_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-23.735125821694496_-124.55791872636283_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-21.255345531645528_-124.95067733973005_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-18.744654468354476_-124.95067733973005_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-16.264874178305508_-124.55791872636283_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-13.877065082158573_-123.78207252018059_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-11.640022964544826_-122.64224262966547_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-9.608831226717058_-121.16649544960049_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-7.833504550399503_-119.39116877328294_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-6.3577573703345305_-117.35997703545519_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-5.217927479819416_-115.12293491784145_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-4.442081273637173_-112.73512582169448_0_pos_0.9_radius_0_0_0_rot
-  - oobb_hole_shape_negative_type_13_depth_-4.049322660269953_-110.25534553164552_0_pos_0.9_radius_0_0_0_rot
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3_depth_-31.0_-76.0_3_pos_false_nut_include_true_overhang
+  - oobb_screw_countersunk_shape_negative_type_m3_radius_name_3_depth_31.0_-76.0_3_pos_false_nut_include_true_overhang
+  - oobb_cylinder_shape_positive_type_10_depth_-20.0_-109.0_0_pos_16_radius_bottom_zz
+  - oobb_cylinder_shape_positive_type_3_depth_-20.0_-109.0_10_pos_7.0_radius_bottom_zz
+  - oobb_hole_shape_negative_type_10_depth_-4.049322660269953_-107.74465446835448_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-4.442081273637175_-105.26487417830552_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-5.217927479819412_-102.87706508215857_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-6.357757370334523_-100.64002296454481_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-7.833504550399505_-98.60883122671706_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-9.60883122671706_-96.83350455039951_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-11.640022964544817_-95.35775737033453_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-13.877065082158563_-94.21792747981941_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-16.26487417830551_-93.44208127363717_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-18.74465446835448_-93.04932266026995_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-21.255345531645517_-93.04932266026995_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-23.735125821694485_-93.44208127363717_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-26.122934917841434_-94.21792747981941_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-28.35997703545518_-95.35775737033453_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-30.391168773282935_-96.83350455039951_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-32.1664954496005_-98.60883122671706_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-33.642242629665475_-100.64002296454481_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-34.78207252018059_-102.87706508215857_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-35.55791872636283_-105.26487417830552_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-35.95067733973005_-107.74465446835448_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-35.95067733973005_-110.2553455316455_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-35.55791872636283_-112.73512582169448_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-34.78207252018059_-115.12293491784143_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-33.642242629665475_-117.35997703545519_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-32.166495449600504_-119.39116877328293_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-30.391168773282946_-121.16649544960049_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-28.359977035455177_-122.64224262966547_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-26.122934917841434_-123.78207252018059_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-23.735125821694496_-124.55791872636283_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-21.255345531645528_-124.95067733973005_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-18.744654468354476_-124.95067733973005_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-16.264874178305508_-124.55791872636283_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-13.877065082158573_-123.78207252018059_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-11.640022964544826_-122.64224262966547_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-9.608831226717058_-121.16649544960049_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-7.833504550399503_-119.39116877328294_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-6.3577573703345305_-117.35997703545519_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-5.217927479819416_-115.12293491784145_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-4.442081273637173_-112.73512582169448_0_pos_0.9_radius_0_0_0_rot
+  - oobb_hole_shape_negative_type_10_depth_-4.049322660269953_-110.25534553164552_0_pos_0.9_radius_0_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_13_depth_-20.0_-109.0_0_pos_0_0_0_rot
-  - oobb_nut_shape_negative_type_m6_radius_name_4.4_depth_-20.0_-109.0_8.6_pos_0_0_0_rot_true_overhang
-  - oobb_hole_shape_negative_type_m3_radius_name_13_depth_-30.5_-109.0_0_pos_0_0_0_rot
-  - oobb_nut_shape_negative_type_m3_radius_name_7.5_depth_-30.5_-109.0_0_pos_0_0_90_rot_true_overhang
-  - oobb_hole_shape_negative_type_m3_radius_name_13_depth_-9.5_-109.0_0_pos_0_0_0_rot
-  - oobb_nut_shape_negative_type_m3_radius_name_7.5_depth_-9.5_-109.0_0_pos_0_0_90_rot_true_overhang
+  - oobb_nut_shape_negative_type_m6_radius_name_4.4_depth_-20.0_-109.0_0_pos_0_0_0_rot_true_overhang
+  - oobb_hole_shape_negative_type_m3_radius_name_10_depth_-30.5_-109.0_0_pos_0_0_0_rot
+  - oobb_nut_shape_negative_type_m3_radius_name_4.5_depth_-30.5_-109.0_5.5_pos_0_0_90_rot_true_overhang
+  - oobb_hole_shape_negative_type_m3_radius_name_10_depth_-9.5_-109.0_0_pos_0_0_0_rot
+  - oobb_nut_shape_negative_type_m3_radius_name_4.5_depth_-9.5_-109.0_5.5_pos_0_0_90_rot_true_overhang
   - oobb_rounded_rectangle_rounded_shape_positive_type_20.0_-109.0_0_pos_32_width_mm_32_length_16_corner_3_thickness_0_bottom_edge_1.5_top_edge_32_32_3_size_16_radius_1.5_radius_rounded_1.5_radius_top_0_radius_bottom
   - oobb_hole_shape_negative_type_3_depth_35.95067733973005_-107.74465446835448_0_pos_0.9_radius_0_0_0_rot
   - oobb_hole_shape_negative_type_3_depth_35.55791872636283_-105.26487417830552_0_pos_0.9_radius_0_0_0_rot
@@ -12805,11 +13431,13 @@ thing:
   description: default clamp 5x5x0
   description_extra: 15_depth
   description_main: 5_width_5_height
-  development_note: ''
+  development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+    the existing thumbwheel depth.
   directory: parts/oobb_part_holder_clamp_5_width_5_height_15_depth
   document_oobb_development: true
   drive_length: 80
-  drive_seat: 11.2
+  drive_radius: 7
+  drive_seat: 12.6
   edge: 1.5
   fit: 0.25
   guide_length: 65
@@ -12822,19 +13450,26 @@ thing:
   id_no_size: oobb_part_holder_clamp_5_width_5_height_15_depth
   id_no_type: oobb_part_holder_clamp_5_width_5_height_15_depth
   inside_radius: 7
+  jam_nut_thickness: 5
   kwargs:
+    access_depth: 5.2
+    access_radius: 7
     axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     filter: ''
     fit: 0.25
@@ -12843,7 +13478,9 @@ thing:
     guide_x: 22.5
     height: 5
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
+    make_movie: false
     modes:
     - 3dpr
     - 'true'
@@ -12882,14 +13519,15 @@ thing:
       slot: 3
       x: 20.0
       y: -109.0
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     save_type: all
     screw_length: 20
     screw_seat: 15.5
     screw_x:
-    - -31
-    - 31
+    - -31.0
+    - 31.0
     screw_z:
     - 0
     slot_offset: 4.5
@@ -12903,6 +13541,7 @@ thing:
     typ: all
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -12912,6 +13551,7 @@ thing:
   link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
   link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_5_width_5_height_15_depth
   lip: 15
+  make_movie: false
   manufacturer: ''
   md5: af065d6b7d34034207638fb92af5ccea
   md5_10: af065d6b7d
@@ -12935,18 +13575,24 @@ thing:
   nut_length: 5.5
   nut_wall: 3
   oobb_details:
+    access_depth: 5.2
+    access_radius: 7
     axis: 9
     blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 74
     deck: 18
     depth: 15
-    development_note: ''
+    development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into
+      the existing thumbwheel depth.
     document_oobb_development: true
     drive_length: 80
-    drive_seat: 11.2
+    drive_radius: 7
+    drive_seat: 12.6
     edge: 1.5
     fit: 0.25
     guide_length: 65
@@ -12954,12 +13600,13 @@ thing:
     guide_x: 22.5
     height: 5
     inside_radius: 7
+    jam_nut_thickness: 5
     lip: 15
     moving_rows: 2
     nut_length: 5.5
     nut_wall: 3
     oobb_type: clamp
-    pieces: &id011
+    pieces: &id012
     - height: 3
       label: Fixed base
       role: base
@@ -12987,16 +13634,17 @@ thing:
       slot: 3
       x: 20.0
       y: -109.0
+    retainer_flats: 5.75
     return_length: 14
     return_width: 15
     run_scad: true
     run_solidcraft: false
     screw_length: 20
     screw_seat: 15.5
-    screw_x: &id012
-    - -31
-    - 31
-    screw_z: &id013
+    screw_x: &id013
+    - -31.0
+    - 31.0
+    screw_z: &id014
     - 0
     slot_offset: 4.5
     taxonomy_1: oobb
@@ -13008,6 +13656,7 @@ thing:
     taxonomy_7: 15_depth
     wheel_depth: 13
     wheel_head: 4.4
+    wheel_nut_seat: 7.5
     wheel_radius: 16
     wheel_screw_length: 12
     wheel_screw_x: 10.5
@@ -13022,19 +13671,25 @@ thing:
       convert_to_pdf: false
       convert_to_png: false
       dict_data:
+        access_depth: 5.2
+        access_radius: 7
         axis: 9
         blind_floor: 14.25
+        boss_depth: 3
+        boss_diameter: 14
         corner: 7
         cover: 3
         cover_height: 18
         cover_width: 74
         deck: 18
         depth: 15
-        development_note: ''
+        development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed
+          into the existing thumbwheel depth.
         directory: parts\oobb_part_holder_clamp_5_width_5_height_15_depth
         document_oobb_development: true
         drive_length: 80
-        drive_seat: 11.2
+        drive_radius: 7
+        drive_seat: 12.6
         edge: 1.5
         fit: 0.25
         guide_length: 65
@@ -13042,6 +13697,7 @@ thing:
         guide_x: 22.5
         height: 5
         inside_radius: 7
+        jam_nut_thickness: 5
         lip: 15
         moving_rows: 2
         name: oobb_part_holder_clamp_5_width_5_height_15_depth
@@ -13051,18 +13707,24 @@ thing:
         nut_length: 5.5
         nut_wall: 3
         oobb_details:
+          access_depth: 5.2
+          access_radius: 7
           axis: 9
           blind_floor: 14.25
+          boss_depth: 3
+          boss_diameter: 14
           corner: 7
           cover: 3
           cover_height: 18
           cover_width: 74
           deck: 18
           depth: 15
-          development_note: ''
+          development_note: 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed
+            into the existing thumbwheel depth.
           document_oobb_development: true
           drive_length: 80
-          drive_seat: 11.2
+          drive_radius: 7
+          drive_seat: 12.6
           edge: 1.5
           fit: 0.25
           guide_length: 65
@@ -13070,12 +13732,13 @@ thing:
           guide_x: 22.5
           height: 5
           inside_radius: 7
+          jam_nut_thickness: 5
           lip: 15
           moving_rows: 2
           nut_length: 5.5
           nut_wall: 3
           oobb_type: clamp
-          pieces: &id008
+          pieces: &id009
           - height: 3
             label: Fixed base
             role: base
@@ -13103,16 +13766,17 @@ thing:
             slot: 3
             x: 20.0
             y: -109.0
+          retainer_flats: 5.75
           return_length: 14
           return_width: 15
           run_scad: true
           run_solidcraft: false
           screw_length: 20
           screw_seat: 15.5
-          screw_x: &id009
-          - -31
-          - 31
-          screw_z: &id010
+          screw_x: &id010
+          - -31.0
+          - 31.0
+          screw_z: &id011
           - 0
           slot_offset: 4.5
           taxonomy_1: oobb
@@ -13124,21 +13788,23 @@ thing:
           taxonomy_7: 15_depth
           wheel_depth: 13
           wheel_head: 4.4
+          wheel_nut_seat: 7.5
           wheel_radius: 16
           wheel_screw_length: 12
           wheel_screw_x: 10.5
           wheel_standoff: 1.4
           width: 5
         oobb_type: clamp
-        pieces: *id008
+        pieces: *id009
+        retainer_flats: 5.75
         return_length: 14
         return_width: 15
         run_scad: true
         run_solidcraft: false
         screw_length: 20
         screw_seat: 15.5
-        screw_x: *id009
-        screw_z: *id010
+        screw_x: *id010
+        screw_z: *id011
         slot_offset: 4.5
         taxonomy_1: oobb
         taxonomy_10: ''
@@ -13158,6 +13824,7 @@ thing:
         url_chat: ''
         wheel_depth: 13
         wheel_head: 4.4
+        wheel_nut_seat: 7.5
         wheel_radius: 16
         wheel_screw_length: 12
         wheel_screw_x: 10.5
@@ -13172,15 +13839,16 @@ thing:
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_holder_clamp_5_width_5_height_15_depth
   part_number: ''
-  pieces: *id011
+  pieces: *id012
+  retainer_flats: 5.75
   return_length: 14
   return_width: 15
   run_scad: true
   run_solidcraft: false
   screw_length: 20
   screw_seat: 15.5
-  screw_x: *id012
-  screw_z: *id013
+  screw_x: *id013
+  screw_z: *id014
   short_name: ''
   size: default_clamp
   slot_offset: 4.5
@@ -13301,6 +13969,7 @@ thing:
   url_chat: ''
   wheel_depth: 13
   wheel_head: 4.4
+  wheel_nut_seat: 7.5
   wheel_radius: 16
   wheel_screw_length: 12
   wheel_screw_x: 10.5
@@ -13310,6 +13979,7 @@ thing:
 url_chat: ''
 wheel_depth: 13
 wheel_head: 4.4
+wheel_nut_seat: 7.5
 wheel_radius: 16
 wheel_screw_length: 12
 wheel_screw_x: 10.5

@@ -3,7 +3,9 @@ import json
 import shutil
 
 from working_3mf import ROOT, records
-import yaml
+from working_assembly import dimensions
+from print_project_readmes import render_part_print_summary
+from PIL import Image
 
 
 def workbench_preview(**kwargs):
@@ -22,120 +24,210 @@ def workbench_preview(**kwargs):
     return target.is_file()
 
 
-def main(**kwargs):
-    catalogue = ["# OOBB adjustable clamp", "",
-                 "A screw-driven sliding jaw holds an OOBB plate against two right-hand stops. "
-                 "The open left side lets a longer plate project past the clamp. "
-                 "The [GUB Plus 6](https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/) inspired the adjustment mechanism.", ""]
-    for folder, data in records(**kwargs):
-        path = folder.relative_to(ROOT).as_posix()
-        label = f"{data['width']} × {data['height']} clamp · {data['depth']} mm lip"
-        index = yaml.safe_load((folder / "plates.yaml").read_bytes())
-        project = index["files"][0]["file"]
-        catalogue.extend([f"## {label}", "", f"[![Assembled clamp]({path}/assembled.png)]({path}/README.md)", "",
-                          f"[Print project]({path}/{project}) · [All five parts]({path}/3dpr.stl) · "
-                          f"[Hardware and assembly]({path}/README.md)", ""])
-        history = ""
-        if data.get("document_oobb_development", False):
-            movies = []
-            scenes = []
-            movie_paths = {}
-            for view, title in (("3dpr","Print layout"),("assembled","Assembled"),("exploded","Exploded")):
-                current = folder / f"history/development_{view}.mp4"
-                alternate = current.with_name(f"development_{view}_latest.mp4")
-                if alternate.is_file() and (not current.exists() or alternate.stat().st_mtime > current.stat().st_mtime):
-                    current = alternate
-                movie_paths[view] = f"history/{current.name}"
-                movies.append(f"[{title}]({movie_paths[view]})")
-                scenes.append(f"[{title}](history/source_files/development_{view}.blend)")
-            catalogue.extend(["### Development films", ""])
-            preview = ""
-            if workbench_preview(folder=folder):
-                preview = f"[![Clamp on the Oomlout cutting mat](history/source_files/workbench_preview.png)]({movie_paths['assembled']})"
-                catalogue.extend([preview.replace("](history/",f"]({path}/history/"), ""])
-            catalogue.extend([
-                              " · ".join(movies).replace("](history/",f"]({path}/history/"), "",
-                              f"[Revision notes]({path}/history/DEVELOPMENT.md)", ""])
-            history = f"""
-## Design history
+NOTICE = "AI-generated CAD images and instructions. Errors possible."
+AI = ("This is an entirely AI-generated coding project. The source code is largely unreadable by humans, "
+      "but usable generated files are included. It is published so others can use their own AI tools to "
+      "understand, modify and regenerate the design.")
+PAGES = "https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5"
+PHONE_ID = "oobb_part_phone_ios_iphone_6_phone_model_10_width_6_height_12_depth"
+
+
+def routes(folder):
+    path = folder.relative_to(ROOT).as_posix()
+    web = f"{PAGES}/{path}/assembly/assembly_instructions.html"
+    return path, web
+
+
+def films(folder, data):
+    if not data.get("document_oobb_development", False):
+        return ""
+    links = []
+    for view, label in (("3dpr", "Print layout"), ("assembled", "Assembly"), ("exploded", "Exploded")):
+        file = folder / f"history/development_{view}.mp4"
+        alt = file.with_name(file.stem+"_latest.mp4")
+        if alt.exists() and (not file.exists() or alt.stat().st_mtime > file.stat().st_mtime):
+            file = alt
+        links.append(f"[{label}](history/{file.name})")
+    preview = ""
+    if workbench_preview(folder=folder):
+        preview = "![Development preview](history/source_files/workbench_preview.png)"
+    return f"""<details>
+<summary>Design history and videos</summary>
 
 {preview}
 
-| View | Movie | Blender scene |
+{" · ".join(links)}
+
+[Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
+
+{("The early 5 × 5 layouts and assembly views include reconstructions. Use the current print files above." if data["width"] == 5 else "This history begins with the first 7 × 7 design.")}
+</details>"""
+
+
+def guide(folder, data):
+    path, viewer = routes(folder)
+    recipe = data["guide_recipe"]
+    book = json.loads((folder/"assembly/assembly_manifest.json").read_bytes())
+    width = data["width"]
+    sizes = dimensions(data)
+    low = sizes["minimum"] + 1
+    high = sizes["minimum"] + sizes["max_gap"]
+    name = recipe["description"]
+    illustrated = []
+    for step in book["steps"]:
+        key = step["key"]
+        illustrated.append(f'{step["number"]}. **{step["title"]}**. {step["action"]}\n\n'
+                           f'    [![{step["title"]}](presentation/images/thumbnails/{key}.png)](assembly/cards/{key}.png)')
+    printed = []
+    for spec in data["pieces"]:
+        file = "3dpr_"+spec["role"]
+        colour = {1:"Black",2:"Teal",3:"Yellow"}[spec["slot"]]
+        printed.append(f'| {spec["label"]} | {colour} | [STL]({file}.stl) · [SCAD]({file}.scad) |')
+    hardware = []
+    for part in book["summary_inventory"]["hardware"]:
+        hardware.append(f'| {part["quantity"]} | [{part["name"]}]({part["identity_source"]}) | '
+                        f'[{part["id"]}]({part["identity_source"]}) | [{part["md5_6_alpha"]}]({part["short_url"]}) |')
+    hero = "[![Assembled clamp](assembled.png)](assembled.png)"
+    fit = "Seat a standard R7 plate against the two right-hand stops. A plate wider than the jaws can project to the left."
+    if width == 7:
+        hero = f"""[![7 × 7 clamp holding an iPhone 6 in its OOBB shell](iphone_6.png)](iphone_6.png)
+
+[Editable Blender scene](iphone_6.blend) · [Oomlout iPhone 6 holder]({recipe['holder']}/tree/main/parts/{PHONE_ID}) · [CAD fit measurements](phone_fit.json)"""
+        fit += (" For the illustrated iPhone 6 holder, point the Home button to the right. Leave 7 mm between the holder and the end stops "
+                "so its corners clear the radii and the button inserts extend beyond the left end. Close gently on the flat edges at about 89 mm. "
+                "The phone, holder and its fasteners are separate from the clamp kit.")
+    text = f"""# OOBB {name}
+
+{NOTICE}
+
+## Summary
+
+Hold an OOBB plate between two 15 mm lips. This size opens from {low} to {high} mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
+
+{hero}
+
+{AI}
+
+## Details
+
+[![Printed parts in their assembled positions](printed.png)](printed.png)
+
+The {width} × {width-2} base and {width} × 2 slider share a 15 mm grid. The 18 mm deck and 15 mm lips give a total height of 33 mm. Allow 7 mm below the deck for the wheel to turn.
+
+Columns 2 and {width-1} have matching M6 holes on both sides of the joint. The edge openings are {2*data['access_radius']:g} mm wide and {data['access_depth']:g} mm deep. Keep mounting screws clear of the three horizontal bores.
+
+[Adjustable assembly](assembly.scad) · [Exploded model](exploded.scad) · [Drive section](drive.png) · [Full print layout](3dpr.stl) · [OpenSCAD source](3dpr.scad)
+
+| Print one of each | PLA | Files |
 | --- | --- | --- |
-| Print layouts | {movies[0]} | {scenes[0]} |
-| Assembled clamps | {movies[1]} | {scenes[1]} |
-| Exploded assemblies | {movies[2]} | {scenes[2]} |
+{chr(10).join(printed)}
 
-[Revision notes and source files](history/DEVELOPMENT.md) · [Rebuild the films](history/make_animation.py)
+{films(folder,data)}
 
-The films use a white [A2 cutting mat](history/source_files/mat_assembled.svg) with a [black symbol](history/source_files/oomlout.svg) and a centimetre grid numbered every 5 cm. Only the pencil is yellow in the films. The wheel and cap appear teal here and print in yellow. [Scene and artwork settings](history/source_files/README.md)
+## Parts
 
-Print revisions 1–5 were reconstructed from the available design records and saved pieces. Revision 6 preserves a saved layout. Assembly and exploded views through revision 20 were reconstructed. Earlier stages can have defects. Use the current print project above.
-"""
-        rows = []
-        for piece in data["pieces"]:
-            role = piece["role"]
-            colour = {1:"Black", 2:"Teal", 3:"Yellow"}[piece["slot"]]
-            rows.append(f"| {piece['label']} | {colour} | [STL](3dpr_{role}.stl) | [SCAD](3dpr_{role}.scad) |")
-        guide = f"""# {label}
+[![Exploded assembly and hardware](retainer.png)](retainer.png)
 
-![Clamp at full opening](assembled.png)
+{render_part_print_summary(folder,folder,ROOT)}
 
-[Editable 3MF]({project}) · [Full print plate](3dpr.stl) · [OpenSCAD layout](3dpr.scad) · [Slice results](plates.yaml)
+[Print orientation](3dpr.png) · [All printed parts and hardware](assembly/parts.csv) · [Illustrated inventory](assembly/pages/page_03.png)
 
-The closed footprint refers to the two plates on the 15 mm grid. The 18 mm deck carries 15 mm lips for 33 mm total height. The wheel extends about 7 mm below the deck. Allow clearance at the bench edge.
+### Hardware for one clamp
 
-## Print one of each
+| Qty | Specification | OOMP ID | Short link |
+| ---: | --- | --- | --- |
+{chr(10).join(hardware)}
 
-![Print orientation](3dpr.png)
-
-| Printed piece | PLA | Mesh | Source |
-| --- | --- | --- | --- |
-{chr(10).join(rows)}
-
-The P1S project uses a 0.4 mm nozzle, 0.2 mm layers, four walls and 30% tri-hexagon infill. Supports are off to keep the guide ways open. Check bridging, nut entries and the fit of each guide before assembly. Both countersunk covers print face up. Slot 1 is black, slot 2 teal and slot 3 yellow. STL files carry geometry only.
-
-## Hardware
-
-| Quantity | Item |
-| ---: | --- |
-| 1 | M6 × {data["drive_length"]} fully threaded external hex head set screw, 1 mm pitch |
-| 2 | M6 partially threaded hex head bolts with at least {data["guide_length"]} mm of smooth shank each |
-| 8 | M6 nuts, 10 mm across flats and 5 mm thick. Five for the lip, two to lock together and one for the base |
-| 2 | M3 × {data["screw_length"]} countersunk screws for the retainer |
-| 2 | M3 × {data["wheel_screw_length"]} countersunk screws for the wheel cap |
-| 4 | M3 nuts, 5.5 mm across flats |
-
-The M6 heads are modelled at 10 mm across flats and 4 mm high. Measure the actual fasteners before cutting the guides.
+Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose partially threaded guide bolts with at least 65 mm of smooth shank. Measure before cutting. The M6 heads are 10 mm across flats and 4 mm tall. The M6 nuts are 10 mm across flats and 5 mm thick.
 
 ## Assembly
 
-[Adjustable model](assembly.scad) · [Exploded model](exploded.scad)
+[Open the illustrated guide]({viewer}) · [Printable PDF](assembly/assembly_instructions.pdf) · [Download offline HTML]({recipe['project']}/raw/refs/heads/main/{path}/assembly/assembly_instructions.html) · [Contact sheet](assembly/contact_sheet.png)
 
-![Separated parts and hardware](retainer.png)
+### Preparation
 
-1. Remove the threaded ends from the two guide bolts. Finish each smooth shank to {data["guide_length"]} mm from the underside of the head and deburr the cut. Check that both slide in the fixed plate.
-2. Slide the five M6 nuts into the raised jaw from the outer face. Insert the two M3 retainer nuts through the side slots. Push the smooth guides through the sliding jaw until the heads sit in their hex recesses.
-3. Seat the fully threaded screw head in the yellow wheel. Fit two M3 nuts into the back of the wheel. Align the knurls and secure the cap with the two shorter countersunk screws.
-4. Feed the shaft through the black retainer with the countersinks facing the wheel. Thread on two M6 nuts. Lock them against each other with two thin spanners before seating them in the round pocket. The pair occupies roughly 14.2 to 24.2 mm from the underside of the hex head. Leave the wheel free to turn, with about 1.4 mm between it and the cover.
-5. Fit the retainer over the heads and jam nuts. Secure it with the two longer M3 countersunk screws. Check that the locked pair rotates with the shaft inside the 11.2 mm pocket.
-6. Insert the last M6 nut from beneath the fixed plate. Align the guides and turn the wheel to engage the screw. Seat the plate against both inside R7 corners on the right. A five-column plate projects 15 mm past the open left end.
+{book['book']['details'][0]} Leave the guide bores free of support material. Print the wheel with the cap face down and the Ø14 × 3 mm standoff up. The wheel stays 13 mm deep. Both countersunk covers print face up.
 
-![Centre section showing the screw and locked nuts](drive.png)
+### Build
 
-The CAD fit check uses 44, 59 and 74 mm openings. At 74 mm the guides still engage by 12.3 mm. There is no travel stop. Keep mounting screws clear of the three horizontal ways wherever the grid intersects them. This design has yet to be physically tested.
-{history}"""
-        (folder / "README.md").write_text(guide, encoding="utf-8")
-    if not kwargs.get("filter"):
-        catalogue.extend(["## Rebuild", "",
-                          "Run `python action_make_all.py` with the shared OOBB version 5 modules on the Python path. "
-                          "Install the project_base dependencies, NumPy, trimesh, manifold3d, SciPy, PyYAML, Pillow and resvg-py. "
-                          "Use OpenSCAD with Manifold, Blender 5, Bambu Studio and FFmpeg. "
-                          "The build runs populate, OOMP, SCAD, fit checks, print projects, slicing, renders, history and this guide.",
-                          "", "Development recording is enabled for this clamp. Change the options and development note in "
-                          "[populate](working_oomp_populate.py) before building each new revision.", ""])
-        (ROOT / "README.md").write_text("\n".join(catalogue), encoding="utf-8")
+{(chr(10)*2).join(illustrated)}
+
+### Adjustment
+
+[![Completed clamp](studio_thumbnail.png)](assembly/cards/step_11.png)
+
+Centre the locked nuts in the Ø14 × 12.6 mm pocket. With 5 mm nuts, allow 1.2 mm at each end. The standoff should clear the retainer by 1.4 mm, leaving 4.4 mm behind the rim. [See the drive section](drive.png).
+
+{fit}
+
+Stop at {high} mm. There is no mechanical travel stop. The guides still engage by 12.3 mm at this opening. Dimensions are from CAD and physical fit remains untested.
+"""
+    (folder/"README.md").write_text(text,encoding="utf8")
+
+
+def main(**kwargs):
+    sizes = list(records(**kwargs))
+    for folder, data in sizes:
+        guide(folder,data)
+    if kwargs.get("filter") or kwargs.get("width") or kwargs.get("widths"):
+        return
+    phone = next(folder for folder,data in sizes if data["width"] == 7)
+    hero = phone.relative_to(ROOT).as_posix()
+    with Image.open(phone/"iphone_6.png") as image:
+        image.thumbnail((1120,810),Image.Resampling.LANCZOS)
+        image.save(phone/"iphone_6_readme.jpg",quality=94,subsampling=0)
+    recipe = sizes[0][1]["guide_recipe"]
+    rows = []
+    movies = []
+    for folder,data in sizes:
+        path, viewer = routes(folder)
+        span = dimensions(data)
+        low = span["minimum"]+1
+        high = span["minimum"]+span["max_gap"]
+        name = data["guide_recipe"]["description"]
+        rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {low}–{high} mm opening | [Build files]({path}/) | [Open guide]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
+        if data.get("document_oobb_development") and workbench_preview(folder=folder):
+            movies.append(f"[![{name} on the cutting mat]({path}/history/source_files/workbench_preview.png)]({path}/history/development_assembled.mp4)")
+    first = sizes[0][0].relative_to(ROOT).as_posix()
+    catalogue = f"""# OOBB adjustable clamp
+
+Hold a plate or phone holder on the 15 mm OOBB grid. A thumbwheel moves one jaw on two steel guides. The rounded stops locate the right end of the plate and the open left side lets longer parts project beyond the clamp. Choose between two sizes with openings from 44 to 104 mm.
+
+The screw adjustment was inspired by the [Plus 6 phone holder]({recipe['inspiration']}) by [GUB]({recipe['maker']}).
+
+{AI}
+
+{NOTICE}
+
+[![7 × 7 clamp holding an iPhone 6 in a black OOBB holder]({hero}/iphone_6_readme.jpg)]({hero}/iphone_6.png)
+
+The [7 × 7 clamp]({hero}/) grips the flat sides of [Oomlout’s 10 × 6 iPhone 6 holder]({recipe['holder']}/tree/main/parts/{PHONE_ID}). The phone and holder are separate. [Blender scene]({hero}/iphone_6.blend) · [Model credits and build instructions](presentation/README.md)
+
+## 3D Print
+
+[Download both sizes in one 3MF](output/main/working.3mf) · [Plate summary](output/main/README.md) · [Print files](output/main/) · [Browse the OOBB catalogue](navigation_oobb/oobb/part/holder/clamp/)
+
+Plate 1 makes the 5 × 5 clamp. Plate 2 makes the 7 × 7. Each plate contains five printable pieces. Both sizes use the same [thumbwheel]({first}/3dpr_wheel.stl) and [cap]({first}/3dpr_cap.stl). To upgrade a revision 29 clamp, print only the wheel with its standoff facing up.
+
+The size guides list the hardware and individual CAD files. Dimensions are from CAD. Physical fit remains untested.
+
+<details>
+<summary>Development videos and source</summary>
+
+{(chr(10)*2).join(movies)}
+
+Each size folder includes the print layout, assembly and exploded videos under **history**. Run `python action_make_all.py` to regenerate the project. [Build instructions](presentation/README.md)
+</details>
+
+## Assembly
+
+Choose the size by the distance between its jaws and open the illustrated guide or printable PDF.
+
+| Clamp | Size and opening | Files | HTML | Print |
+| --- | --- | --- | --- | --- |
+{chr(10).join(rows)}
+"""
+    (ROOT/"README.md").write_text(catalogue,encoding="utf8")
 
 
 if __name__ == "__main__":

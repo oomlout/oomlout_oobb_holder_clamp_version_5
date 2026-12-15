@@ -29,14 +29,15 @@ def production(folder, data, gap, **kwargs):
         "base": [0, sizes["fixed"] / 2, 0],
         "slider": [0, -gap - sizes["moving"] / 2, 0],
         "cover": [0, outer + data["cover"] - explode, axis],
-        "wheel": [0, back - explode * 2, axis],
+        "wheel": [0, back - data["wheel_depth"] - explode * 2, axis],
         "cap": [0, back - data["wheel_depth"] - explode * 2.9, axis],
     }
     for spec in data["pieces"]:
         role = spec["role"]
         mesh = trimesh.load_mesh(folder / f"3dpr_{role}.stl")
         if role in ("cover", "wheel", "cap") and not layout:
-            mesh.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+            angle = -np.pi/2 if role == "wheel" else np.pi/2
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(angle, [1, 0, 0]))
         mesh.apply_translation([spec.get("x", 0), spec["y"], 0] if layout else positions[role])
         yield role, mesh
 
@@ -61,6 +62,27 @@ def volume(mesh):
     return np.einsum("ij,ij->", a, np.cross(b, c)) / 6
 
 
+def check_drive_clearance(bodies, data, outer, **kwargs):
+    flats = kwargs.get("flats", 10)
+    radial_allowance = kwargs.get("radial_allowance", 1.1)
+    end_allowance = kwargs.get("end_allowance", 1.2)
+    stack = 2 * data["jam_nut_thickness"]
+    seat = data["drive_seat"]
+    gap = (seat - stack) / 2
+    if gap < end_allowance or data["wheel_standoff"] <= gap:
+        raise ValueError("Check the jam nut end clearance and thumbwheel standoff")
+    # Sweep the corners through every angle and let the pair float axially.
+    radius = flats / np.sqrt(3) + radial_allowance
+    envelope = trimesh.creation.cylinder(radius=radius, height=stack+2*end_allowance, sections=128)
+    envelope.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1,0,0]))
+    envelope.apply_translation([0, outer+data["cover"]+seat/2, data["axis"]])
+    for role in ("slider", "cover"):
+        clash = trimesh.boolean.intersection([bodies[role], envelope], engine="manifold")
+        if abs(volume(clash)) > .001:
+            raise ValueError(f"The M6 jam nut sweep intersects the {role}")
+    print(f"Jam nut sweep clear with {radial_allowance:.2f} mm extra radius and {end_allowance:.2f} mm at each end")
+
+
 def check_fit(folder, data, **kwargs):
     sizes = dimensions(data)
     maximum = sizes["max_gap"]
@@ -75,6 +97,7 @@ def check_fit(folder, data, **kwargs):
     for gap in (1, 16, maximum):
         bodies = dict(production(folder, data, gap))
         if gap == 1:
+            check_drive_clearance(bodies, data, -gap-sizes["moving"])
             from itertools import combinations
             for left, right in combinations(bodies, 2):
                 clash = trimesh.boolean.intersection([bodies[left], bodies[right]], engine="manifold")
@@ -90,7 +113,8 @@ def check_fit(folder, data, **kwargs):
             [trimesh.util.concatenate(list(bodies.values())), metal], engine="manifold")
         if abs(volume(collision)) > 0.001:
             raise ValueError(f"Hardware clashes at {gap} mm separation: {collision.volume} mm3")
-        # Test a 5-column workpiece between the actual lip faces at deck height.
+        # Test a workpiece as wide as this size between the actual lip faces.
+        corner_x = (data["width"]-1)*7.5
         opening = sizes["minimum"] + gap
         # Match the R7 corners at the same angular resolution as the jaw.
         points = []
@@ -98,14 +122,14 @@ def check_fit(folder, data, **kwargs):
             for sx in (-1, 1):
                 for sy in (-1, 1):
                     for z in (-data["depth"]/2, data["depth"]/2):
-                        points.append([sx*(30 + 7*np.cos(a)), sy*(opening/2 - 7 + 7*np.sin(a)), z])
+                        points.append([sx*(corner_x + 7*np.cos(a)), sy*(opening/2 - 7 + 7*np.sin(a)), z])
         plate = trimesh.convex.convex_hull(np.array(points))
         plate.apply_translation([-data["return_width"], sizes["fixed"] - data["lip"] - opening/2,
                                  data["deck"] + data["depth"]/2])
         for role in ("base", "slider"):
             jaw = bodies[role]
             contact = jaw.vertices[(jaw.vertices[:, 2] > data["deck"] + 0.1) &
-                                   (jaw.vertices[:, 0] < 15.01), 1]
+                                   (jaw.vertices[:, 0] < corner_x-data["return_width"]+.01), 1]
             face = contact.min() if role == "base" else contact.max()
             if not np.isclose(face, plate.bounds[int(role == "base"), 1]):
                 raise ValueError(f"Missing {role} contact")
@@ -119,9 +143,10 @@ def main(folder, data, **kwargs):
     sizes = dimensions(data)
     low = sizes["minimum"]
     high = low + sizes["max_gap"]
-    keys = ("axis", "screw_z", "wheel_depth", "wheel_standoff", "wheel_head", "wheel_screw_x",
+    keys = ("width", "axis", "screw_z", "wheel_depth", "wheel_standoff", "wheel_head", "wheel_screw_x", "wheel_nut_seat",
             "wheel_screw_length", "slot_offset", "deck", "lip", "cover", "guide_x", "guide_length", "guide_seat",
-            "drive_length", "drive_seat", "nut_wall", "screw_x", "screw_seat", "screw_length")
+            "drive_length", "drive_seat", "drive_radius", "jam_nut_thickness",
+            "nut_wall", "screw_x", "screw_seat", "screw_length")
     params = {key: data[key] for key in keys}
     params.update(sizes)
     header = f"""// Assembly preview only. Print 3dpr.stl or working.3mf.

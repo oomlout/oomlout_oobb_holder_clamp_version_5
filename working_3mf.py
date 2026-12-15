@@ -32,6 +32,9 @@ def records(**kwargs):
 def print_template(**kwargs):
     supports = kwargs.get("supports", False)
     walls = kwargs.get("walls", 4)
+    tower_x = kwargs.get("tower_x", 198)
+    tower_y = kwargs.get("tower_y", 185)
+    plate_count = kwargs.get("plate_count", 1)
     source = ROOT / "source_file/print_profiles/default.3mf"
     target = source.with_name("clamp.3mf")
     # Keep the shared starter intact. Avoid supports inside the horizontal ways.
@@ -42,6 +45,9 @@ def print_template(**kwargs):
                 settings = json.loads(payload)
                 settings["enable_support"] = "1" if supports else "0"
                 settings["wall_loops"] = str(walls)
+                # The 104 mm base reaches the original tower position at the rear.
+                settings["wipe_tower_x"] = [str(tower_x)] * plate_count
+                settings["wipe_tower_y"] = [str(tower_y)] * plate_count
                 payload = json.dumps(settings, indent=4).encode()
             dst.writestr(member, payload)
     return target
@@ -83,7 +89,7 @@ def main(**kwargs):
         plates.append(build_plate(folder, data))
     indexes = publish_print_projects(
         repo_root=ROOT, title="OOBB adjustable clamp", plates=plates,
-        template=print_template(**kwargs), full_catalogue=not selected,
+        template=print_template(**dict(kwargs, plate_count=len(plates))), full_catalogue=not selected,
     )
     if slice_profiles:
         slice_print_projects(indexes)

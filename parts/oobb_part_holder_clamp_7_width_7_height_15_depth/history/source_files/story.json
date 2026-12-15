@@ -1,0 +1,14 @@
+{
+  "revisions": {
+    "1": {
+      "title": "7 × 7 adjustable clamp",
+      "text": "A wider jaw and a recessed thumbwheel give the grip more clearance.",
+      "split_y": -76.5,
+      "yellow_y": -104,
+      "view": "assembled"
+    }
+  },
+  "clamp": true,
+  "camera": [28, 53],
+  "span_mm": 295
+}

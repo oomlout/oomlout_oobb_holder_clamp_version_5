@@ -6,6 +6,7 @@ from math import pi
 import numpy as np
 from pathlib import Path
 import sys
+import time
 
 args = sys.argv[sys.argv.index("--")+1:]
 history = Path(args[0])
@@ -59,10 +60,11 @@ def framing(obj):
         projected = -focal*v/depth
         low = min(low,float(projected.min()))
         high = max(high,float(projected.max()))
-    safe = .745*height/(high-low)
-    safe = min(safe,.445*width / float((focal*radius/depth.min()).max()))
-    scale = min(style.get("maximum_zoom",1.65),safe)
-    shift = (.417*height - height*.5 - (low+high)*.5*scale)/width
+    # Once the notes have gone, use the whole frame for the rotating part.
+    safe = .86*height/(high-low)
+    safe = min(safe,.445*width/float((focal*radius/depth.min()).max()))
+    scale = min(style.get("maximum_zoom",4.5),safe)
+    shift = -(low+high)*.5*scale/width
     return camera.data.lens*scale,shift
 
 
@@ -78,7 +80,8 @@ def animate():
         obj.keyframe_delete(data_path=field,frame=old_end+1)
         setattr(obj,field,False)
     start = front+round(.25*fps)
-    turn = start+round(.75*fps)
+    zoom_end = start+fps
+    turn = zoom_end+round(.25*fps)
     finish = turn+round(style.get("turn_seconds",6)*fps)
     end = finish+fps
     scene.frame_end = end
@@ -89,11 +92,11 @@ def animate():
     zoom,offset = framing(obj)
     print("Final zoom",film,zoom/lens,flush=True)
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
-    for f in range(start,turn+1):
-        t = smooth((f-start)/(turn-start))
+    for f in range(start,zoom_end+1):
+        t = smooth((f-start)/(zoom_end-start))
         data.lens = lens+(zoom-lens)*t
         data.shift_y = shift+(offset-shift)*t
-        data.dof.aperture_fstop = 12+20*t
+        data.dof.aperture_fstop = 14+22*t
         for field in ("lens","shift_y","dof.aperture_fstop"):
             data.keyframe_insert(data_path=field,frame=f)
     angle = obj.rotation_euler.z
@@ -104,14 +107,28 @@ def animate():
     assert not obj.hide_render
     assert abs(obj.rotation_euler.z-angle-2*pi)<1e-5
     timeline["frames"] = timeline["frames"][:front] + [front]*(start-front)
-    timeline["frames"].extend(range(start+1,finish+1))
+    timeline["frames"].extend(range(start+1,zoom_end+1))
+    timeline["frames"].extend([zoom_end]*(turn-zoom_end))
+    timeline["frames"].extend(range(turn+1,finish+1))
     timeline["frames"].extend([finish]*fps)
-    timeline["closeup"] = dict(start=start,turn=turn,finish=finish,zoom=zoom/lens,degrees=360)
+    timeline["closeup"] = dict(exit_start=front-style["transition_frames"],exit_end=front,start=start,zoom_end=zoom_end,turn=turn,finish=finish,zoom=zoom/lens,degrees=360)
     last["end"] = end
     scene.frame_set(1)
     scene.render.filepath = "//frames/"+film+"/"
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(source/f"development{suffix}.blend"),compress=True)
+    # Publish once after both the slides and turn have been keyed. Windows
+    # thumbnail readers can briefly hold a newly written file open.
+    target = source/f"development{suffix}.blend"
+    pending = source/f"development{suffix}.new.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(pending),compress=True,copy=True)
+    for attempt in range(21):
+        try:
+            pending.replace(target)
+            break
+        except PermissionError:
+            if attempt == 20:
+                raise
+            time.sleep(.5)
     timeline_path.write_text(json.dumps(timeline,indent=2),encoding="utf-8")
     if "--scene-only" in args or "--photos-only" in args:
         return
@@ -120,7 +137,7 @@ def animate():
     key = hashlib.sha256(Path(__file__).read_bytes()+keys.get(str(front),"").encode()).hexdigest()
     needed = range(start+1,finish+1)
     if "--preview" in args:
-        needed = [turn,turn+fps,turn+2*fps,turn+3*fps,turn+4*fps,turn+5*fps,finish]
+        needed = [zoom_end,turn+fps,turn+2*fps,turn+3*fps,turn+4*fps,turn+5*fps,finish]
     for frame in needed:
         path = directory/f"{frame:05}.png"
         if path.is_file() and keys.get(str(frame))==key and "--force" not in args:

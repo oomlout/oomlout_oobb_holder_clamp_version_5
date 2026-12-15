@@ -160,6 +160,21 @@ def _hex_seat(thing, **kwargs):
     oobb.append_full(thing, **p3)
 
 
+def _seam_cut(thing, **kwargs):
+    from pathlib import Path
+    span = kwargs.get("span", 74)
+    profile = kwargs["profile"]
+    pos = kwargs.get("pos", [0, 0, 0])
+    p3 = {}
+    p3["type"] = "negative"
+    p3["shape"] = "raw_scad"
+    p3["source"] = (Path(__file__).parent / "source_file/clamp_seam.scad").read_text()
+    p3["module"] = "clamp_seam_cut"
+    p3["module_kwargs"] = dict(span=span, profile=profile)
+    p3["pos"] = pos
+    oobb.append_full(thing, **p3)
+
+
 def _jaw(thing, side, **kwargs):
     width = kwargs.get("width", 5)
     height = kwargs.get("height", 3)
@@ -181,13 +196,10 @@ def _jaw(thing, side, **kwargs):
     _plate(thing, **stock, length=length, thickness=deck, top_edge=edge, pos=[x, y, z])
     if side < 0:
         cover = kwargs.get("cover", 3)
-        p3 = {}
-        p3["type"] = "negative"
-        p3["shape"] = "oobb_cube_center"
-        p3["size"] = [width * 15 + 2, cover + 1, deck + 1]
-        p3["zz"] = "bottom"
-        p3["pos"] = [x, y - length / 2 + (cover - 1) / 2, z - 1]
-        oobb.append_full(thing, **p3)
+        # Rise one layer per layer of extension over the retainer.
+        reach = cover + 1
+        _seam_cut(thing, span=stock["width_mm"], pos=[x, y-length/2+cover, z],
+                  profile=[[-reach,-1], [0,-1], [0,deck], [-reach,deck+reach]])
     # The short leg turns in plan at the right end, never over the workpiece.
     rear = y + side * length / 2
     # OOBB's rounded rectangle is convex. Use one continuous profile for
@@ -207,6 +219,29 @@ def _jaw(thing, side, **kwargs):
         _bore(thing, pos=[x + dx, y - length / 2, z + axis], rot=[-90, 0, 0], depth=length)
 
 
+def _deck_access(thing, **kwargs):
+    side = kwargs.get("open_side", -1)
+    width = kwargs.get("width", 5)
+    height = kwargs.get("height", 3)
+    deck = kwargs.get("deck", 18)
+    radius = kwargs.get("access_radius", 7)
+    depth = kwargs.get("access_depth", 5.2)
+    x, y, z = kwargs.get("pos", [0, 0, 0])
+    row = y + side * (height-1) * 7.5
+    for column in (2, width-1):
+        gx = x + (column-(width+1)/2)*15
+        if side > 0:  # The fixed plate already has the complete M6 grid.
+            _bore(thing, pos=[gx, row, z-1], depth=deck+2)
+        _bore(thing, pos=[gx, row, z+deck-depth], radius=radius, depth=depth+1)
+        p3 = {}
+        p3["type"] = "negative"
+        p3["shape"] = "oobb_cube_center"
+        p3["size"] = [2*radius, 8, depth+1]
+        p3["pos"] = [gx, row+side*4, z+deck-depth]
+        p3["zz"] = "bottom"
+        oobb.append_full(thing, **p3)
+
+
 def get_clamp_base(thing, **kwargs):
     width = kwargs.get("width", 5)
     height = kwargs.get("height", 3)
@@ -217,6 +252,7 @@ def get_clamp_base(thing, **kwargs):
     x, y, z = kwargs.get("pos", [0, 0, 0])
 
     _jaw(thing, 1, **kwargs)
+    _deck_access(thing, open_side=-1, **kwargs)
     front = y - (height * 15 - 1) / 2
     _hex_seat(thing, pos=[x, front + nut_wall, z + axis], rot=[0, 90, 90], depth=nut_length)
     p3 = copy.deepcopy(kwargs)
@@ -248,7 +284,7 @@ def get_clamp_base(thing, **kwargs):
             dx, dy = (ix - width + 1) * 7.5, (iy - height + 1) * 7.5
             if ix % 2 == 0 and iy % 2 == 0:
                 continue
-            if (dx >= stop_x - 7 and dy >= 0) or dy + 1.8 >= jaw_y or (dx + 1.8 >= stop_x and dy + 1.8 >= stop_y):
+            if (dx >= stop_x - 7 and dy >= jaw_y-7) or dy + 1.8 >= jaw_y or (dx + 1.8 >= stop_x and dy + 1.8 >= stop_y):
                 continue
             _bore(thing, radius_name="m3", depth=deck, pos=[x + dx, y + dy, z])
 
@@ -262,11 +298,12 @@ def get_clamp_slider(thing, **kwargs):
     guide_x = kwargs.get("guide_x", 22.5)
     guide_seat = kwargs.get("guide_seat", 4.3)
     nut_length = kwargs.get("nut_length", 5.5)
-    drive_seat = kwargs.get("drive_seat", 2 * nut_length + 0.2)
-    drive_radius = kwargs.get("drive_radius", 6.25)
+    drive_seat = kwargs.get("drive_seat", 2 * nut_length + 1.6)
+    drive_radius = kwargs.get("drive_radius", 7)
     screw_x = kwargs.get("screw_x", [-31, 31])
     screw_z = kwargs.get("screw_z", [0])
     screw_seat = kwargs.get("screw_seat", 15.5)
+    retainer_flats = kwargs.get("retainer_flats", 5.75)
     axis = kwargs.get("axis", 9)
     blind_floor = kwargs.get("blind_floor", 14.25)
     slot_z = deck + kwargs.get("slot_offset", 4.5)
@@ -276,7 +313,8 @@ def get_clamp_slider(thing, **kwargs):
     length = height * 15 - 1
     outer = y - length / 2
     _jaw(thing, -1, **kwargs)
-    # All seats open onto the flat end of the slider.
+    _deck_access(thing, open_side=1, **kwargs)
+    # All horizontal seats open onto the flat end of the slider.
     for dx in (-guide_x, guide_x):
         _hex_seat(thing, pos=[x + dx, outer + cover, z + axis], depth=guide_seat)
     _bore(thing, pos=[x, outer + cover, z + axis], rot=[-90, 0, 0],
@@ -285,25 +323,25 @@ def get_clamp_slider(thing, **kwargs):
         for dz in screw_z:
             _bore(thing, pos=[x + dx, outer, z + axis + dz], rot=[-90, 0, 0],
                   depth=screw_seat + 6, radius_name="m3")
-            # Load each M3 nut from its nearest end along the narrow flats.
-            _hex_seat(thing, pos=[x + dx, outer + screw_seat + 3, z + axis + dz],
-                      rot=[90, 0 if dx > 0 else 180, 0], depth=3, radius_name="m3",
-                      clearance="side", clearance_side_length=7)
-            p3 = copy.deepcopy(kwargs)
-            p3["shape"] = "oobb_cube_center"
-            p3["type"] = "negative"
-            p3["size"] = [7.4, 3.1, 6.1]
-            p3["zz"] = "middle"
-            p3["pos"] = [x + dx + (3.5 if dx > 0 else -3.5), outer + screw_seat + 1.5,
-                         z + axis + dz]
-            oobb.append_full(thing, **p3)
+            # The OOBB side escape follows the flats. Keep the same flats
+            # through the full entry instead of cutting a second, wider slot.
+            for mode in ("3dpr", "true", "laser"):
+                flats = retainer_flats if mode == "3dpr" else 5.5
+                allowance = flats / (3 ** .5) - oobb.gv("nut_radius_m3", mode)
+                _hex_seat(thing, pos=[x + dx, outer + screw_seat + 3, z + axis + dz],
+                          rot=[90, 0 if dx > 0 else 180, 0], depth=3, radius_name="m3",
+                          clearance="side", clearance_side_length=width*7.5-abs(dx)+1,
+                          clearance_tightness=allowance, mode=mode)
 
-    # Drill only the extension. The inner deck and the short return stay solid.
+    # One blind nut seat per column in the extension.
     for col in range(width):
         gx = x + (col - (width - 1) / 2) * 15
         side = -1
         gy = y + side * 7.5
-        floor = max(blind_floor, axis + drive_radius + 1.25)
+        # Only the centre hole crosses the round pocket.
+        floor = max(blind_floor, deck - kwargs.get("edge", 1.5))
+        if abs(gx - x) < drive_radius:
+            floor = max(floor, axis + drive_radius + 1.25)
         _bore(thing, pos=[gx, gy, z + floor], depth=deck + depth - floor + 1)
         _hex_seat(thing, pos=[gx, gy, z + slot_z], rot=[0, 0, side * 90],
                   depth=nut_length, clearance="side", clearance_side_length=8)
@@ -340,14 +378,16 @@ def get_clamp_cover(thing, **kwargs):
     x, y, z = kwargs.get("pos", [0, 0, 0])
 
     blank = kwargs.get("moving_rows", 2) * 15 - 1
-    # Rotate the same blank as the slider onto its joint. Z=0 is the flat seam.
-    _plate(thing, width_mm=width, length=blank, thickness=height, top_edge=0,
+    # Printed on its joint face, the retainer grows outwards at 45 degrees.
+    _plate(thing, width_mm=width, length=blank, thickness=height+cover, top_edge=0,
            pos=[x, y - height / 2, z + cover - blank / 2], rot=[-90, 0, 0])
+    _seam_cut(thing, span=width, pos=[x, y+height/2, z],
+              profile=[[-1,-1], [cover+2,-1], [cover+2,cover+1], [cover+1,cover+1]])
     p3 = {}
     p3["type"] = "negative"
     p3["shape"] = "oobb_cube_center"
-    p3["size"] = [width + 1, height + 1, blank]
-    p3["pos"] = [x, y, z]
+    p3["size"] = [width + 1, height + cover + 1, blank]
+    p3["pos"] = [x, y + cover/2, z]
     p3["zz"] = "top"
     oobb.append_full(thing, **p3)
     _bore(thing, pos=[x, y, z], depth=cover)
@@ -386,18 +426,26 @@ def _knurl(thing, **kwargs):
 def get_clamp_wheel(thing, **kwargs):
     radius = kwargs.get("wheel_radius", 16)
     depth = kwargs.get("wheel_depth", 13)
+    boss_depth = kwargs.get("boss_depth", 3)
+    boss_radius = kwargs.get("boss_diameter", 14) / 2
+    nut_seat = kwargs.get("wheel_nut_seat", 7.5)
     head = kwargs.get("wheel_head", 4.4)
     screw_x = kwargs.get("wheel_screw_x", 10.5)
     x, y, z = kwargs.get("pos", [0, 0, 0])
 
-    _disc(thing, pos=[x, y, z], radius=radius, depth=depth)
-    # Straight knurl with rounded roots. The M6 hex drives the wheel.
-    _knurl(thing, knurl_depth=depth, **kwargs)
+    # Print on the cap face. The rear boss is inside the original wheel envelope.
+    rim = depth - boss_depth
+    if not (0 < boss_depth < nut_seat-2.5 and rim > head and 3.25 < boss_radius < screw_x-3):
+        raise ValueError("Check rear boss clearance to the M6 bore and M3 nut seats")
+    _disc(thing, pos=[x, y, z], radius=radius, depth=rim)
+    _disc(thing, pos=[x, y, z+rim], radius=boss_radius, depth=boss_depth)
+    _knurl(thing, knurl_depth=rim, **kwargs)
     _bore(thing, pos=[x, y, z], depth=depth)
-    _hex_seat(thing, pos=[x, y, z + depth - head], rot=[0, 0, 0], depth=head)
+    _hex_seat(thing, pos=[x, y, z], rot=[0, 0, 0], depth=head)
     for dx in (-screw_x, screw_x):
-        _bore(thing, pos=[x + dx, y, z], depth=depth, radius_name="m3")
-        _hex_seat(thing, pos=[x + dx, y, z], rot=[0, 0, 90], depth=7.5, radius_name="m3")
+        _bore(thing, pos=[x + dx, y, z], depth=rim, radius_name="m3")
+        _hex_seat(thing, pos=[x + dx, y, z+depth-nut_seat], rot=[0, 0, 90],
+                  depth=nut_seat-boss_depth, radius_name="m3")
 
 
 def get_clamp_cap(thing, **kwargs):

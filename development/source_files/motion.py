@@ -29,16 +29,33 @@ def stage():
     scene.render.resolution_y = style["height"]
     scene.cycles.samples = style["samples"]
     cam.data.type = "PERSP"
-    cam.data.lens = style.get("lens_mm",27)
-    cam.data.shift_y = -.045
-    tilt = radians(25)
-    distance = .242
-    cam.location = Vector((distance*cos(tilt)*sin(yaw),-distance*cos(tilt)*cos(yaw),.020+distance*sin(tilt)))
-    aim(cam,Vector((0,0,.020)))
+    tilt = radians(bench["camera_elevation_degrees"])
+    cam.data.lens = bench["lens_mm"]
+    width,height = style["width"],style["height"]
+    focal = width*cam.data.lens/cam.data.sensor_width
+    front = bench["front_mm"][film]*.001
+    back = .420 - front + .073
+    # Fit the desk and pencil vertically. Let the near corner extend past the
+    # side of the frame. Moving the camera back reduces perspective distortion.
+    near,far = .35,3.0
+    for _ in range(30):
+        distance = (near+far)/2
+        den = distance*cos(yaw)-front*cos(tilt)
+        slope = abs(sin(tilt)*sin(yaw)*distance/den)
+        lift = front*sin(tilt)/den
+        top = (back*sin(tilt)+.011*cos(tilt))/(distance+back*cos(tilt)-.011*sin(tilt))
+        bottom = .826*height - .5*width*slope
+        if bottom - focal*(lift+top) < .028*height:
+            near = distance
+        else:
+            far = distance
+    cam.data.shift_y = (bottom - focal*lift - height*.5)/width
+    cam.location = Vector((distance*cos(tilt)*sin(yaw),-distance*cos(tilt)*cos(yaw),distance*sin(tilt)))
+    aim(cam,Vector((0,0,0)))
+    cam.data.dof.focus_distance = distance
     cam.data.clip_end = 200
     cam.data.dof.use_dof = True
-    cam.data.dof.focus_distance = distance
-    cam.data.dof.aperture_fstop = 12
+    cam.data.dof.aperture_fstop = 14
     scene.render.filepath = "//frames/" + film + "/"
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
 
@@ -90,22 +107,13 @@ def ease(t):
 def position(slot, progress):
     # Slide in a shallow arc so the incoming and outgoing jaws clear each other.
     angle = progress*pi/2
-    # The wider view sees both corners. Keep the rear slide inside the A2 mat.
-    if film in ("exploded","mixed"):
-        if slot == 0:
-            return (-.118*sin(angle),.088*(1-cos(angle)),0)
-        if slot == 1:
-            return (.122*cos(angle),.117*(1-sin(angle)),0)
-        if slot < 0:
-            return (-.118-.271*progress,.088,0)
-        return (.122+.267*(1-progress),.117,0)
     if slot == 0:
-        return (-.146*sin(angle),.133*(1-cos(angle)),0)
+        return (-.165*sin(angle),.116*(1-cos(angle)),0)
     if slot == 1:
-        return (.136*cos(angle),.133*(1-sin(angle)),0)
+        return (.165*cos(angle),.145*(1-sin(angle)),0)
     if slot < 0:
-        return (-.146-.243*progress,.133,0)
-    return (.136+.253*(1-progress),.133,0)
+        return (-.165-.455*progress,.116,0)
+    return (.165+.455*(1-progress),.145,0)
 
 
 def build_motion():
@@ -132,7 +140,7 @@ def build_motion():
             last = count*hold+transition
         show(obj,first,last)
         def locate(f,xyz):
-            # Keep slide paths in camera coordinates, including the final push in.
+            # Keep slide paths in camera coordinates.
             x, y, z = xyz
             obj.location = (x*cos(yaw)-y*sin(yaw),x*sin(yaw)+y*cos(yaw),z)
             obj.keyframe_insert("location",frame=f)
@@ -147,7 +155,7 @@ def build_motion():
         if index in (count-1,count-2):
             for step in range(transition+1):
                 t = ease(step/transition)
-                point = (0,-.025*t,0) if index==count-1 else position(-1,t)
+                point = (0,0,0) if index==count-1 else position(-1,t)
                 locate(count*hold+step,point)
         shots[number]["view"] = view
     frames.clear()
@@ -187,8 +195,6 @@ def render_motion(key):
 
 
 motion_key = build_motion()
-bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(source/f"development{suffix}.blend"),compress=True)
 (source/f"timeline{suffix}.json").write_text(json.dumps(dict(shots=shots,frames=frames),indent=2),encoding="utf-8")
 if not any(flag in sys.argv for flag in ("--scene-only","--photos-only")):
     render_motion(motion_key)
