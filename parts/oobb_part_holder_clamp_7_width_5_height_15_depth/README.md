@@ -25,9 +25,9 @@ Columns 2 and 6 have matching M6 holes on both sides of the joint. The edge open
 <details>
 <summary>Design history and videos</summary>
 
+![Development preview](history/source_files/workbench_preview.png)
 
-
-
+[Print layout](history/development_3dpr.mp4) · [Assembly](history/development_assembled.mp4) · [Exploded](history/development_exploded.mp4)
 
 [Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
 

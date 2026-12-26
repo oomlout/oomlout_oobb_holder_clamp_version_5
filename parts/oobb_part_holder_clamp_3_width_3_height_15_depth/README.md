@@ -25,9 +25,9 @@ Both halves are 21.5 mm long. The retainer screws sit below the guides. The M6 h
 <details>
 <summary>Design history and videos</summary>
 
+![Development preview](history/source_files/workbench_preview.png)
 
-
-
+[Print layout](history/development_3dpr.mp4) · [Assembly](history/development_assembled.mp4) · [Exploded](history/development_exploded.mp4)
 
 [Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
 

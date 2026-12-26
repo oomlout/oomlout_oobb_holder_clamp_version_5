@@ -34,6 +34,10 @@ The size guides list the hardware and individual CAD files. Dimensions are from 
 
 [![7 × 7 adjustable clamp on the cutting mat](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/history/source_files/workbench_preview.png)](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/history/development_assembled.mp4)
 
+[![7 × 5 adjustable clamp on the cutting mat](parts/oobb_part_holder_clamp_7_width_5_height_15_depth/history/source_files/workbench_preview.png)](parts/oobb_part_holder_clamp_7_width_5_height_15_depth/history/development_assembled.mp4)
+
+[![3 × 3 adjustable clamp on the cutting mat](parts/oobb_part_holder_clamp_3_width_3_height_15_depth/history/source_files/workbench_preview.png)](parts/oobb_part_holder_clamp_3_width_3_height_15_depth/history/development_assembled.mp4)
+
 Each size folder includes a **history** folder with the sources for the print layout, assembly and exploded videos. Run `python action_make_all.py` to regenerate the project. [Build instructions](presentation/README.md)
 </details>
 
