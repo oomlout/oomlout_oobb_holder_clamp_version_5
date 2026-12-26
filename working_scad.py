@@ -183,6 +183,7 @@ def _jaw(thing, side, **kwargs):
     lip = kwargs.get("lip", 15)
     return_width = kwargs.get("return_width", 15)
     return_length = kwargs.get("return_length", 14)
+    end_clearance = kwargs.get("end_clearance", 0)
     inside = kwargs.get("inside_radius", 7)
     corner = kwargs.get("corner", 7)
     edge = kwargs.get("edge", 1.5)
@@ -191,7 +192,7 @@ def _jaw(thing, side, **kwargs):
     x, y, z = kwargs.get("pos", [0, 0, 0])
 
     length = height * 15 - 1
-    stock = dict(width_mm=width * 15 - 1, corner=corner, edge=edge)
+    stock = dict(width_mm=width * 15 - 1, corner=kwargs.get("slider_corner",corner) if side<0 else corner, edge=edge)
     # Cut both sides of the joint from the same rounded blank.
     _plate(thing, **stock, length=length, thickness=deck, top_edge=edge, pos=[x, y, z])
     if side < 0:
@@ -210,7 +211,7 @@ def _jaw(thing, side, **kwargs):
     p3["shape"] = "raw_scad"
     p3["source"] = (Path(__file__).parent / "source_file/clamp_lip.scad").read_text()
     p3["module"] = "clamp_lip"
-    p3["module_kwargs"] = dict(span=stock["width_mm"], lip=lip, stop=return_width,
+    p3["module_kwargs"] = dict(span=stock["width_mm"], lip=lip, stop=return_width-end_clearance,
                                reach=return_length, r=corner, inside=inside,
                                tall=depth + edge, edge=edge, side=side)
     p3["pos"] = [x, rear, z + deck - edge]
@@ -221,6 +222,8 @@ def _jaw(thing, side, **kwargs):
 
 def _deck_access(thing, **kwargs):
     side = kwargs.get("open_side", -1)
+    if kwargs.get("compact", False):
+        return  # The centre column contains the lead screw and its drive nut.
     width = kwargs.get("width", 5)
     height = kwargs.get("height", 3)
     deck = kwargs.get("deck", 18)
@@ -263,6 +266,13 @@ def get_clamp_base(thing, **kwargs):
     p3["size"] = [slot_width, nut_length, axis]
     oobb.append_full(thing, **p3)
 
+    if kwargs.get("compact", False):
+        # One row on the fixed lip. Keep the horizontal bores and nut pocket enclosed.
+        floor = kwargs["deck"]-1.5
+        for dx in (-15,0,15):
+            _bore(thing, pos=[x+dx,y+(height*15-1)/2-7,z+floor],
+                  depth=kwargs["deck"]+kwargs["depth"]-floor+1)
+        return
     p3 = copy.deepcopy(kwargs)
     p3["shape"] = "oobb_holes"
     p3["type"] = "negative"
@@ -337,7 +347,7 @@ def get_clamp_slider(thing, **kwargs):
     for col in range(width):
         gx = x + (col - (width - 1) / 2) * 15
         side = -1
-        gy = y + side * 7.5
+        gy = outer + 7
         # Only the centre hole crosses the round pocket.
         floor = max(blind_floor, deck - kwargs.get("edge", 1.5))
         if abs(gx - x) < drive_radius:
@@ -380,6 +390,7 @@ def get_clamp_cover(thing, **kwargs):
     blank = kwargs.get("moving_rows", 2) * 15 - 1
     # Printed on its joint face, the retainer grows outwards at 45 degrees.
     _plate(thing, width_mm=width, length=blank, thickness=height+cover, top_edge=0,
+           corner=kwargs.get("slider_corner",7),
            pos=[x, y - height / 2, z + cover - blank / 2], rot=[-90, 0, 0])
     _seam_cut(thing, span=width, pos=[x, y+height/2, z],
               profile=[[-1,-1], [cover+2,-1], [cover+2,cover+1], [cover+1,cover+1]])
@@ -428,6 +439,8 @@ def get_clamp_wheel(thing, **kwargs):
     depth = kwargs.get("wheel_depth", 13)
     boss_depth = kwargs.get("boss_depth", 3)
     boss_radius = kwargs.get("boss_diameter", 14) / 2
+    shoulder = kwargs.get("shoulder_depth", .8)
+    contact = kwargs.get("shoulder_diameter", 12)/2
     nut_seat = kwargs.get("wheel_nut_seat", 7.5)
     head = kwargs.get("wheel_head", 4.4)
     screw_x = kwargs.get("wheel_screw_x", 10.5)
@@ -435,10 +448,11 @@ def get_clamp_wheel(thing, **kwargs):
 
     # Print on the cap face. The rear boss is inside the original wheel envelope.
     rim = depth - boss_depth
-    if not (0 < boss_depth < nut_seat-2.5 and rim > head and 3.25 < boss_radius < screw_x-3):
+    if not (0 < boss_depth < nut_seat-2.5 and rim > head and 0 < shoulder < boss_depth and 3.25 < contact < boss_radius < screw_x-3):
         raise ValueError("Check rear boss clearance to the M6 bore and M3 nut seats")
     _disc(thing, pos=[x, y, z], radius=radius, depth=rim)
-    _disc(thing, pos=[x, y, z+rim], radius=boss_radius, depth=boss_depth)
+    _disc(thing, pos=[x, y, z+rim], radius=boss_radius, depth=boss_depth-shoulder)
+    _disc(thing, pos=[x, y, z+depth-shoulder], radius=contact, depth=shoulder)
     _knurl(thing, knurl_depth=rim, **kwargs)
     _bore(thing, pos=[x, y, z], depth=depth)
     _hex_seat(thing, pos=[x, y, z], rot=[0, 0, 0], depth=head)

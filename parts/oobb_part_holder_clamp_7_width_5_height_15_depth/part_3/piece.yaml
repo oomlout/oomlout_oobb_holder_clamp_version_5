@@ -1,0 +1,11 @@
+parent: oobb_part_holder_clamp_7_width_5_height_15_depth
+index: 3
+role: cover
+name: Retaining cover
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/86lskc_3
+  bip: https://oom.lt/bip/spider_team_dismiss_fine_3
+  md5: https://oom.lt/md5/d1bbd4_3
+  oomp: https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_3

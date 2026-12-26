@@ -54,7 +54,7 @@ class CadContractTests(unittest.TestCase):
             source.write_text("options:\n- {type_name: hole_cover, diameter: 40, depth: 15, hole_top_diameter: 30}\n")
             populate.main()
             *clamps, first = writer.call_args.args[0]
-            self.assertEqual([part["width"] for part in clamps], [5, 7])
+            self.assertEqual([(c["width"],c["height"]) for c in clamps], [(5,5),(7,7),(7,5),(3,3)])
             self.assertEqual(first["oobb_details"]["oobb_type"], "hole_cover")
             with source.open("a") as handle:
                 handle.write("- {type_name: hole_cover, diameter: 45, depth: 15, hole_top_diameter: 30}\n")

@@ -89,7 +89,7 @@ def main(**kwargs):
         plates.append(build_plate(folder, data))
     indexes = publish_print_projects(
         repo_root=ROOT, title="OOBB adjustable clamp", plates=plates,
-        template=print_template(**dict(kwargs, plate_count=len(plates))), full_catalogue=not selected,
+        template=print_template(**dict(kwargs, plate_count=len(plates))), full_catalogue=not selected and not any(k in kwargs for k in ("width","height","widths","sizes")),
     )
     if slice_profiles:
         slice_print_projects(indexes)

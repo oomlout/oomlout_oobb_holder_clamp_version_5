@@ -2,22 +2,30 @@
 
 Use Python 3.12 with the project's OOMP and project_base modules and the [OOBB v5 library](https://github.com/oomlout/oomlout_oobb_version_5) on the Python path. Use OpenSCAD with Manifold, Blender 5, FFmpeg and Bambu Studio. Install the print dependencies in [components/print_profiles](../components/print_profiles/requirements.txt) plus NumPy, PyYAML, Pillow, SciPy, trimesh, manifold3d, resvg-py, ReportLab, PyMuPDF and svglib.
 
-From the repository root run `python action_make_all.py`. The build generates both sizes, print projects, fit checks, catalogue images, the phone illustration, illustrated books, development records, movies and READMEs. The screen and handset are display references. Neither is included in the print projects.
+From the repository root run `python action_make_all.py`. The build generates all four sizes, print projects, fit checks, catalogue images, the phone illustration, illustrated books, development records, movies and READMEs. The screen and handset are display references. Neither is included in the print projects.
 
 ## Edit a guide
 
-Edit the operations, offsets and hardware in [guide_recipe](../working_oomp_populate.py), then run make-all. The book builder separates the touching jam nuts on their shared face and checks the number of physical pieces against every step. The M6 × 100 mm guide bolt is a stock example. Confirm 65 mm of smooth shank before cutting. Inventory images show the finished guides. The six OOMP identities match their bolt and screw catalogue records. All six short links returned the corresponding full identity when checked on 15 December 2026.
+Edit the size and hardware dimensions under [config/part_details](../config/part_details/). Edit the operations, offsets and shared defaults in [guide_recipe](../working_oomp_populate.py), then run make-all. The book builder separates the touching jam nuts on their shared face and checks the number of physical pieces against every step. The M6 × 100 mm guide bolt is a stock example. Confirm 58 mm of smooth shank for the 3 × 3 and 65 mm for the other sizes before cutting. Inventory images show the finished guides. The guides use six hardware types each. The compact size takes a shorter drive screw and shorter retainer screws.
 
 To refresh the presentation from the current materialised files, run these commands in order.
 
 ```powershell
 python working_showcase.py
 python working_book.py
-python working_readme.py
+python action_generate_readmes.py
 python -m unittest discover -s tests -q
 ```
 
-The assemblies use the OOBB [assembly book format](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/ASSEMBLY_INSTRUCTIONS_GUIDE.md), page planner, sheet helpers and viewer template. The project-specific composer and HTML exporter adapt the [phone holder booklet](https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5/tree/4d5b03c67dd533e7ff055184617faecc55e12973/presentation). The Pages workflow publishes only the two standalone HTML guides and their index. Open a downloaded HTML file locally to use it offline. The PDFs are in reading order for landscape A4.
+The assemblies use the OOBB [assembly book format](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/ASSEMBLY_INSTRUCTIONS_GUIDE.md), page planner, sheet helpers and viewer template. The project-specific composer and HTML exporter adapt the [phone holder booklet](https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5/tree/4d5b03c67dd533e7ff055184617faecc55e12973/presentation). The Pages workflow publishes the four standalone HTML guides and their index. Open a downloaded HTML file locally to use it offline. The PDFs are in reading order for landscape A4.
+
+### Size choices
+
+The first two plates keep their existing order. Plate 3 is the 7 × 5 with a 7 × 3 base and 7 × 2 slider. Plate 4 is the 3 × 3. Two equal 21.5 mm halves and a 1 mm joint give the compact clamp a 44 mm closed footprint. Its 22 mm deck leaves space for the two M3 slots beneath the guide shafts. Short returns clear a 14 mm plate. Keep the rear exit path clear when closing the clamp.
+
+All four sizes use the same 13 mm wheel body and a 3 mm cap. The rear standoff starts at 14 mm diameter and ends in a 12 mm diameter, 0.8 mm high contact shoulder inspired by the [pan-tilt wheel](https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5). The resulting rim clearance is 4.4 mm when centred. The printed dimensions and freedom of movement still need a physical check.
+
+The [indexed piece publisher](../working_printed_pieces.py) uses the inventory images from the same Blender run as the book. Each `part_N` directory belongs to its parent size. Use the local files for immediate downloads. The OOMP codes in the piece records identify the physical copies. Redirect publication at oom.lt is independent of this repository.
 
 ## Phone illustration
 

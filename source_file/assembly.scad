@@ -66,7 +66,7 @@ module hardware() {
         on_axis(x, wheel_back-wheel_nut_seat-explode*2) rotate([0,0,90]) hex_ring(5.5,2.5,1.51);
     }
     for (x=[-(width-1)*7.5:15:(width-1)*7.5])
-        translate([x, slider_y-7.5-explode*0.55, deck+slot_offset+0.25])
+        translate([x, outer+7-explode*0.55, deck+slot_offset+0.25])
             rotate([0,0,90]) hex_ring(10,5,3.01);
 }
 

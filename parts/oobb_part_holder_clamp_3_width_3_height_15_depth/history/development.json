@@ -1,0 +1,30 @@
+{
+  "3dpr_1.scad": {
+    "note": "3x3 clamp with a 12 mm contact face on the last 0.8 mm of the rear standoff.",
+    "origin": "Generated",
+    "sha256": "de5af29841036b6573658f44dc2904b9e1d5b265f59132d4133d7fdce396a61d",
+    "captured_utc": "2026-12-25T23:41:39+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "86c8ea9a9ebb7479e3f0a397a840043d1094ddc4a0dbc96a844f32e8af5f2a7c"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "dc50fafd0cd30b6b3d767fc0a58feb3cb5ac62f6235daedcb3ab72d6b3179427"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Clear the compact R7 returns by 0.2 mm for a one-row workpiece.",
+    "origin": "Generated",
+    "sha256": "38724ed58cf1194b65f3ee7d463c389ac729c6ec558d9e87aa5ea1d369a48dc6",
+    "captured_utc": "2026-12-25T23:43:52+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "9277db318563e5146eaf88383c1f5f395782c4b0f3ddfa5311409ca983f2a8fe"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "57a8e022e6344cb600bd321dbc9af15d7b561a640a0375fbe515515d30f10412"
+    }
+  }
+}

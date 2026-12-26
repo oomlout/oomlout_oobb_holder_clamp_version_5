@@ -22,8 +22,10 @@ module clamp_lip(span, lip, stop, reach, r, inside, tall, edge, side) {
     function outline(d) = concat(
         arc(half-r, r, r-d, -90, 90),
         arc(half-r, lip+reach-r, r-d, 0, 90),
-        arc(inner+r, lip+reach-r, r-d, 90, 90),
-        arc(inner-inside, lip+inside, inside+d, 0, -90, reach==inside+r ? 1 : 0),
+        // On short jaws the end face meets the inside arc before its tangent.
+        reach<inside+r ? [] : arc(inner+r, lip+reach-r, r-d, 90, 90),
+        let(a=reach<inside+r ? -asin((inside+d-reach)/(inside+d)) : 0)
+            arc(inner-inside, lip+inside, inside+d, a, -90-a, reach==inside+r ? 1 : 0),
         arc(-half+r, lip-r, r-d, 90, 90),
         arc(-half+r, r, r-d, 180, 90));
     levels=concat([[0,0]], [for(i=[0:12]) let(a=90*i/12)
@@ -97,7 +99,10 @@ difference() {
 			cylinder(h = 10, r = 16);
 		}
 		translate(v = [-20.0, -124.0, 10.0]) {
-			cylinder(h = 3, r = 7.0);
+			cylinder(h = 2.2, r = 7.0);
+		}
+		translate(v = [-20.0, -124.0, 12.2]) {
+			cylinder(h = 0.8, r = 6.0);
 		}
 	}
 	union() {

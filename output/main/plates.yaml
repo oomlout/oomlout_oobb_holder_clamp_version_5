@@ -1,10 +1,10 @@
 project: OOBB adjustable clamp
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 2
+total_plates: 4
 files:
 - file: working.3mf
-  sha256: d6b3d329e05dc59e28aac3765af69224cf8339ada069c48b5075fee263e6c494
+  sha256: b90a3c751a3769400f1dd783d79da2c961f8cc22d6c9c2dcd682141b6d513383
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_clamp_5_width_5_height_15_depth/3dpr.stl
     source_sha256:
-    - 25fa61a299da35631a2fc89d7718f36e9566ca1b4652c9927e96d510c26b16c5
+    - 845b0cef3681c47cfa58fa5bc488cd3bd3f5b2d3de7f0b689a4dd9cd8d1ae8f8
     objects:
     - name: Fixed base
       filament: 2
@@ -35,7 +35,51 @@ files:
     source_stls:
     - parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.stl
     source_sha256:
-    - 3775e914a67163043c8e2ff5fcd186562dd71e9e972a86e5b9574a193035adba
+    - ad8d3d78eca84892c585568c08907549f1acb868e816e08747a98d6953ea0074
+    objects:
+    - name: Fixed base
+      filament: 2
+    - name: Sliding jaw
+      filament: 2
+    - name: Retaining cover
+      filament: 1
+    - name: Knurled thumbwheel
+      filament: 3
+    - name: Thumbwheel cap
+      filament: 3
+    printed_pieces: 5
+    notes: Print flat. Leave the guide bores clear. Keep the countersinks on both
+      covers facing up.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_holder_clamp_7_width_5_height_15_depth
+    name: OOBB clamp 7x5 - 15 mm lip
+    source_stls:
+    - parts/oobb_part_holder_clamp_7_width_5_height_15_depth/3dpr.stl
+    source_sha256:
+    - dc941bc7e1424fb76da4ec4657704c0c4d6599eb1b1e1135c52afe06b73222a2
+    objects:
+    - name: Fixed base
+      filament: 2
+    - name: Sliding jaw
+      filament: 2
+    - name: Retaining cover
+      filament: 1
+    - name: Knurled thumbwheel
+      filament: 3
+    - name: Thumbwheel cap
+      filament: 3
+    printed_pieces: 5
+    notes: Print flat. Leave the guide bores clear. Keep the countersinks on both
+      covers facing up.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_holder_clamp_3_width_3_height_15_depth
+    name: OOBB clamp 3x3 - 15 mm lip
+    source_stls:
+    - parts/oobb_part_holder_clamp_3_width_3_height_15_depth/3dpr.stl
+    source_sha256:
+    - 38e74793001d19f70fa508642c2954bcd563b45c80c384f882a8291bb254cf09
     objects:
     - name: Fixed base
       filament: 2
@@ -79,16 +123,16 @@ makerworld:
   material: PLA
   print_profiles:
   - file: working.3mf
-    name: OOBB adjustable clamp · 1–2
-    description: Catalogue plates 1–2. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
+    name: OOBB adjustable clamp · 1–4
+    description: Catalogue plates 1–4. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
       infill.
 format: oobb-print-projects-v1
 scope: catalogue
 template: source_file/print_profiles/clamp.3mf
-template_sha256: ff898993cd8b1c81bc64111247a4003610f31f825502db63b0111fe2240c0471
+template_sha256: 9fbd591f0c8b9870fe5e4682e0fd63c33897d1636852fb913f24e5a8ba48f806
 slice_validation:
 - file: working.3mf
-  sha256: d6b3d329e05dc59e28aac3765af69224cf8339ada069c48b5075fee263e6c494
+  sha256: b90a3c751a3769400f1dd783d79da2c961f8cc22d6c9c2dcd682141b6d513383
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -98,7 +142,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 14073627
+    gcode_bytes: 14042440
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -108,6 +152,26 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 29923417
+    gcode_bytes: 29846975
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 5
+    filament_changes: 81
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 18075095
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 5
+    filament_changes: 80
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 6229091
     warnings: ''
     pause_after_mm: []

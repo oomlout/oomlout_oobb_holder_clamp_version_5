@@ -14,6 +14,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: allowadvancechalk
 bip_39_3_word_space: allow advance chalk
 bip_39_3_word_underscore: allow_advance_chalk
+bip_39_4_word_array:
+- allow
+- advance
+- chalk
+- faculty
+bip_39_4_word_no_space: allowadvancechalkfaculty
+bip_39_4_word_space: allow advance chalk faculty
+bip_39_4_word_underscore: allow_advance_chalk_faculty
 bip_39_full_array:
 - allow
 - advance
@@ -34,20 +42,22 @@ bip_39_full_underscore: allow_advance_chalk_faculty_conduct_wish_busy_start_horn
 blind_floor: 14.25
 boss_depth: 3
 boss_diameter: 14
+compact: false
 corner: 7
 cover: 3
 cover_height: 18
 cover_width: 104
 deck: 18
 depth: 15
-development_note: 7x7 clamp with a 14 mm diameter, 3 mm rear boss recessed into the
-    existing thumbwheel depth.
+development_note: 7x7 clamp with a 12 mm contact face on the last 0.8 mm of the rear
+    standoff.
 directory: parts/oobb_part_holder_clamp_7_width_7_height_15_depth
 document_oobb_development: true
 drive_length: 80
 drive_radius: 7
 drive_seat: 12.6
 edge: 1.5
+end_clearance: 0
 fit: 0.25
 guide_length: 65
 guide_recipe: &id001
@@ -162,7 +172,7 @@ guide_recipe: &id001
             - 0
         title: Slide on the retainer
     -   action: Thread on two M6 nuts. Lock them together with two thin spanners.
-            For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the
+            For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the
             hex head.
         add:
         - jam
@@ -239,8 +249,9 @@ md5_10_upper: 06A07C97A8
 md5_5: 06a07
 md5_5_upper: 06A07
 md5_6: 06a07c
-md5_6_alpha: 9b3w
-md5_6_alpha_upper: 9B3W
+md5_6_alpha: 9b3wat
+md5_6_alpha_legacy: 9b3w
+md5_6_alpha_upper: 9B3WAT
 md5_6_upper: 06A07C
 moving_rows: 2
 name: Oobb Part Holder Clamp 7 Width 7 Height 15 Depth
@@ -259,19 +270,21 @@ oobb_details:
     blind_floor: 14.25
     boss_depth: 3
     boss_diameter: 14
+    compact: false
     corner: 7
     cover: 3
     cover_height: 18
     cover_width: 104
     deck: 18
     depth: 15
-    development_note: 7x7 clamp with a 14 mm diameter, 3 mm rear boss recessed into
-        the existing thumbwheel depth.
+    development_note: 7x7 clamp with a 12 mm contact face on the last 0.8 mm of the
+        rear standoff.
     document_oobb_development: true
     drive_length: 80
     drive_radius: 7
     drive_seat: 12.6
     edge: 1.5
+    end_clearance: 0
     fit: 0.25
     guide_length: 65
     guide_recipe: *id001
@@ -285,7 +298,7 @@ oobb_details:
     nut_length: 5.5
     nut_wall: 3
     oobb_type: clamp
-    pieces: &id006
+    pieces: &id007
     -   height: 5
         label: Fixed base
         role: base
@@ -313,6 +326,32 @@ oobb_details:
         slot: 3
         x: 20.0
         y: -124.0
+    printed_pieces: &id008
+    -   index: 1
+        name: Fixed base
+        plate: 1
+        role: base
+        slot: 2
+    -   index: 2
+        name: Sliding jaw
+        plate: 1
+        role: slider
+        slot: 2
+    -   index: 3
+        name: Retaining cover
+        plate: 1
+        role: cover
+        slot: 1
+    -   index: 4
+        name: Knurled thumbwheel
+        plate: 1
+        role: wheel
+        slot: 3
+    -   index: 5
+        name: Thumbwheel cap
+        plate: 1
+        role: cap
+        slot: 3
     retainer_flats: 5.75
     return_length: 14
     return_width: 15
@@ -320,11 +359,14 @@ oobb_details:
     run_solidcraft: false
     screw_length: 20
     screw_seat: 15.5
-    screw_x: &id007
+    screw_x: &id009
     - -46.0
     - 46.0
-    screw_z: &id008
+    screw_z: &id010
     - 0
+    shoulder_depth: 0.8
+    shoulder_diameter: 12
+    slider_corner: 7
     slot_offset: 4.5
     taxonomy_1: oobb
     taxonomy_2: part
@@ -355,20 +397,22 @@ oomlout_ai_roboclick_1:
             blind_floor: 14.25
             boss_depth: 3
             boss_diameter: 14
+            compact: false
             corner: 7
             cover: 3
             cover_height: 18
             cover_width: 104
             deck: 18
             depth: 15
-            development_note: 7x7 clamp with a 14 mm diameter, 3 mm rear boss recessed
-                into the existing thumbwheel depth.
+            development_note: 7x7 clamp with a 12 mm contact face on the last 0.8
+                mm of the rear standoff.
             directory: parts\oobb_part_holder_clamp_7_width_7_height_15_depth
             document_oobb_development: true
             drive_length: 80
             drive_radius: 7
             drive_seat: 12.6
             edge: 1.5
+            end_clearance: 0
             fit: 0.25
             guide_length: 65
             guide_recipe: &id002
@@ -483,7 +527,7 @@ oomlout_ai_roboclick_1:
                         - 0
                     title: Slide on the retainer
                 -   action: Thread on two M6 nuts. Lock them together with two thin
-                        spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from
+                        spanners. For 5 mm nuts, set the pair 14.3 to 24.3 mm from
                         the underside of the hex head.
                     add:
                     - jam
@@ -562,19 +606,21 @@ oomlout_ai_roboclick_1:
                 blind_floor: 14.25
                 boss_depth: 3
                 boss_diameter: 14
+                compact: false
                 corner: 7
                 cover: 3
                 cover_height: 18
                 cover_width: 104
                 deck: 18
                 depth: 15
-                development_note: 7x7 clamp with a 14 mm diameter, 3 mm rear boss
-                    recessed into the existing thumbwheel depth.
+                development_note: 7x7 clamp with a 12 mm contact face on the last
+                    0.8 mm of the rear standoff.
                 document_oobb_development: true
                 drive_length: 80
                 drive_radius: 7
                 drive_seat: 12.6
                 edge: 1.5
+                end_clearance: 0
                 fit: 0.25
                 guide_length: 65
                 guide_recipe: *id002
@@ -616,6 +662,32 @@ oomlout_ai_roboclick_1:
                     slot: 3
                     x: 20.0
                     y: -124.0
+                printed_pieces: &id004
+                -   index: 1
+                    name: Fixed base
+                    plate: 1
+                    role: base
+                    slot: 2
+                -   index: 2
+                    name: Sliding jaw
+                    plate: 1
+                    role: slider
+                    slot: 2
+                -   index: 3
+                    name: Retaining cover
+                    plate: 1
+                    role: cover
+                    slot: 1
+                -   index: 4
+                    name: Knurled thumbwheel
+                    plate: 1
+                    role: wheel
+                    slot: 3
+                -   index: 5
+                    name: Thumbwheel cap
+                    plate: 1
+                    role: cap
+                    slot: 3
                 retainer_flats: 5.75
                 return_length: 14
                 return_width: 15
@@ -623,11 +695,14 @@ oomlout_ai_roboclick_1:
                 run_solidcraft: false
                 screw_length: 20
                 screw_seat: 15.5
-                screw_x: &id004
+                screw_x: &id005
                 - -46.0
                 - 46.0
-                screw_z: &id005
+                screw_z: &id006
                 - 0
+                shoulder_depth: 0.8
+                shoulder_diameter: 12
+                slider_corner: 7
                 slot_offset: 4.5
                 taxonomy_1: oobb
                 taxonomy_2: part
@@ -646,6 +721,7 @@ oomlout_ai_roboclick_1:
                 width: 7
             oobb_type: clamp
             pieces: *id003
+            printed_pieces: *id004
             retainer_flats: 5.75
             return_length: 14
             return_width: 15
@@ -653,8 +729,11 @@ oomlout_ai_roboclick_1:
             run_solidcraft: false
             screw_length: 20
             screw_seat: 15.5
-            screw_x: *id004
-            screw_z: *id005
+            screw_x: *id005
+            screw_z: *id006
+            shoulder_depth: 0.8
+            shoulder_diameter: 12
+            slider_corner: 7
             slot_offset: 4.5
             taxonomy_1: oobb
             taxonomy_10: ''
@@ -688,7 +767,8 @@ oomlout_ai_roboclick_1:
     file_test: label_oomp.pdf
     retries_until_complete: 0
 oomp_key: oomp_oobb_part_holder_clamp_7_width_7_height_15_depth
-pieces: *id006
+pieces: *id007
+printed_pieces: *id008
 retainer_flats: 5.75
 return_length: 14
 return_width: 15
@@ -696,8 +776,11 @@ run_scad: true
 run_solidcraft: false
 screw_length: 20
 screw_seat: 15.5
-screw_x: *id007
-screw_z: *id008
+screw_x: *id009
+screw_z: *id010
+shoulder_depth: 0.8
+shoulder_diameter: 12
+slider_corner: 7
 slot_offset: 4.5
 taxonomy_1: oobb
 taxonomy_10: ''

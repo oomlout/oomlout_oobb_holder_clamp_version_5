@@ -12,5 +12,19 @@
       "origin": "Generated",
       "sha256": "39b6f834e6b00d65faed882cb99a13b06311f5221c563ef98df24aaded27bd39"
     }
+  },
+  "3dpr_2.scad": {
+    "note": "7x7 clamp with a 12 mm contact face on the last 0.8 mm of the rear standoff.",
+    "origin": "Generated",
+    "sha256": "4786e274fe6b45301392ec3f84a4914f257e6377f787f02bfd31573764c8f947",
+    "captured_utc": "2026-12-25T23:42:36+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "7705e203f2b3b796548326cc7b44eb805a120c8ae7d8d7e039a71ed993ec23d1"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "75727f9b6e09311ad8e75716bb26d5b73cc26ca5961e6e7fdb14a6572eb81bd5"
+    }
   }
 }

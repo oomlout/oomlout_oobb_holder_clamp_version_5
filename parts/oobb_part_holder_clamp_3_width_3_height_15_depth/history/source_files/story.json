@@ -1,0 +1,24 @@
+{
+  "revisions": {
+    "1": {
+      "title": "3 × 3 adjustable clamp",
+      "text": "Equal halves make room for two guides and a central M6 screw.",
+      "split_y": -44.25,
+      "yellow_y": -74.25,
+      "view": "assembled"
+    },
+    "2": {
+      "title": "Corner clearance",
+      "text": "A little more space at the short stops lets the plate meet both jaws.",
+      "split_y": -44.25,
+      "yellow_y": -74.25,
+      "view": "assembled"
+    }
+  },
+  "clamp": true,
+  "camera": [
+    28,
+    53
+  ],
+  "span_mm": 205
+}

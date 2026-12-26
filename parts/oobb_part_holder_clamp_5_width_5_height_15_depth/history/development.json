@@ -418,5 +418,19 @@
       "origin": "Generated",
       "sha256": "18efeaea5e0ca777c60198ec8a3cacd00be4202a88a7c1f63c2bbb11353b1d2d"
     }
+  },
+  "3dpr_31.scad": {
+    "note": "5x5 clamp with a 12 mm contact face on the last 0.8 mm of the rear standoff.",
+    "origin": "Generated",
+    "sha256": "eaa78467c94277e292781bac10f623834da3a0d3a974e1d3e1c40ac7efbb4f96",
+    "captured_utc": "2026-12-25T23:42:06+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "99d128395ddbe5541fc1f8a46e1daa3eb99bad725670fd6cbdece4b8d4396585"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "7fe07d38ac546bcf5b32dff5794bd6590ed07715e85faff43e71ce22a3dbe4f7"
+    }
   }
 }

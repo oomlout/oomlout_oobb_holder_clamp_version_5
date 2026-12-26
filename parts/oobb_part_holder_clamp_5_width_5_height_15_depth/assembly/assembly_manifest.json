@@ -36,10 +36,11 @@
       "Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.",
       "Align the knurls and countersinks. Fit both M3 \u00d7 12 mm screws through the cap into the wheel nuts.",
       "Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.",
-      "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.",
+      "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.",
       "Pass the shaft through the slider and nest the nut pair in the round pocket. Match the sloping faces and secure the retainer with two M3 \u00d7 20 mm screws.",
       "Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over.",
       "Start both guides together. Turn the wheel to engage the centre screw. Check that the jaws stay parallel and the wheel turns freely.",
+      "The 12 mm contact face projects 0.8 mm beyond the standoff. Centre the nut pair and check that the rim clears the retainer through a full turn.",
       "AI-generated CAD images and instructions. Errors possible. Physical fit remains untested."
     ],
     "summary_title": "Printed parts",
@@ -56,35 +57,70 @@
       "name": "Fixed base",
       "quantity": 1,
       "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__base",
-      "identity_source": "3dpr_base.stl"
+      "identity_source": "3dpr_base.stl",
+      "links": {
+        "a": "https://oom.lt/a/6tun1o_1",
+        "bip": "https://oom.lt/bip/pyramid_cream_food_whip_1",
+        "md5": "https://oom.lt/md5/af065d_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_1"
+      },
+      "index": 1
     },
     "slider": {
       "key": "slider",
       "name": "Sliding jaw",
       "quantity": 1,
       "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__slider",
-      "identity_source": "3dpr_slider.stl"
+      "identity_source": "3dpr_slider.stl",
+      "links": {
+        "a": "https://oom.lt/a/6tun1o_2",
+        "bip": "https://oom.lt/bip/pyramid_cream_food_whip_2",
+        "md5": "https://oom.lt/md5/af065d_2",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_2"
+      },
+      "index": 2
     },
     "cover": {
       "key": "cover",
       "name": "Retaining cover",
       "quantity": 1,
       "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cover",
-      "identity_source": "3dpr_cover.stl"
+      "identity_source": "3dpr_cover.stl",
+      "links": {
+        "a": "https://oom.lt/a/6tun1o_3",
+        "bip": "https://oom.lt/bip/pyramid_cream_food_whip_3",
+        "md5": "https://oom.lt/md5/af065d_3",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_3"
+      },
+      "index": 3
     },
     "wheel": {
       "key": "wheel",
       "name": "Knurled thumbwheel",
       "quantity": 1,
       "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__wheel",
-      "identity_source": "3dpr_wheel.stl"
+      "identity_source": "3dpr_wheel.stl",
+      "links": {
+        "a": "https://oom.lt/a/6tun1o_4",
+        "bip": "https://oom.lt/bip/pyramid_cream_food_whip_4",
+        "md5": "https://oom.lt/md5/af065d_4",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_4"
+      },
+      "index": 4
     },
     "cap": {
       "key": "cap",
       "name": "Thumbwheel cap",
       "quantity": 1,
       "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cap",
-      "identity_source": "3dpr_cap.stl"
+      "identity_source": "3dpr_cap.stl",
+      "links": {
+        "a": "https://oom.lt/a/6tun1o_5",
+        "bip": "https://oom.lt/bip/pyramid_cream_food_whip_5",
+        "md5": "https://oom.lt/md5/af065d_5",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_5"
+      },
+      "index": 5
     },
     "drive": {
       "key": "drive",
@@ -754,7 +790,7 @@
       }
     },
     {
-      "action": "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.",
+      "action": "Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.",
       "add": [
         "jam"
       ],
@@ -1412,7 +1448,7 @@
     "cap"
   ],
   "physical_item_count": 24,
-  "print_layout_sha256": "25fa61a299da35631a2fc89d7718f36e9566ca1b4652c9927e96d510c26b16c5",
+  "print_layout_sha256": "845b0cef3681c47cfa58fa5bc488cd3bd3f5b2d3de7f0b689a4dd9cd8d1ae8f8",
   "summary_inventory": {
     "printed": [
       {
@@ -1420,35 +1456,70 @@
         "name": "Fixed base",
         "quantity": 1,
         "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__base",
-        "identity_source": "3dpr_base.stl"
+        "identity_source": "3dpr_base.stl",
+        "links": {
+          "a": "https://oom.lt/a/6tun1o_1",
+          "bip": "https://oom.lt/bip/pyramid_cream_food_whip_1",
+          "md5": "https://oom.lt/md5/af065d_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_1"
+        },
+        "index": 1
       },
       {
         "key": "slider",
         "name": "Sliding jaw",
         "quantity": 1,
         "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__slider",
-        "identity_source": "3dpr_slider.stl"
+        "identity_source": "3dpr_slider.stl",
+        "links": {
+          "a": "https://oom.lt/a/6tun1o_2",
+          "bip": "https://oom.lt/bip/pyramid_cream_food_whip_2",
+          "md5": "https://oom.lt/md5/af065d_2",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_2"
+        },
+        "index": 2
       },
       {
         "key": "cover",
         "name": "Retaining cover",
         "quantity": 1,
         "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cover",
-        "identity_source": "3dpr_cover.stl"
+        "identity_source": "3dpr_cover.stl",
+        "links": {
+          "a": "https://oom.lt/a/6tun1o_3",
+          "bip": "https://oom.lt/bip/pyramid_cream_food_whip_3",
+          "md5": "https://oom.lt/md5/af065d_3",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_3"
+        },
+        "index": 3
       },
       {
         "key": "wheel",
         "name": "Knurled thumbwheel",
         "quantity": 1,
         "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__wheel",
-        "identity_source": "3dpr_wheel.stl"
+        "identity_source": "3dpr_wheel.stl",
+        "links": {
+          "a": "https://oom.lt/a/6tun1o_4",
+          "bip": "https://oom.lt/bip/pyramid_cream_food_whip_4",
+          "md5": "https://oom.lt/md5/af065d_4",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_4"
+        },
+        "index": 4
       },
       {
         "key": "cap",
         "name": "Thumbwheel cap",
         "quantity": 1,
         "id": "oobb_part_holder_clamp_5_width_5_height_15_depth__cap",
-        "identity_source": "3dpr_cap.stl"
+        "identity_source": "3dpr_cap.stl",
+        "links": {
+          "a": "https://oom.lt/a/6tun1o_5",
+          "bip": "https://oom.lt/bip/pyramid_cream_food_whip_5",
+          "md5": "https://oom.lt/md5/af065d_5",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_5_width_5_height_15_depth_5"
+        },
+        "index": 5
       }
     ],
     "hardware": [

@@ -38,9 +38,10 @@ class HistoryTest(unittest.TestCase):
 
 class ClampTest(unittest.TestCase):
     width = 5
+    height = 5
 
     def setUp(self):
-        self.part, self.data = next(records(width=self.width))
+        self.part, self.data = next(records(width=self.width,height=self.height))
 
     def test_updated_print_geometry(self):
         import numpy as np
@@ -64,26 +65,36 @@ class ClampTest(unittest.TestCase):
             return abs(volume(hit))
 
         self.assertEqual((self.data["drive_radius"],self.data["drive_seat"]), (7,12.6))
-        check_drive_clearance(dict(production(self.part,self.data,1)),self.data,-30)
+        check_drive_clearance(dict(production(self.part,self.data,1)),self.data,-(self.data["moving_rows"]*15))
         # Both parts meet on a plane rising from Z18 to Z21 over the 3 mm cover.
         for role in ("slider", "cover"):
             mesh = parts[role]
             sloped = np.isclose(np.abs(mesh.face_normals[:,1:]), 2**-.5, atol=.00001).all(axis=1)
-            self.assertGreater(mesh.area_faces[sloped].sum(), 240)
+            self.assertGreater(mesh.area_faces[sloped].sum(), (self.width*15-5)*3.35)
         offset = (self.width-3)*7.5
-        screw = (self.width*15-1)/2 - 6
+        screw = self.data["screw_x"][1]
+        dz = self.data["axis"]+self.data["screw_z"][0]
+        nut_y = self.data["screw_seat"]+1.5-(self.data["moving_rows"]*15-1)/2
         for side in (-1,1):
             # A 5.5 mm across-flats M3 nut enters along X but cannot turn 30 degrees.
             track = trimesh.creation.box([7,2.5,5.5])
-            track.apply_translation([side*(screw+3.5),2.5,9])
+            track.apply_translation([side*(screw+3.5),nut_y,dz])
             self.assertLess(overlap("slider",track),.001)
             nut = trimesh.creation.cylinder(radius=5.5/np.sqrt(3),height=2.5,sections=6)
             nut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0]))
-            nut.apply_translation([side*screw,2.5,9])
+            nut.apply_translation([side*screw,nut_y,dz])
             self.assertLess(overlap("slider",nut),.001)
-            nut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/6,[0,1,0],[side*screw,2.5,9]))
+            nut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/6,[0,1,0],[side*screw,nut_y,dz]))
             self.assertGreater(overlap("slider",nut),.1)
-            for role,row,edge in (("base",-offset,-offset-7),("slider",7.5,14.5)):
+            if self.width == 3:
+                # The single central column must retain a solid roof over the screw.
+                for role in ("base","slider"):
+                    test = trimesh.creation.box([3,3,1])
+                    # The upper blind M6 bores end at Z20.5 and the pocket at Z18.
+                    test.apply_translation([0,0,19.25])
+                    self.assertGreater(overlap(role,test),8.99)
+                continue
+            for role,row,edge in (("base",-(self.height-3)*7.5,-(self.height-3)*7.5-7),("slider",7.5,14.5)):
                 # The M6 shaft, a slim socket and the open path to the facing edge.
                 bolt = trimesh.creation.cylinder(radius=3.1,height=19,sections=48)
                 bolt.apply_translation([offset*side,row,9])
@@ -108,6 +119,10 @@ class ClampTest(unittest.TestCase):
         section = wheel.section(plane_origin=[0,0,11.5],plane_normal=[0,0,1])
         loops = sorted(np.linalg.norm(path[:,:2], axis=1).max() for path in section.discrete)
         np.testing.assert_allclose(loops, [3.25,7], atol=.001)
+        face = wheel.section(plane_origin=[0,0,12.6],plane_normal=[0,0,1])
+        contact = sorted(np.linalg.norm(path[:,:2], axis=1).max() for path in face.discrete)
+        np.testing.assert_allclose(contact, [3.25,6], atol=.001)
+        self.assertAlmostEqual(vertices[radii>6.001,2].max(),12.2,delta=.001)
         parts = dict(production(self.part, self.data, 1))
         cover = parts["cover"].bounds[0,1]
         self.assertAlmostEqual(cover-parts["wheel"].bounds[1,1], 1.4, delta=.001)
@@ -115,12 +130,12 @@ class ClampTest(unittest.TestCase):
 
     def test_print_projects(self):
         from working_assembly import dimensions
-        self.assertEqual([d["width"] for _,d in records()], [5,7])
+        self.assertEqual([(d["width"],d["height"]) for _,d in records()], [(5,5),(7,7),(7,5),(3,3)])
         sizes = dimensions(self.data)
-        self.assertEqual(sizes["fixed"],(self.width-2)*15-1)
-        self.assertEqual(sizes["moving"],29)
-        self.assertEqual(sizes["minimum"]+1, (self.width-2)*15-1)
-        self.assertEqual(self.data["deck"],18)
+        self.assertEqual(sizes["fixed"],21.5 if self.width==3 else (self.height-2)*15-1)
+        self.assertEqual(sizes["moving"],21.5 if self.width==3 else 29)
+        self.assertEqual(sizes["minimum"]+1, (self.height-2)*15-1)
+        self.assertEqual(self.data["deck"],22 if self.width==3 else 18)
         self.assertEqual(self.data["depth"],15)
         self.assertEqual(self.data["inside_radius"],7)
         self.assertEqual(self.data["edge"],1.5)
@@ -131,7 +146,7 @@ class ClampTest(unittest.TestCase):
             obj = yaml.safe_load((directory / "plates.yaml").read_bytes())
             file = directory / obj["files"][0]["file"]
             self.assertEqual(sha256(file.read_bytes()).hexdigest(),obj["slice_validation"][0]["sha256"])
-            count = 1 if directory == self.part else 2
+            count = 1 if directory == self.part else 4
             results = obj["slice_validation"][0]["plates"]
             self.assertEqual(len(results),count)
             for result in results:
@@ -148,7 +163,7 @@ class ClampTest(unittest.TestCase):
     def test_sources(self):
         history = self.part / "history"
         index = json.loads((history / "development.json").read_bytes())
-        self.assertGreaterEqual(len(index),30 if self.width==5 else 1)
+        self.assertGreaterEqual(len(index),31 if self.width==5 else 1)
         for view,file,key in (("3dpr","3dpr",None),("assembled","assembly","assembly"),
                               ("exploded","exploded","exploded")):
             self.assertEqual(len(list((history / view).iterdir())), len(index))
@@ -302,3 +317,14 @@ class ClampTest(unittest.TestCase):
 
 class LargeClampTest(ClampTest):
     width = 7
+    height = 7
+
+
+class WideClampTest(ClampTest):
+    width = 7
+    height = 5
+
+
+class CompactClampTest(ClampTest):
+    width = 3
+    height = 3

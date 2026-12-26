@@ -1,0 +1,17 @@
+{
+  "revisions": {
+    "1": {
+      "title": "7 × 5 adjustable clamp",
+      "text": "The wider jaws hold a plate across a 44 to 74 mm opening.",
+      "split_y": -63.0,
+      "yellow_y": -89.0,
+      "view": "assembled"
+    }
+  },
+  "clamp": true,
+  "camera": [
+    28,
+    53
+  ],
+  "span_mm": 248
+}

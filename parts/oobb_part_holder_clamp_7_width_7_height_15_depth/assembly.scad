@@ -1,5 +1,5 @@
 // Assembly preview only. Print 3dpr.stl or working.3mf.
-opening = 104; // [73:0.5:104]
+opening = 104; // [74:0.5:104]
 explode = 0; // [0:1:30]
 threads = false;
 /* [Hidden] */
@@ -100,7 +100,7 @@ module hardware() {
         on_axis(x, wheel_back-wheel_nut_seat-explode*2) rotate([0,0,90]) hex_ring(5.5,2.5,1.51);
     }
     for (x=[-(width-1)*7.5:15:(width-1)*7.5])
-        translate([x, slider_y-7.5-explode*0.55, deck+slot_offset+0.25])
+        translate([x, outer+7-explode*0.55, deck+slot_offset+0.25])
             rotate([0,0,90]) hex_ring(10,5,3.01);
 }
 
@@ -138,8 +138,10 @@ module clamp_lip(span, lip, stop, reach, r, inside, tall, edge, side) {
     function outline(d) = concat(
         arc(half-r, r, r-d, -90, 90),
         arc(half-r, lip+reach-r, r-d, 0, 90),
-        arc(inner+r, lip+reach-r, r-d, 90, 90),
-        arc(inner-inside, lip+inside, inside+d, 0, -90, reach==inside+r ? 1 : 0),
+        // On short jaws the end face meets the inside arc before its tangent.
+        reach<inside+r ? [] : arc(inner+r, lip+reach-r, r-d, 90, 90),
+        let(a=reach<inside+r ? -asin((inside+d-reach)/(inside+d)) : 0)
+            arc(inner-inside, lip+inside, inside+d, a, -90-a, reach==inside+r ? 1 : 0),
         arc(-half+r, lip-r, r-d, 90, 90),
         arc(-half+r, r, r-d, 180, 90));
     levels=concat([[0,0]], [for(i=[0:12]) let(a=90*i/12)
@@ -633,8 +635,10 @@ module clamp_lip(span, lip, stop, reach, r, inside, tall, edge, side) {
     function outline(d) = concat(
         arc(half-r, r, r-d, -90, 90),
         arc(half-r, lip+reach-r, r-d, 0, 90),
-        arc(inner+r, lip+reach-r, r-d, 90, 90),
-        arc(inner-inside, lip+inside, inside+d, 0, -90, reach==inside+r ? 1 : 0),
+        // On short jaws the end face meets the inside arc before its tangent.
+        reach<inside+r ? [] : arc(inner+r, lip+reach-r, r-d, 90, 90),
+        let(a=reach<inside+r ? -asin((inside+d-reach)/(inside+d)) : 0)
+            arc(inner-inside, lip+inside, inside+d, a, -90-a, reach==inside+r ? 1 : 0),
         arc(-half+r, lip-r, r-d, 90, 90),
         arc(-half+r, r, r-d, 180, 90));
     levels=concat([[0,0]], [for(i=[0:12]) let(a=90*i/12)
@@ -1458,7 +1462,10 @@ color("#FEC600") difference() {
 	union() {
 		cylinder(h = 10, r = 16);
 		translate(v = [0, 0, 10.0]) {
-			cylinder(h = 3, r = 7.0);
+			cylinder(h = 2.2, r = 7.0);
+		}
+		translate(v = [0, 0, 12.2]) {
+			cylinder(h = 0.8, r = 6.0);
 		}
 	}
 	union() {

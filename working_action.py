@@ -50,7 +50,7 @@ def main(**kwargs):
     working_3mf.main(**kwargs)
     for folder, data in records(**kwargs):
         working_render.main(folder, data)
-        if data["width"] == 7:
+        if (data["width"], data["height"]) == (7,7):
             working_showcase.main(folder, data)
         working_book.main(folder, data)
         if data.get("document_oobb_development", False):

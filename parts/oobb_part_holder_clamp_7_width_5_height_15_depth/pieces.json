@@ -1,0 +1,72 @@
+[
+  {
+    "parent": "oobb_part_holder_clamp_7_width_5_height_15_depth",
+    "index": 1,
+    "role": "base",
+    "name": "Fixed base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/86lskc_1",
+      "bip": "https://oom.lt/bip/spider_team_dismiss_fine_1",
+      "md5": "https://oom.lt/md5/d1bbd4_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_clamp_7_width_5_height_15_depth",
+    "index": 2,
+    "role": "slider",
+    "name": "Sliding jaw",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/86lskc_2",
+      "bip": "https://oom.lt/bip/spider_team_dismiss_fine_2",
+      "md5": "https://oom.lt/md5/d1bbd4_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_clamp_7_width_5_height_15_depth",
+    "index": 3,
+    "role": "cover",
+    "name": "Retaining cover",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/86lskc_3",
+      "bip": "https://oom.lt/bip/spider_team_dismiss_fine_3",
+      "md5": "https://oom.lt/md5/d1bbd4_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_clamp_7_width_5_height_15_depth",
+    "index": 4,
+    "role": "wheel",
+    "name": "Knurled thumbwheel",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/86lskc_4",
+      "bip": "https://oom.lt/bip/spider_team_dismiss_fine_4",
+      "md5": "https://oom.lt/md5/d1bbd4_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_4"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_clamp_7_width_5_height_15_depth",
+    "index": 5,
+    "role": "cap",
+    "name": "Thumbwheel cap",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/86lskc_5",
+      "bip": "https://oom.lt/bip/spider_team_dismiss_fine_5",
+      "md5": "https://oom.lt/md5/d1bbd4_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_5_height_15_depth_5"
+    }
+  }
+]

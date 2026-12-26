@@ -1,0 +1,40 @@
+id: oobb_part_holder_clamp_3_width_3_height_15_depth
+plate: 4
+width: 3
+height: 3
+dimensions:
+  depth: 15
+  moving_rows: 1.5
+  deck: 22
+  cover: 3
+  lip: 15
+  axis: 11
+  guide_x: 14.2
+  screw_x:
+  - -17.6
+  - 17.6
+  screw_z:
+  - -7.2
+  screw_seat: 12
+  screw_length: 16
+  guide_length: 58
+  drive_length: 75
+  return_width: 15
+  return_length: 6.5
+  end_clearance: 0.2
+  slider_corner: 3
+  inside_radius: 7
+  corner: 7
+  edge: 1.5
+  wheel_radius: 16
+  wheel_depth: 13
+  wheel_standoff: 1.4
+  boss_diameter: 14
+  boss_depth: 3
+  shoulder_diameter: 12
+  shoulder_depth: 0.8
+  wheel_nut_seat: 7.5
+  drive_seat: 12.6
+  drive_radius: 7
+  nut_wall: 3
+  retainer_flats: 5.75

@@ -14,6 +14,7 @@ scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.samples = job["samples"]
 scene.cycles.use_denoising = True
+scene.render.use_persistent_data = not hero
 scene.cycles.max_bounces = 6
 scene.render.film_transparent = not hero
 scene.render.image_settings.file_format = "PNG"
@@ -32,6 +33,8 @@ for backend in ("OPTIX","CUDA","HIP"):
             for d in prefs.devices:
                 d.use = d.type==backend
             scene.cycles.device="GPU"
+            if backend=="OPTIX":
+                scene.cycles.denoiser="OPTIX"
             break
     except (TypeError, RuntimeError):
         pass

@@ -23,6 +23,7 @@ def render(name, pieces, folder):
             device.use = device.type == "OPTIX"
         if any(d.use for d in prefs.devices):
             scene.cycles.device = "GPU"
+            scene.cycles.denoiser = "OPTIX"
     except (TypeError, RuntimeError):
         pass
     scene.render.resolution_x = 1280

@@ -1,0 +1,904 @@
+access_depth: 5.2
+access_radius: 7
+axis: 11
+bip_39_2_word_array:
+- social
+- also
+bip_39_2_word_no_space: socialalso
+bip_39_2_word_space: social also
+bip_39_2_word_underscore: social_also
+bip_39_3_word_array:
+- social
+- also
+- cook
+bip_39_3_word_no_space: socialalsocook
+bip_39_3_word_space: social also cook
+bip_39_3_word_underscore: social_also_cook
+bip_39_4_word_array:
+- social
+- also
+- cook
+- flash
+bip_39_4_word_no_space: socialalsocookflash
+bip_39_4_word_space: social also cook flash
+bip_39_4_word_underscore: social_also_cook_flash
+bip_39_full_array:
+- social
+- also
+- cook
+- flash
+- addict
+- obscure
+- sun
+- thrive
+- park
+- today
+- leisure
+- jaguar
+bip_39_full_no_space: socialalsocookflashaddictobscuresunthriveparktodayleisurejaguar
+bip_39_full_space: social also cook flash addict obscure sun thrive park today leisure
+    jaguar
+bip_39_full_underscore: social_also_cook_flash_addict_obscure_sun_thrive_park_today_leisure_jaguar
+blind_floor: 14.25
+boss_depth: 3
+boss_diameter: 14
+compact: true
+corner: 7
+cover: 3
+cover_height: 22
+cover_width: 44
+deck: 22
+depth: 15
+development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
+directory: parts/oobb_part_holder_clamp_3_width_3_height_15_depth
+document_oobb_development: true
+drive_length: 75
+drive_radius: 7
+drive_seat: 12.6
+edge: 1.5
+end_clearance: 0.2
+fit: 0.25
+guide_length: 58
+guide_recipe: &id001
+    description: "3 \xD7 3 adjustable clamp"
+    explosion_factor: 1.35
+    hardware:
+        drive:
+        - "M6 \xD7 75 hex set screw"
+        - hardware_set_screw_m6_75_mm_length
+        - 1
+        guides:
+        - "M6 \xD7 100 hex bolt"
+        - hardware_bolt_m6_100_mm_length
+        - 2
+        long:
+        - "M3 \xD7 16 countersunk hex screw"
+        - hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length
+        - 2
+        m3:
+        - M3 hex nut
+        - hardware_nut_m3
+        - 4
+        m6:
+        - M6 hex nut
+        - hardware_nut_m6
+        - 6
+        short:
+        - "M3 \xD7 12 countersunk hex screw"
+        - hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        - 2
+    holder: https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5
+    inspiration: https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/
+    maker: https://gubglobal.com/
+    parking_x: 60
+    project: https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5
+    steps:
+    -   action: Slide 3 M6 nuts through the front slots of the raised jaw. Centre
+            each nut under its top hole.
+        add:
+        - slider
+        - lip
+        offsets:
+            lip:
+            - 0
+            - -14
+            - 0
+        title: Load the raised jaw
+    -   action: Slide one M3 nut in from each end. Keep the flats against the roof
+            and floor of the slots.
+        add:
+        - side
+        offsets:
+            side:
+            - out
+            - 15
+            - 0
+        title: Fit the side nuts
+    -   action: Push both smooth shanks through the slider from the front. Seat the
+            hex heads in the recesses.
+        add:
+        - guides
+        offsets:
+            guides:
+            - 0
+            - -21
+            - 0
+        title: Insert the guides
+    -   action: Place two M3 nuts in the back of the wheel, beside the round standoff.
+            Feed the M6 set screw through from the opposite face and seat its hex
+            head.
+        add:
+        - wheel
+        - wheel_nuts
+        - drive
+        eye:
+        - 0.19
+        - -0.69
+        - 1.25
+        offsets:
+            drive:
+            - 0
+            - -25
+            - 0
+            wheel_nuts:
+            - 0
+            - 26
+            - 0
+        title: Load the wheel
+    -   action: "Align the knurls and countersinks. Fit both M3 \xD7 12 mm screws\
+            \ through the cap into the wheel nuts."
+        add:
+        - cap
+        - short
+        offsets:
+            cap:
+            - 0
+            - -9
+            - 0
+            short:
+            - 0
+            - -23
+            - 0
+        title: Secure the cap
+    -   action: Slide the black retainer over the shaft with the countersinks facing
+            the wheel. Point its sloping edge towards the lip.
+        add:
+        - cover
+        offsets:
+            cover:
+            - 0
+            - 28
+            - 0
+        title: Slide on the retainer
+    -   action: Thread on two M6 nuts. Lock them together with two thin spanners.
+            For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the
+            hex head.
+        add:
+        - jam
+        eye:
+        - 0.64
+        - 0.95
+        - 0.8
+        offsets:
+            jam:
+            - 0
+            - 17
+            - 0
+        title: Lock the nuts
+    -   action: "Pass the shaft through the slider and nest the nut pair in the round\
+            \ pocket. Match the sloping faces and secure the retainer with two M3\
+            \ \xD7 16 mm screws."
+        add:
+        - long
+        offsets:
+            drive_group:
+            - 0
+            - -19
+            - 0
+            long:
+            - 0
+            - -39
+            - 0
+        title: Trap the guides
+    -   action: Insert the remaining M6 nut from below into the central pocket at
+            the front of the fixed plate. Hold it in place while you turn the plate
+            over.
+        add:
+        - base
+        - fixed
+        eye:
+        - 0.43
+        - -1
+        - -0.91
+        offsets:
+            base_group:
+            - 0
+            - 28
+            - 0
+            fixed:
+            - 0
+            - 0
+            - -28
+        title: Load the fixed plate
+    -   action: Start both guides together. Turn the wheel to engage the centre screw.
+            Check that the jaws stay parallel and the wheel turns freely.
+        add: []
+        offsets:
+            base_group:
+            - 0
+            - 12
+            - 0
+        title: Engage the screw
+guide_seat: 4.3
+guide_x: 14.2
+height: 3
+id: oobb_part_holder_clamp_3_width_3_height_15_depth
+id_no_class: oobb_part_holder_clamp_3_width_3_height_15_depth
+id_no_size: oobb_part_holder_clamp_3_width_3_height_15_depth
+id_no_type: oobb_part_holder_clamp_3_width_3_height_15_depth
+inside_radius: 7
+jam_nut_thickness: 5
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
+lip: 15
+md5: cde0e8beac303530b65709a05c69febb
+md5_10: cde0e8beac
+md5_10_upper: CDE0E8BEAC
+md5_5: cde0e
+md5_5_upper: CDE0E
+md5_6: cde0e8
+md5_6_alpha: 816ugx
+md5_6_alpha_legacy: 816ug
+md5_6_alpha_upper: 816UGX
+md5_6_upper: CDE0E8
+moving_rows: 1.5
+name: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+name_no_class: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+name_no_size: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+name_no_type: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+name_proper: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+name_space: oobb part holder clamp 3 width 3 height 15 depth
+name_upper: OOBB PART HOLDER CLAMP 3 WIDTH 3 HEIGHT 15 DEPTH
+nut_length: 5.5
+nut_wall: 3
+oobb_details:
+    access_depth: 5.2
+    access_radius: 7
+    axis: 11
+    blind_floor: 14.25
+    boss_depth: 3
+    boss_diameter: 14
+    compact: true
+    corner: 7
+    cover: 3
+    cover_height: 22
+    cover_width: 44
+    deck: 22
+    depth: 15
+    development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
+    document_oobb_development: true
+    drive_length: 75
+    drive_radius: 7
+    drive_seat: 12.6
+    edge: 1.5
+    end_clearance: 0.2
+    fit: 0.25
+    guide_length: 58
+    guide_recipe: *id001
+    guide_seat: 4.3
+    guide_x: 14.2
+    height: 3
+    inside_radius: 7
+    jam_nut_thickness: 5
+    lip: 15
+    moving_rows: 1.5
+    nut_length: 5.5
+    nut_wall: 3
+    oobb_type: clamp
+    pieces: &id007
+    -   height: 1.5
+        label: Fixed base
+        role: base
+        slot: 2
+        y: 0
+    -   height: 1.5
+        label: Sliding jaw
+        role: slider
+        slot: 2
+        y: -29.5
+    -   height: 1.5333333333333334
+        label: Retaining cover
+        role: cover
+        slot: 1
+        y: -59.25
+    -   height: 2
+        label: Knurled thumbwheel
+        role: wheel
+        slot: 3
+        x: -20.0
+        y: -94.25
+    -   height: 2
+        label: Thumbwheel cap
+        role: cap
+        slot: 3
+        x: 20.0
+        y: -94.25
+    printed_pieces: &id008
+    -   index: 1
+        name: Fixed base
+        plate: 1
+        role: base
+        slot: 2
+    -   index: 2
+        name: Sliding jaw
+        plate: 1
+        role: slider
+        slot: 2
+    -   index: 3
+        name: Retaining cover
+        plate: 1
+        role: cover
+        slot: 1
+    -   index: 4
+        name: Knurled thumbwheel
+        plate: 1
+        role: wheel
+        slot: 3
+    -   index: 5
+        name: Thumbwheel cap
+        plate: 1
+        role: cap
+        slot: 3
+    retainer_flats: 5.75
+    return_length: 6.5
+    return_width: 15
+    run_scad: true
+    run_solidcraft: false
+    screw_length: 16
+    screw_seat: 12
+    screw_x: &id009
+    - -17.6
+    - 17.6
+    screw_z: &id010
+    - -7.2
+    shoulder_depth: 0.8
+    shoulder_diameter: 12
+    slider_corner: 3
+    slot_offset: 4.5
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: holder
+    taxonomy_4: clamp
+    taxonomy_5: 3_width
+    taxonomy_6: 3_height
+    taxonomy_7: 15_depth
+    wheel_depth: 13
+    wheel_head: 4.4
+    wheel_nut_seat: 7.5
+    wheel_radius: 16
+    wheel_screw_length: 12
+    wheel_screw_x: 10.5
+    wheel_standoff: 1.4
+    width: 3
+oobb_type: clamp
+oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    -   command: text_jinja_template
+        convert_to_pdf: false
+        convert_to_png: false
+        dict_data:
+            access_depth: 5.2
+            access_radius: 7
+            axis: 11
+            blind_floor: 14.25
+            boss_depth: 3
+            boss_diameter: 14
+            compact: true
+            corner: 7
+            cover: 3
+            cover_height: 22
+            cover_width: 44
+            deck: 22
+            depth: 15
+            development_note: Clear the compact R7 returns by 0.2 mm for a one-row
+                workpiece.
+            directory: parts\oobb_part_holder_clamp_3_width_3_height_15_depth
+            document_oobb_development: true
+            drive_length: 75
+            drive_radius: 7
+            drive_seat: 12.6
+            edge: 1.5
+            end_clearance: 0.2
+            fit: 0.25
+            guide_length: 58
+            guide_recipe: &id002
+                description: "3 \xD7 3 adjustable clamp"
+                explosion_factor: 1.35
+                hardware:
+                    drive:
+                    - "M6 \xD7 75 hex set screw"
+                    - hardware_set_screw_m6_75_mm_length
+                    - 1
+                    guides:
+                    - "M6 \xD7 100 hex bolt"
+                    - hardware_bolt_m6_100_mm_length
+                    - 2
+                    long:
+                    - "M3 \xD7 16 countersunk hex screw"
+                    - hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length
+                    - 2
+                    m3:
+                    - M3 hex nut
+                    - hardware_nut_m3
+                    - 4
+                    m6:
+                    - M6 hex nut
+                    - hardware_nut_m6
+                    - 6
+                    short:
+                    - "M3 \xD7 12 countersunk hex screw"
+                    - hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                    - 2
+                holder: https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5
+                inspiration: https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/
+                maker: https://gubglobal.com/
+                parking_x: 60
+                project: https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5
+                steps:
+                -   action: Slide 3 M6 nuts through the front slots of the raised
+                        jaw. Centre each nut under its top hole.
+                    add:
+                    - slider
+                    - lip
+                    offsets:
+                        lip:
+                        - 0
+                        - -14
+                        - 0
+                    title: Load the raised jaw
+                -   action: Slide one M3 nut in from each end. Keep the flats against
+                        the roof and floor of the slots.
+                    add:
+                    - side
+                    offsets:
+                        side:
+                        - out
+                        - 15
+                        - 0
+                    title: Fit the side nuts
+                -   action: Push both smooth shanks through the slider from the front.
+                        Seat the hex heads in the recesses.
+                    add:
+                    - guides
+                    offsets:
+                        guides:
+                        - 0
+                        - -21
+                        - 0
+                    title: Insert the guides
+                -   action: Place two M3 nuts in the back of the wheel, beside the
+                        round standoff. Feed the M6 set screw through from the opposite
+                        face and seat its hex head.
+                    add:
+                    - wheel
+                    - wheel_nuts
+                    - drive
+                    eye:
+                    - 0.19
+                    - -0.69
+                    - 1.25
+                    offsets:
+                        drive:
+                        - 0
+                        - -25
+                        - 0
+                        wheel_nuts:
+                        - 0
+                        - 26
+                        - 0
+                    title: Load the wheel
+                -   action: "Align the knurls and countersinks. Fit both M3 \xD7 12\
+                        \ mm screws through the cap into the wheel nuts."
+                    add:
+                    - cap
+                    - short
+                    offsets:
+                        cap:
+                        - 0
+                        - -9
+                        - 0
+                        short:
+                        - 0
+                        - -23
+                        - 0
+                    title: Secure the cap
+                -   action: Slide the black retainer over the shaft with the countersinks
+                        facing the wheel. Point its sloping edge towards the lip.
+                    add:
+                    - cover
+                    offsets:
+                        cover:
+                        - 0
+                        - 28
+                        - 0
+                    title: Slide on the retainer
+                -   action: Thread on two M6 nuts. Lock them together with two thin
+                        spanners. For 5 mm nuts, set the pair 14.3 to 24.3 mm from
+                        the underside of the hex head.
+                    add:
+                    - jam
+                    eye:
+                    - 0.64
+                    - 0.95
+                    - 0.8
+                    offsets:
+                        jam:
+                        - 0
+                        - 17
+                        - 0
+                    title: Lock the nuts
+                -   action: "Pass the shaft through the slider and nest the nut pair\
+                        \ in the round pocket. Match the sloping faces and secure\
+                        \ the retainer with two M3 \xD7 16 mm screws."
+                    add:
+                    - long
+                    offsets:
+                        drive_group:
+                        - 0
+                        - -19
+                        - 0
+                        long:
+                        - 0
+                        - -39
+                        - 0
+                    title: Trap the guides
+                -   action: Insert the remaining M6 nut from below into the central
+                        pocket at the front of the fixed plate. Hold it in place while
+                        you turn the plate over.
+                    add:
+                    - base
+                    - fixed
+                    eye:
+                    - 0.43
+                    - -1
+                    - -0.91
+                    offsets:
+                        base_group:
+                        - 0
+                        - 28
+                        - 0
+                        fixed:
+                        - 0
+                        - 0
+                        - -28
+                    title: Load the fixed plate
+                -   action: Start both guides together. Turn the wheel to engage the
+                        centre screw. Check that the jaws stay parallel and the wheel
+                        turns freely.
+                    add: []
+                    offsets:
+                        base_group:
+                        - 0
+                        - 12
+                        - 0
+                    title: Engage the screw
+            guide_seat: 4.3
+            guide_x: 14.2
+            height: 3
+            inside_radius: 7
+            jam_nut_thickness: 5
+            lip: 15
+            moving_rows: 1.5
+            name: oobb_part_holder_clamp_3_width_3_height_15_depth
+            name_proper: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
+            name_space: oobb part holder clamp 3 width 3 height 15 depth
+            name_upper: OOBB PART HOLDER CLAMP 3 WIDTH 3 HEIGHT 15 DEPTH
+            nut_length: 5.5
+            nut_wall: 3
+            oobb_details:
+                access_depth: 5.2
+                access_radius: 7
+                axis: 11
+                blind_floor: 14.25
+                boss_depth: 3
+                boss_diameter: 14
+                compact: true
+                corner: 7
+                cover: 3
+                cover_height: 22
+                cover_width: 44
+                deck: 22
+                depth: 15
+                development_note: Clear the compact R7 returns by 0.2 mm for a one-row
+                    workpiece.
+                document_oobb_development: true
+                drive_length: 75
+                drive_radius: 7
+                drive_seat: 12.6
+                edge: 1.5
+                end_clearance: 0.2
+                fit: 0.25
+                guide_length: 58
+                guide_recipe: *id002
+                guide_seat: 4.3
+                guide_x: 14.2
+                height: 3
+                inside_radius: 7
+                jam_nut_thickness: 5
+                lip: 15
+                moving_rows: 1.5
+                nut_length: 5.5
+                nut_wall: 3
+                oobb_type: clamp
+                pieces: &id003
+                -   height: 1.5
+                    label: Fixed base
+                    role: base
+                    slot: 2
+                    y: 0
+                -   height: 1.5
+                    label: Sliding jaw
+                    role: slider
+                    slot: 2
+                    y: -29.5
+                -   height: 1.5333333333333334
+                    label: Retaining cover
+                    role: cover
+                    slot: 1
+                    y: -59.25
+                -   height: 2
+                    label: Knurled thumbwheel
+                    role: wheel
+                    slot: 3
+                    x: -20.0
+                    y: -94.25
+                -   height: 2
+                    label: Thumbwheel cap
+                    role: cap
+                    slot: 3
+                    x: 20.0
+                    y: -94.25
+                printed_pieces: &id004
+                -   index: 1
+                    name: Fixed base
+                    plate: 1
+                    role: base
+                    slot: 2
+                -   index: 2
+                    name: Sliding jaw
+                    plate: 1
+                    role: slider
+                    slot: 2
+                -   index: 3
+                    name: Retaining cover
+                    plate: 1
+                    role: cover
+                    slot: 1
+                -   index: 4
+                    name: Knurled thumbwheel
+                    plate: 1
+                    role: wheel
+                    slot: 3
+                -   index: 5
+                    name: Thumbwheel cap
+                    plate: 1
+                    role: cap
+                    slot: 3
+                retainer_flats: 5.75
+                return_length: 6.5
+                return_width: 15
+                run_scad: true
+                run_solidcraft: false
+                screw_length: 16
+                screw_seat: 12
+                screw_x: &id005
+                - -17.6
+                - 17.6
+                screw_z: &id006
+                - -7.2
+                shoulder_depth: 0.8
+                shoulder_diameter: 12
+                slider_corner: 3
+                slot_offset: 4.5
+                taxonomy_1: oobb
+                taxonomy_2: part
+                taxonomy_3: holder
+                taxonomy_4: clamp
+                taxonomy_5: 3_width
+                taxonomy_6: 3_height
+                taxonomy_7: 15_depth
+                wheel_depth: 13
+                wheel_head: 4.4
+                wheel_nut_seat: 7.5
+                wheel_radius: 16
+                wheel_screw_length: 12
+                wheel_screw_x: 10.5
+                wheel_standoff: 1.4
+                width: 3
+            oobb_type: clamp
+            pieces: *id003
+            printed_pieces: *id004
+            retainer_flats: 5.75
+            return_length: 6.5
+            return_width: 15
+            run_scad: true
+            run_solidcraft: false
+            screw_length: 16
+            screw_seat: 12
+            screw_x: *id005
+            screw_z: *id006
+            shoulder_depth: 0.8
+            shoulder_diameter: 12
+            slider_corner: 3
+            slot_offset: 4.5
+            taxonomy_1: oobb
+            taxonomy_10: ''
+            taxonomy_11: ''
+            taxonomy_12: ''
+            taxonomy_13: ''
+            taxonomy_14: ''
+            taxonomy_15: ''
+            taxonomy_2: part
+            taxonomy_3: holder
+            taxonomy_4: clamp
+            taxonomy_5: 3_width
+            taxonomy_6: 3_height
+            taxonomy_7: 15_depth
+            taxonomy_8: ''
+            taxonomy_9: ''
+            url_chat: ''
+            wheel_depth: 13
+            wheel_head: 4.4
+            wheel_nut_seat: 7.5
+            wheel_radius: 16
+            wheel_screw_length: 12
+            wheel_screw_x: 10.5
+            wheel_standoff: 1.4
+            width: 3
+        dict_data_files: {}
+        dict_data_files_exists: {}
+        file_output: label_oomp.svg
+        file_template: C:\gh\oomlout_oobb_holder_clamp_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+        search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+oomp_key: oomp_oobb_part_holder_clamp_3_width_3_height_15_depth
+pieces: *id007
+printed_pieces: *id008
+retainer_flats: 5.75
+return_length: 6.5
+return_width: 15
+run_scad: true
+run_solidcraft: false
+screw_length: 16
+screw_seat: 12
+screw_x: *id009
+screw_z: *id010
+shoulder_depth: 0.8
+shoulder_diameter: 12
+slider_corner: 3
+slot_offset: 4.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: holder
+taxonomy_3_capital: Holder
+taxonomy_3_first_letter: h
+taxonomy_3_first_letter_upper: H
+taxonomy_3_length_1: h
+taxonomy_3_length_2: ho
+taxonomy_3_length_3: hol
+taxonomy_3_length_4: hold
+taxonomy_3_length_5: holde
+taxonomy_3_upper: HOLDER
+taxonomy_3_upper_length_1: H
+taxonomy_3_upper_length_2: HO
+taxonomy_3_upper_length_3: HOL
+taxonomy_3_upper_length_4: HOLD
+taxonomy_3_upper_length_5: HOLDE
+taxonomy_4: clamp
+taxonomy_4_capital: Clamp
+taxonomy_4_first_letter: c
+taxonomy_4_first_letter_upper: C
+taxonomy_4_length_1: c
+taxonomy_4_length_2: cl
+taxonomy_4_length_3: cla
+taxonomy_4_length_4: clam
+taxonomy_4_length_5: clamp
+taxonomy_4_upper: CLAMP
+taxonomy_4_upper_length_1: C
+taxonomy_4_upper_length_2: CL
+taxonomy_4_upper_length_3: CLA
+taxonomy_4_upper_length_4: CLAM
+taxonomy_4_upper_length_5: CLAMP
+taxonomy_5: 3_width
+taxonomy_5_capital: 3 Width
+taxonomy_5_first_letter: '3'
+taxonomy_5_first_letter_upper: '3'
+taxonomy_5_length_1: '3'
+taxonomy_5_length_2: '3_'
+taxonomy_5_length_3: 3_w
+taxonomy_5_length_4: 3_wi
+taxonomy_5_length_5: 3_wid
+taxonomy_5_upper: 3_WIDTH
+taxonomy_5_upper_length_1: '3'
+taxonomy_5_upper_length_2: '3_'
+taxonomy_5_upper_length_3: 3_W
+taxonomy_5_upper_length_4: 3_WI
+taxonomy_5_upper_length_5: 3_WID
+taxonomy_6: 3_height
+taxonomy_6_capital: 3 Height
+taxonomy_6_first_letter: '3'
+taxonomy_6_first_letter_upper: '3'
+taxonomy_6_length_1: '3'
+taxonomy_6_length_2: '3_'
+taxonomy_6_length_3: 3_h
+taxonomy_6_length_4: 3_he
+taxonomy_6_length_5: 3_hei
+taxonomy_6_upper: 3_HEIGHT
+taxonomy_6_upper_length_1: '3'
+taxonomy_6_upper_length_2: '3_'
+taxonomy_6_upper_length_3: 3_H
+taxonomy_6_upper_length_4: 3_HE
+taxonomy_6_upper_length_5: 3_HEI
+taxonomy_7: 15_depth
+taxonomy_7_capital: 15 Depth
+taxonomy_7_first_letter: '1'
+taxonomy_7_first_letter_upper: '1'
+taxonomy_7_length_1: '1'
+taxonomy_7_length_2: '15'
+taxonomy_7_length_3: '15_'
+taxonomy_7_length_4: 15_d
+taxonomy_7_length_5: 15_de
+taxonomy_7_upper: 15_DEPTH
+taxonomy_7_upper_length_1: '1'
+taxonomy_7_upper_length_2: '15'
+taxonomy_7_upper_length_3: '15_'
+taxonomy_7_upper_length_4: 15_D
+taxonomy_7_upper_length_5: 15_DE
+taxonomy_8: ''
+taxonomy_9: ''
+url_chat: ''
+wheel_depth: 13
+wheel_head: 4.4
+wheel_nut_seat: 7.5
+wheel_radius: 16
+wheel_screw_length: 12
+wheel_screw_x: 10.5
+wheel_standoff: 1.4
+width: 3

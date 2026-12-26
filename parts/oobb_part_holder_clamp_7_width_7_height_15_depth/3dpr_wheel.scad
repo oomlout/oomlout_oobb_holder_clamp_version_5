@@ -4,7 +4,10 @@ color("#FEC600") difference() {
 	union() {
 		cylinder(h = 10, r = 16);
 		translate(v = [0, 0, 10.0]) {
-			cylinder(h = 3, r = 7.0);
+			cylinder(h = 2.2, r = 7.0);
+		}
+		translate(v = [0, 0, 12.2]) {
+			cylinder(h = 0.8, r = 6.0);
 		}
 	}
 	union() {

@@ -1,4 +1,4 @@
-"""Check the two public books, the downloadable inventory and the optional phone scene."""
+"""Check the public books, the downloadable inventory and the optional phone scene."""
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -44,6 +44,24 @@ class PublishedGuides(unittest.TestCase):
             self.assertEqual(report["html_sha256"],sha256((book/"assembly_instructions.html").read_bytes()).hexdigest())
             self.assertEqual(report["html_instruction_page_steps"],[[1,2,3,4],[5,6,7,8],[9,10]])
 
+    def test_piece_references_and_documentation(self):
+        from working_oomp_populate import clamp_options
+        for definition,(folder,data) in zip(clamp_options(),records(),strict=True):
+            self.assertEqual(data["guide_recipe"],definition["guide_recipe"])
+            rows = json.loads((folder/"pieces.json").read_bytes())
+            self.assertEqual([r["index"] for r in rows], [1,2,3,4,5])
+            self.assertEqual([r["role"] for r in rows], [r["role"] for r in data["pieces"]])
+            for row in rows:
+                path = folder / row["folder"]
+                self.assertTrue((path/"README.md").is_file())
+                self.assertTrue((path/"3dpr.png").is_file())
+                self.assertTrue(row["links"]["a"].endswith("_"+str(row["index"])))
+                for suffix in ("stl","scad"):
+                    self.assertEqual((folder/f"3dpr_{row['role']}.{suffix}").read_bytes(),
+                                     (path/f"3dpr.{suffix}").read_bytes())
+            self.assertTrue((folder/"README_AI.md").exists())
+            self.assertTrue((ROOT/"config/part_details"/folder.name/"working.yaml").exists())
+
     def test_readmes_and_phone(self):
         catalogue = (ROOT/"README.md").read_text(encoding="utf8")
         for folder,data in records():
@@ -56,7 +74,7 @@ class PublishedGuides(unittest.TestCase):
                 for target in re.findall(r"\]\(([^)]+)\)", text):
                     if not target.startswith(("https://","#")):
                         self.assertTrue((directory/target).exists(),target)
-        phone,_ = next(records(width=7))
+        phone,_ = next(records(width=7,height=7))
         report = json.loads((phone/"phone_fit.json").read_bytes())
         self.assertAlmostEqual(report["opening_mm"],89,delta=.05)
         self.assertLess(max(report["interference_mm3"].values()),.001)

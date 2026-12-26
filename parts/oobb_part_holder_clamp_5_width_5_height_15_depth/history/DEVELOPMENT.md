@@ -38,5 +38,6 @@ Run [make_animation.py](make_animation.py) to regenerate the STL and PNG views a
 | [3dpr_28.scad](3dpr/3dpr_28.scad) | [Generated](assembled/assembled_28.scad) | [Generated](exploded/exploded_28.scad) | Generated | Narrowed the side-loading M3 retainer nut slots to 5.75 mm across the flats so the nuts cannot turn. |
 | [3dpr_29.scad](3dpr/3dpr_29.scad) | [Generated](assembled/assembled_29.scad) | [Generated](exploded/exploded_29.scad) | Generated | Added top-opening M6 nut recesses at columns 2 and 4 on both facing edges, with matching through-holes on the slider. |
 | [3dpr_30.scad](3dpr/3dpr_30.scad) | [Generated](assembled/assembled_30.scad) | [Generated](exploded/exploded_30.scad) | Generated | 5x5 clamp with a 14 mm diameter, 3 mm rear boss recessed into the existing thumbwheel depth. |
+| [3dpr_31.scad](3dpr/3dpr_31.scad) | [Generated](assembled/assembled_31.scad) | [Generated](exploded/exploded_31.scad) | Generated | 5x5 clamp with a 12 mm contact face on the last 0.8 mm of the rear standoff. |
 
 See [development.json](development.json) for UTC capture times and SHA-256 hashes.

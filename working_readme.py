@@ -38,16 +38,22 @@ def routes(folder):
     return path, web
 
 
+def movie_path(folder, view):
+    file = folder / f"history/development_{view}.mp4"
+    alt = file.with_name(file.stem+"_latest.mp4")
+    if alt.is_file() and (not file.is_file() or alt.stat().st_mtime > file.stat().st_mtime):
+        return alt
+    return file if file.is_file() else None
+
+
 def films(folder, data):
     if not data.get("document_oobb_development", False):
         return ""
     links = []
     for view, label in (("3dpr", "Print layout"), ("assembled", "Assembly"), ("exploded", "Exploded")):
-        file = folder / f"history/development_{view}.mp4"
-        alt = file.with_name(file.stem+"_latest.mp4")
-        if alt.exists() and (not file.exists() or alt.stat().st_mtime > file.stat().st_mtime):
-            file = alt
-        links.append(f"[{label}](history/{file.name})")
+        file = movie_path(folder, view)
+        if file:
+            links.append(f"[{label}](history/{file.name})")
     preview = ""
     if workbench_preview(folder=folder):
         preview = "![Development preview](history/source_files/workbench_preview.png)"
@@ -60,7 +66,7 @@ def films(folder, data):
 
 [Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
 
-{("The early 5 × 5 layouts and assembly views include reconstructions. Use the current print files above." if data["width"] == 5 else "This history begins with the first 7 × 7 design.")}
+{("The early 5 × 5 layouts and assembly views include reconstructions. Use the current print files above." if data["width"] == 5 else "This history starts with the first layout for this size.")}
 </details>"""
 
 
@@ -68,41 +74,63 @@ def guide(folder, data):
     path, viewer = routes(folder)
     recipe = data["guide_recipe"]
     book = json.loads((folder/"assembly/assembly_manifest.json").read_bytes())
-    width = data["width"]
+    width,height = data["width"],data["height"]
+    compact = data["compact"]
     sizes = dimensions(data)
     low = sizes["minimum"] + 1
     high = sizes["minimum"] + sizes["max_gap"]
     name = recipe["description"]
+    fixed_rows = height - data["moving_rows"]
+    engagement = data["guide_length"] - sizes["moving"] + data["cover"] + data["guide_seat"] - sizes["max_gap"]
+    clearance = data["wheel_radius"] - data["axis"]
+    piece_rows = json.loads((folder/"pieces.json").read_bytes())
+    by_role = {row["role"]:row for row in piece_rows}
+    def piece_link(role):
+        item = by_role[role]
+        code = item["links"]["a"].rsplit("/",1)[1]
+        return f'[{item["name"]} ({code})]({item["folder"]}/)'
     illustrated = []
     for step in book["steps"]:
         key = step["key"]
-        illustrated.append(f'{step["number"]}. **{step["title"]}**. {step["action"]}\n\n'
+        new = " ".join(piece_link(role) for role in step["add"] if role in by_role)
+        illustrated.append(f'{step["number"]}. **{step["title"]}**. {step["action"]} {new}\n\n'
                            f'    [![{step["title"]}](presentation/images/thumbnails/{key}.png)](assembly/cards/{key}.png)')
     printed = []
     for spec in data["pieces"]:
         file = "3dpr_"+spec["role"]
         colour = {1:"Black",2:"Teal",3:"Yellow"}[spec["slot"]]
-        printed.append(f'| {spec["label"]} | {colour} | [STL]({file}.stl) · [SCAD]({file}.scad) |')
+        row = by_role[spec["role"]]
+        icon = f'[<img src="{row["folder"]}/3dpr.png" alt="{row["name"]}" width="120">]({row["folder"]}/)'
+        printed.append(f'| {icon} | {piece_link(spec["role"])} | {row["plate"]} | {colour} | [STL]({file}.stl) · [SCAD]({file}.scad) |')
     hardware = []
     for part in book["summary_inventory"]["hardware"]:
         hardware.append(f'| {part["quantity"]} | [{part["name"]}]({part["identity_source"]}) | '
                         f'[{part["id"]}]({part["identity_source"]}) | [{part["md5_6_alpha"]}]({part["short_url"]}) |')
     hero = "[![Assembled clamp](assembled.png)](assembled.png)"
     fit = "Seat a standard R7 plate against the two right-hand stops. A plate wider than the jaws can project to the left."
-    if width == 7:
+    if (width,height) == (7,7):
         hero = f"""[![7 × 7 clamp holding an iPhone 6 in its OOBB shell](iphone_6.png)](iphone_6.png)
 
 [Editable Blender scene](iphone_6.blend) · [Oomlout iPhone 6 holder]({recipe['holder']}/tree/main/parts/{PHONE_ID}) · [CAD fit measurements](phone_fit.json)"""
         fit += (" For the illustrated iPhone 6 holder, point the Home button to the right. Leave 7 mm between the holder and the end stops "
                 "so its corners clear the radii and the button inserts extend beyond the left end. Close gently on the flat edges at about 89 mm. "
                 "The phone, holder and its fasteners are separate from the clamp kit.")
+    if compact:
+        grid = ("Both halves are 21.5 mm long. The retainer screws sit below the guides. The M6 holes in the lips are blind "
+                "to keep the drive nut and guides enclosed. There are no deck mounting recesses on this size. "
+                "Leave at least 23 mm behind the fixed jaw for the projecting guide ends and screw.")
+        fit = ("Start with a 14 mm wide one-row plate. Rest its flat edges against both jaws, leaving the other end free on the left. "
+               "The 6.5 mm returns have 0.2 mm of extra clearance at the right-hand corners.")
+    else:
+        grid = (f"Columns 2 and {width-1} have matching M6 holes on both sides of the joint. The edge openings are "
+                f"{2*data['access_radius']:g} mm wide and {data['access_depth']:g} mm deep. Keep mounting screws clear of the three horizontal bores.")
     text = f"""# OOBB {name}
 
 {NOTICE}
 
 ## Summary
 
-Hold an OOBB plate between two 15 mm lips. This size opens from {low} to {high} mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
+Hold an OOBB plate between two 15 mm lips. This size opens from {low:g} to {high:g} mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
 {hero}
 
@@ -112,15 +140,13 @@ Hold an OOBB plate between two 15 mm lips. This size opens from {low} to {high} 
 
 [![Printed parts in their assembled positions](printed.png)](printed.png)
 
-The {width} × {width-2} base and {width} × 2 slider share a 15 mm grid. The 18 mm deck and 15 mm lips give a total height of 33 mm. Allow 7 mm below the deck for the wheel to turn.
+The {width} × {fixed_rows:g} base and {width} × {data["moving_rows"]:g} slider share a 15 mm grid. The {data["deck"]} mm deck and 15 mm lips give a total height of {data["deck"]+15} mm. Allow {clearance:g} mm below the deck for the wheel to turn.
 
-Columns 2 and {width-1} have matching M6 holes on both sides of the joint. The edge openings are {2*data['access_radius']:g} mm wide and {data['access_depth']:g} mm deep. Keep mounting screws clear of the three horizontal bores.
+{grid}
 
 [Adjustable assembly](assembly.scad) · [Exploded model](exploded.scad) · [Drive section](drive.png) · [Full print layout](3dpr.stl) · [OpenSCAD source](3dpr.scad)
 
-| Print one of each | PLA | Files |
-| --- | --- | --- |
-{chr(10).join(printed)}
+[Design inputs and regeneration](README_AI.md)
 
 {films(folder,data)}
 
@@ -130,6 +156,12 @@ Columns 2 and {width-1} have matching M6 holes on both sides of the joint. The e
 
 {render_part_print_summary(folder,folder,ROOT)}
 
+### Five printable pieces
+
+| Preview | Piece and code | Plate | PLA | Files |
+| --- | --- | --- | --- | --- |
+{chr(10).join(printed)}
+
 [Print orientation](3dpr.png) · [All printed parts and hardware](assembly/parts.csv) · [Illustrated inventory](assembly/pages/page_03.png)
 
 ### Hardware for one clamp
@@ -138,7 +170,7 @@ Columns 2 and {width-1} have matching M6 holes on both sides of the joint. The e
 | ---: | --- | --- | --- |
 {chr(10).join(hardware)}
 
-Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose partially threaded guide bolts with at least 65 mm of smooth shank. Measure before cutting. The M6 heads are 10 mm across flats and 4 mm tall. The M6 nuts are 10 mm across flats and 5 mm thick.
+Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose partially threaded guide bolts with at least {data["guide_length"]} mm of smooth shank. Measure before cutting. The M6 heads are 10 mm across flats and 4 mm tall. The M6 nuts are 10 mm across flats and 5 mm thick.
 
 ## Assembly
 
@@ -146,7 +178,7 @@ Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose part
 
 ### Preparation
 
-{book['book']['details'][0]} Leave the guide bores free of support material. Print the wheel with the cap face down and the Ø14 × 3 mm standoff up. The wheel stays 13 mm deep. Both countersunk covers print face up.
+{book['book']['details'][0]} Leave the guide bores free of support material. Print the wheel with the cap face down and the stepped standoff up. The last {data["shoulder_depth"]:g} mm narrows from Ø14 to Ø{data["shoulder_diameter"]:g} mm. Only this small face can touch the retainer. The wheel body stays {data["wheel_depth"]} mm deep. Both countersunk covers print face up.
 
 ### Build
 
@@ -160,9 +192,23 @@ Centre the locked nuts in the Ø14 × 12.6 mm pocket. With 5 mm nuts, allow 1.2 
 
 {fit}
 
-Stop at {high} mm. There is no mechanical travel stop. The guides still engage by 12.3 mm at this opening. Dimensions are from CAD and physical fit remains untested.
+Stop at {high:g} mm. There is no mechanical travel stop. The guides still engage by {engagement:.1f} mm at this opening. Dimensions are from CAD and physical fit remains untested.
 """
-    (folder/"README.md").write_text(text,encoding="utf8")
+    (folder/"README.md").write_text("\n".join(line.rstrip() for line in text.splitlines())+"\n",encoding="utf8")
+    inputs = f"../../config/part_details/{folder.name}/working.yaml"
+    notes = f"""# {name} build notes
+
+[Assembly and downloads](README.md) · [Size definition]({inputs}) · [Build pipeline](../../README_AI.md)
+
+Keep the five printed roles and their permanent indexes in [pieces.json](pieces.json). Use [the materialised record](working.yaml) to inspect derived values. Edit the size definition or the shared [populate recipe](../../working_oomp_populate.py) for changes.
+
+From the repository root run `python action_make_all.py`. Refresh documentation from current exports with `python action_generate_readmes.py`.
+
+The plate fit checks use {low:g}, {low+15:g} and {high:g} mm. The calculated guide engagement at full opening is {engagement:.1f} mm. Check the guide shanks, screw length, retainer fit, side-loading nuts and rotation of the stepped shoulder on a physical print.
+
+[Assembly validation](assembly/validation.json) · [Slicing results](plates.yaml) · [Assembly recipe](assembly/assembly_manifest.json) · [Revision record](history/DEVELOPMENT.md)
+"""
+    (folder/"README_AI.md").write_text(notes,encoding="utf8")
 
 
 def main(**kwargs):
@@ -171,7 +217,7 @@ def main(**kwargs):
         guide(folder,data)
     if kwargs.get("filter") or kwargs.get("width") or kwargs.get("widths"):
         return
-    phone = next(folder for folder,data in sizes if data["width"] == 7)
+    phone = next(folder for folder,data in sizes if (data["width"],data["height"]) == (7,7))
     hero = phone.relative_to(ROOT).as_posix()
     with Image.open(phone/"iphone_6.png") as image:
         image.thumbnail((1120,810),Image.Resampling.LANCZOS)
@@ -179,19 +225,22 @@ def main(**kwargs):
     recipe = sizes[0][1]["guide_recipe"]
     rows = []
     movies = []
+    plates = []
     for folder,data in sizes:
         path, viewer = routes(folder)
         span = dimensions(data)
         low = span["minimum"]+1
         high = span["minimum"]+span["max_gap"]
         name = data["guide_recipe"]["description"]
-        rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {low}–{high} mm opening | [Build files]({path}/) | [Open guide]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
-        if data.get("document_oobb_development") and workbench_preview(folder=folder):
-            movies.append(f"[![{name} on the cutting mat]({path}/history/source_files/workbench_preview.png)]({path}/history/development_assembled.mp4)")
+        plates.append(f"| {len(plates)+1} | [{name}]({path}/) | {low:g}–{high:g} mm | [3MF]({path}/working.3mf) |")
+        rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {low:g}–{high:g} mm opening | [Build files]({path}/) | [Open guide]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
+        movie = movie_path(folder, "assembled")
+        if data.get("document_oobb_development") and movie and workbench_preview(folder=folder):
+            movies.append(f"[![{name} on the cutting mat]({path}/history/source_files/workbench_preview.png)]({path}/history/{movie.name})")
     first = sizes[0][0].relative_to(ROOT).as_posix()
     catalogue = f"""# OOBB adjustable clamp
 
-Hold a plate or phone holder on the 15 mm OOBB grid. A thumbwheel moves one jaw on two steel guides. The rounded stops locate the right end of the plate and the open left side lets longer parts project beyond the clamp. Choose between two sizes with openings from 44 to 104 mm.
+Hold a plate or phone holder on the 15 mm OOBB grid. A thumbwheel moves one jaw on two steel guides. The rounded stops locate the right end of the plate and the open left side lets longer parts project beyond the clamp. Choose from four sizes covering 14 to 104 mm.
 
 The screw adjustment was inspired by the [Plus 6 phone holder]({recipe['inspiration']}) by [GUB]({recipe['maker']}).
 
@@ -201,13 +250,17 @@ The screw adjustment was inspired by the [Plus 6 phone holder]({recipe['inspirat
 
 [![7 × 7 clamp holding an iPhone 6 in a black OOBB holder]({hero}/iphone_6_readme.jpg)]({hero}/iphone_6.png)
 
-The [7 × 7 clamp]({hero}/) grips the flat sides of [Oomlout’s 10 × 6 iPhone 6 holder]({recipe['holder']}/tree/main/parts/{PHONE_ID}). The phone and holder are separate. [Blender scene]({hero}/iphone_6.blend) · [Model credits and build instructions](presentation/README.md)
+The [7 × 7 clamp]({hero}/) grips the flat sides of [Oomlout’s 10 × 6 iPhone 6 holder]({recipe['holder']}/tree/main/parts/{PHONE_ID}). The phone and holder are separate. [Blender scene]({hero}/iphone_6.blend) · [Model credits and build instructions](presentation/README.md) · [Design inputs](README_AI.md)
 
 ## 3D Print
 
-[Download both sizes in one 3MF](output/main/working.3mf) · [Plate summary](output/main/README.md) · [Print files](output/main/) · [Browse the OOBB catalogue](navigation_oobb/oobb/part/holder/clamp/)
+[Download all four sizes in one 3MF](output/main/working.3mf) · [Plate summary](output/main/README.md) · [Print files](output/main/) · [Browse the OOBB catalogue](navigation_oobb/oobb/part/holder/clamp/)
 
-Plate 1 makes the 5 × 5 clamp. Plate 2 makes the 7 × 7. Each plate contains five printable pieces. Both sizes use the same [thumbwheel]({first}/3dpr_wheel.stl) and [cap]({first}/3dpr_cap.stl). To upgrade a revision 29 clamp, print only the wheel with its standoff facing up.
+| Plate | Clamp | Jaw opening | Print project |
+| --- | --- | --- | --- |
+{chr(10).join(plates)}
+
+Each plate contains five printable pieces. All four sizes use the same [thumbwheel]({first}/3dpr_wheel.stl) and [cap]({first}/3dpr_cap.stl). To upgrade the wheel on a 5 × 5 or 7 × 7 clamp, print only the wheel with its Ø12 mm shoulder facing up. The original cap and screws still fit.
 
 The size guides list the hardware and individual CAD files. Dimensions are from CAD. Physical fit remains untested.
 
@@ -216,7 +269,7 @@ The size guides list the hardware and individual CAD files. Dimensions are from 
 
 {(chr(10)*2).join(movies)}
 
-Each size folder includes the print layout, assembly and exploded videos under **history**. Run `python action_make_all.py` to regenerate the project. [Build instructions](presentation/README.md)
+Each size folder includes a **history** folder with the sources for the print layout, assembly and exploded videos. Run `python action_make_all.py` to regenerate the project. [Build instructions](presentation/README.md)
 </details>
 
 ## Assembly
@@ -228,6 +281,23 @@ Choose the size by the distance between its jaws and open the illustrated guide 
 {chr(10).join(rows)}
 """
     (ROOT/"README.md").write_text(catalogue,encoding="utf8")
+    entries = "\n".join(f"- [{data['guide_recipe']['description']}](config/part_details/{folder.name}/working.yaml) · [Build notes](parts/{folder.name}/README_AI.md)" for folder,data in sizes)
+    (ROOT/"README_AI.md").write_text(f"""# Rebuilding the OOBB adjustable clamp
+
+[Project overview](README.md) · [Tools, scene credits and workflow](presentation/README.md)
+
+## Source definitions
+
+{entries}
+
+The plate order is stable. [Populate](working_oomp_populate.py) applies the size definitions and owns the shared geometry defaults, illustrated steps and hardware. The [OOMP stage](working_oomp.py) materialises each complete design. The SCAD and action stages generate manufacturing files and publication outputs. The [wheel geometry](working_scad.py) includes a 0.8 mm shoulder within the 3 mm standoff.
+
+## Regeneration
+
+Run `python action_make_all.py` at the project root for a full rebuild. Use `python action_generate_readmes.py` to refresh the guides from existing illustrations and published files. Use `python -m unittest discover -s tests -q` to check outputs.
+
+Check [plate reports](output/main/plates.yaml) and each assembly validation report. Confirm hardware fit and travel on printed parts before relying on the mechanism.
+""", encoding="utf8")
 
 
 if __name__ == "__main__":

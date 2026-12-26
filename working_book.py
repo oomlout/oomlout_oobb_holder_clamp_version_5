@@ -1,4 +1,4 @@
-"""Build both OOBB assembly books with the same instances as the CAD assembly."""
+"""Build the OOBB assembly books with the same instances as the CAD assembly."""
 import copy
 import csv
 from collections import Counter
@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 from working_3mf import ROOT, records
+import working_printed_pieces
 from working_assembly import production, steel
 from working_showcase import render_scene
 from presentation import assembly_booklet, assembly_viewer
@@ -142,12 +143,20 @@ def main(folder,data, **kwargs):
     output.mkdir(exist_ok=True)
     parts=inventory(folder,data)
     steps=stage(folder,data,raw,parts,**kwargs)
+    printed=working_printed_pieces.publish(folder,data["printed_pieces"])
+    for item in printed:
+        parts[item["role"]]["links"]=item["links"]
+        parts[item["role"]]["index"]=item["index"]
     title=recipe["description"]
     prep=f"Print the five parts flat. Cut the two partially threaded guide bolts to {data['guide_length']} mm of smooth shank measured from under the head. Deburr the cut ends."
+    adjustment=(f"The {data['shoulder_diameter']:g} mm contact face projects {data['shoulder_depth']:g} mm beyond the standoff. "
+                "Centre the nut pair and check that the rim clears the retainer through a full turn.")
+    if data["compact"]:
+        adjustment += " Leave 23 mm clear behind the fixed jaw for the guides and screw when fully closed."
     book=dict(cover_title=title,cover_subtitle="OOBB / 15 mm lips / M6 adjustment",
               project_name="oomlout_oobb_holder_clamp_version_5",project_url=recipe["project"],
               logo_svg="source_file/assembly/oomlout-LOGO-unshaded-vector.svg",logo_symbol_subpaths=3,
-              details_title="Print and assembly",details=[prep,*[s["action"] for s in steps],
+              details_title="Print and assembly",details=[prep,*[s["action"] for s in steps],adjustment,
                   "AI-generated CAD images and instructions. Errors possible. Physical fit remains untested."],
               summary_title="Printed parts",hardware_title="Hardware",summary_view="book_cover",
               signature_pages=4,summary_step=True,viewer_layout="a4-landscape-four-step")
@@ -170,7 +179,7 @@ def main(folder,data, **kwargs):
             dest=folder/"presentation/images/thumbnails"
             dest.mkdir(exist_ok=True,parents=True)
             image.save(dest/(step["key"]+".png"))
-    with Image.open(folder/"assembled.png") as pic:
+    with Image.open(raw/"book_cover.png") as pic:
         pic.thumbnail((480,480),Image.Resampling.LANCZOS)
         pic.save(folder/"studio_thumbnail.png")
     print(folder.name,len(steps),"operations",manifest["physical_item_count"],"items",flush=True)

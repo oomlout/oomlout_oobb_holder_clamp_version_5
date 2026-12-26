@@ -22,13 +22,7 @@ Columns 2 and 6 have matching M6 holes on both sides of the joint. The edge open
 
 [Adjustable assembly](assembly.scad) · [Exploded model](exploded.scad) · [Drive section](drive.png) · [Full print layout](3dpr.stl) · [OpenSCAD source](3dpr.scad)
 
-| Print one of each | PLA | Files |
-| --- | --- | --- |
-| Fixed base | Teal | [STL](3dpr_base.stl) · [SCAD](3dpr_base.scad) |
-| Sliding jaw | Teal | [STL](3dpr_slider.stl) · [SCAD](3dpr_slider.scad) |
-| Retaining cover | Black | [STL](3dpr_cover.stl) · [SCAD](3dpr_cover.scad) |
-| Knurled thumbwheel | Yellow | [STL](3dpr_wheel.stl) · [SCAD](3dpr_wheel.scad) |
-| Thumbwheel cap | Yellow | [STL](3dpr_cap.stl) · [SCAD](3dpr_cap.scad) |
+[Design inputs and regeneration](README_AI.md)
 
 <details>
 <summary>Design history and videos</summary>
@@ -39,7 +33,7 @@ Columns 2 and 6 have matching M6 holes on both sides of the joint. The edge open
 
 [Revision notes](history/DEVELOPMENT.md) · [Blender scenes](history/source_files/) · [Rebuild the videos](history/make_animation.py)
 
-This history begins with the first 7 × 7 design.
+This history starts with the first layout for this size.
 </details>
 
 ## Parts
@@ -57,6 +51,16 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 | 1 | OOBB clamp 7x7 - 15 mm lip | 5 | Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up. |
 
 [Plate details (YAML)](plates.yaml)
+
+### Five printable pieces
+
+| Preview | Piece and code | Plate | PLA | Files |
+| --- | --- | --- | --- | --- |
+| [<img src="part_1/3dpr.png" alt="Fixed base" width="120">](part_1/) | [Fixed base (9b3wat_1)](part_1/) | 1 | Teal | [STL](3dpr_base.stl) · [SCAD](3dpr_base.scad) |
+| [<img src="part_2/3dpr.png" alt="Sliding jaw" width="120">](part_2/) | [Sliding jaw (9b3wat_2)](part_2/) | 1 | Teal | [STL](3dpr_slider.stl) · [SCAD](3dpr_slider.scad) |
+| [<img src="part_3/3dpr.png" alt="Retaining cover" width="120">](part_3/) | [Retaining cover (9b3wat_3)](part_3/) | 1 | Black | [STL](3dpr_cover.stl) · [SCAD](3dpr_cover.scad) |
+| [<img src="part_4/3dpr.png" alt="Knurled thumbwheel" width="120">](part_4/) | [Knurled thumbwheel (9b3wat_4)](part_4/) | 1 | Yellow | [STL](3dpr_wheel.stl) · [SCAD](3dpr_wheel.scad) |
+| [<img src="part_5/3dpr.png" alt="Thumbwheel cap" width="120">](part_5/) | [Thumbwheel cap (9b3wat_5)](part_5/) | 1 | Yellow | [STL](3dpr_cap.stl) · [SCAD](3dpr_cap.scad) |
 
 [Print orientation](3dpr.png) · [All printed parts and hardware](assembly/parts.csv) · [Illustrated inventory](assembly/pages/page_03.png)
 
@@ -79,11 +83,11 @@ Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose part
 
 ### Preparation
 
-Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm of smooth shank measured from under the head. Deburr the cut ends. Leave the guide bores free of support material. Print the wheel with the cap face down and the Ø14 × 3 mm standoff up. The wheel stays 13 mm deep. Both countersunk covers print face up.
+Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm of smooth shank measured from under the head. Deburr the cut ends. Leave the guide bores free of support material. Print the wheel with the cap face down and the stepped standoff up. The last 0.8 mm narrows from Ø14 to Ø12 mm. Only this small face can touch the retainer. The wheel body stays 13 mm deep. Both countersunk covers print face up.
 
 ### Build
 
-1. **Load the raised jaw**. Slide 7 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole.
+1. **Load the raised jaw**. Slide 7 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole. [Sliding jaw (9b3wat_2)](part_2/)
 
     [![Load the raised jaw](presentation/images/thumbnails/step_01.png)](assembly/cards/step_01.png)
 
@@ -95,19 +99,19 @@ Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm o
 
     [![Insert the guides](presentation/images/thumbnails/step_03.png)](assembly/cards/step_03.png)
 
-4. **Load the wheel**. Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.
+4. **Load the wheel**. Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head. [Knurled thumbwheel (9b3wat_4)](part_4/)
 
     [![Load the wheel](presentation/images/thumbnails/step_04.png)](assembly/cards/step_04.png)
 
-5. **Secure the cap**. Align the knurls and countersinks. Fit both M3 × 12 mm screws through the cap into the wheel nuts.
+5. **Secure the cap**. Align the knurls and countersinks. Fit both M3 × 12 mm screws through the cap into the wheel nuts. [Thumbwheel cap (9b3wat_5)](part_5/)
 
     [![Secure the cap](presentation/images/thumbnails/step_05.png)](assembly/cards/step_05.png)
 
-6. **Slide on the retainer**. Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.
+6. **Slide on the retainer**. Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip. [Retaining cover (9b3wat_3)](part_3/)
 
     [![Slide on the retainer](presentation/images/thumbnails/step_06.png)](assembly/cards/step_06.png)
 
-7. **Lock the nuts**. Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.
+7. **Lock the nuts**. Thread on two M6 nuts. Lock them together with two thin spanners. For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.
 
     [![Lock the nuts](presentation/images/thumbnails/step_07.png)](assembly/cards/step_07.png)
 
@@ -115,7 +119,7 @@ Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm o
 
     [![Trap the guides](presentation/images/thumbnails/step_08.png)](assembly/cards/step_08.png)
 
-9. **Load the fixed plate**. Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over.
+9. **Load the fixed plate**. Insert the remaining M6 nut from below into the central pocket at the front of the fixed plate. Hold it in place while you turn the plate over. [Fixed base (9b3wat_1)](part_1/)
 
     [![Load the fixed plate](presentation/images/thumbnails/step_09.png)](assembly/cards/step_09.png)
 

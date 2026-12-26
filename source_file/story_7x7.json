@@ -6,9 +6,19 @@
       "split_y": -76.5,
       "yellow_y": -104,
       "view": "assembled"
+    },
+    "2": {
+      "title": "Thumbwheel shoulder",
+      "text": "A 12 mm contact face keeps the knurled rim clear of the retainer.",
+      "split_y": -78.0,
+      "yellow_y": -104.0,
+      "view": "assembled"
     }
   },
   "clamp": true,
-  "camera": [28, 53],
+  "camera": [
+    28,
+    53
+  ],
   "span_mm": 295
 }

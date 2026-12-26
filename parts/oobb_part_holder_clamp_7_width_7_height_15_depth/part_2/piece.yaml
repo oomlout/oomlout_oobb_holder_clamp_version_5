@@ -1,0 +1,11 @@
+parent: oobb_part_holder_clamp_7_width_7_height_15_depth
+index: 2
+role: slider
+name: Sliding jaw
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/9b3wat_2
+  bip: https://oom.lt/bip/allow_advance_chalk_faculty_2
+  md5: https://oom.lt/md5/06a07c_2
+  oomp: https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_2

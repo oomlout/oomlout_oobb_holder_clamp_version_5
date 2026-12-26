@@ -1,0 +1,11 @@
+parent: oobb_part_holder_clamp_3_width_3_height_15_depth
+index: 4
+role: wheel
+name: Knurled thumbwheel
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/816ugx_4
+  bip: https://oom.lt/bip/social_also_cook_flash_4
+  md5: https://oom.lt/md5/cde0e8_4
+  oomp: https://oom.lt/oomp/oobb_part_holder_clamp_3_width_3_height_15_depth_4

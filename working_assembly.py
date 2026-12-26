@@ -104,7 +104,7 @@ def check_fit(folder, data, **kwargs):
                 if abs(volume(clash)) > 0.001:
                     raise ValueError(f"{left} and {right} overlap by {volume(clash)} mm3")
             for x in data["screw_x"]:
-                if abs(x) < data["wheel_radius"] + 3:
+                if min(np.hypot(x,z) for z in data["screw_z"]) < data["wheel_radius"] + 3:
                     raise ValueError("The wheel obstructs a retaining screw")
         metal = steel(folder, data, gap)
         if not metal.is_volume:
@@ -141,8 +141,8 @@ def check_fit(folder, data, **kwargs):
 
 def main(folder, data, **kwargs):
     sizes = dimensions(data)
-    low = sizes["minimum"]
-    high = low + sizes["max_gap"]
+    low = sizes["minimum"] + 1
+    high = sizes["minimum"] + sizes["max_gap"]
     keys = ("width", "axis", "screw_z", "wheel_depth", "wheel_standoff", "wheel_head", "wheel_screw_x", "wheel_nut_seat",
             "wheel_screw_length", "slot_offset", "deck", "lip", "cover", "guide_x", "guide_length", "guide_seat",
             "drive_length", "drive_seat", "drive_radius", "jam_nut_thickness",

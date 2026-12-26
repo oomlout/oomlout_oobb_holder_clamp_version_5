@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 207b7942dd3b3b2cfb2b16d27b851ca7a0d10a8df903cb86335553f0cf50c56d
+  sha256: 4242fd3042cbcd251a3c41e1f2cbb6bd8172d466bbfc79004f6b73fdf3180afd
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.stl
     source_sha256:
-    - 3775e914a67163043c8e2ff5fcd186562dd71e9e972a86e5b9574a193035adba
+    - ad8d3d78eca84892c585568c08907549f1acb868e816e08747a98d6953ea0074
     objects:
     - name: Fixed base
       filament: 2
@@ -55,10 +55,10 @@ print_setup:
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/clamp.3mf
-template_sha256: ff898993cd8b1c81bc64111247a4003610f31f825502db63b0111fe2240c0471
+template_sha256: 9fbd591f0c8b9870fe5e4682e0fd63c33897d1636852fb913f24e5a8ba48f806
 slice_validation:
 - file: working.3mf
-  sha256: 207b7942dd3b3b2cfb2b16d27b851ca7a0d10a8df903cb86335553f0cf50c56d
+  sha256: 4242fd3042cbcd251a3c41e1f2cbb6bd8172d466bbfc79004f6b73fdf3180afd
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -68,6 +68,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 29926458
+    gcode_bytes: 29847670
     warnings: ''
     pause_after_mm: []
