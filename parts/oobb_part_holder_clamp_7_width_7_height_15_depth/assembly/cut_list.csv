@@ -1,0 +1,2 @@
+allowance,datum,diameter_mm,drilling,length_field,material,operation,piece_id,quantity,source,stock_length_mm,finished_mm,stock
+Finished length excludes kerf. Saw on the waste side.,Underside of hex head,6,No drilling.,guide_length,Steel,Cut off the threaded end. Deburr and break the edge.,G1,2,guides,100,65,M6 × 100 hex bolt

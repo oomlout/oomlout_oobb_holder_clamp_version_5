@@ -1,4 +1,28 @@
 {
+  "cut": {
+    "allowance": "Finished length excludes kerf. Saw on the waste side.",
+    "datum": "Underside of hex head",
+    "diameter_mm": 6,
+    "drilling": "No drilling.",
+    "length_field": "guide_length",
+    "material": "Steel",
+    "operation": "Cut off the threaded end. Deburr and break the edge.",
+    "piece_id": "G1",
+    "quantity": 2,
+    "source": "guides",
+    "stock_length_mm": 100,
+    "finished_mm": 65,
+    "stock": "M6 \u00d7 100 hex bolt"
+  },
+  "files": {
+    "guide": "assembly_instructions.pdf",
+    "viewer": "assembly_instructions.html",
+    "cut_files": [
+      "cut_sheet.pdf",
+      "cut_list.csv",
+      "guide.svg"
+    ]
+  },
   "configuration_title": "7 \u00d7 7 adjustable clamp",
   "style": {
     "border": "000000",
@@ -32,7 +56,7 @@
       "Print the five parts flat. Cut the two partially threaded guide bolts to 65 mm of smooth shank measured from under the head. Deburr the cut ends.",
       "Slide 7 M6 nuts through the front slots of the raised jaw. Centre each nut under its top hole.",
       "Slide one M3 nut in from each end. Keep the flats against the roof and floor of the slots.",
-      "Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
+      "Use the two G1 guides. Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
       "Place two M3 nuts in the back of the wheel, beside the round standoff. Feed the M6 set screw through from the opposite face and seat its hex head.",
       "Align the knurls and countersinks. Fit both M3 \u00d7 12 mm screws through the cap into the wheel nuts.",
       "Slide the black retainer over the shaft with the countersinks facing the wheel. Point its sloping edge towards the lip.",
@@ -56,71 +80,91 @@
       "key": "base",
       "name": "Fixed base",
       "quantity": 1,
-      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__base",
-      "identity_source": "3dpr_base.stl",
+      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
       "links": {
         "a": "https://oom.lt/a/9b3wat_1",
         "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_1",
         "md5": "https://oom.lt/md5/06a07c_1",
         "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_1"
       },
-      "index": 1
+      "index": 1,
+      "md5_6_alpha": "9b3wat_1",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
+      "short_label": "part/9b3wat_1",
+      "code_prefix": "part/"
     },
     "slider": {
       "key": "slider",
       "name": "Sliding jaw",
       "quantity": 1,
-      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__slider",
-      "identity_source": "3dpr_slider.stl",
+      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
       "links": {
         "a": "https://oom.lt/a/9b3wat_2",
         "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_2",
         "md5": "https://oom.lt/md5/06a07c_2",
         "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_2"
       },
-      "index": 2
+      "index": 2,
+      "md5_6_alpha": "9b3wat_2",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
+      "short_label": "part/9b3wat_2",
+      "code_prefix": "part/"
     },
     "cover": {
       "key": "cover",
       "name": "Retaining cover",
       "quantity": 1,
-      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__cover",
-      "identity_source": "3dpr_cover.stl",
+      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
       "links": {
         "a": "https://oom.lt/a/9b3wat_3",
         "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_3",
         "md5": "https://oom.lt/md5/06a07c_3",
         "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_3"
       },
-      "index": 3
+      "index": 3,
+      "md5_6_alpha": "9b3wat_3",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
+      "short_label": "part/9b3wat_3",
+      "code_prefix": "part/"
     },
     "wheel": {
       "key": "wheel",
       "name": "Knurled thumbwheel",
       "quantity": 1,
-      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__wheel",
-      "identity_source": "3dpr_wheel.stl",
+      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
       "links": {
         "a": "https://oom.lt/a/9b3wat_4",
         "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_4",
         "md5": "https://oom.lt/md5/06a07c_4",
         "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_4"
       },
-      "index": 4
+      "index": 4,
+      "md5_6_alpha": "9b3wat_4",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
+      "short_label": "part/9b3wat_4",
+      "code_prefix": "part/"
     },
     "cap": {
       "key": "cap",
       "name": "Thumbwheel cap",
       "quantity": 1,
-      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__cap",
-      "identity_source": "3dpr_cap.stl",
+      "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
       "links": {
         "a": "https://oom.lt/a/9b3wat_5",
         "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_5",
         "md5": "https://oom.lt/md5/06a07c_5",
         "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_5"
       },
-      "index": 5
+      "index": 5,
+      "md5_6_alpha": "9b3wat_5",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
+      "short_label": "part/9b3wat_5",
+      "code_prefix": "part/"
     },
     "drive": {
       "key": "drive",
@@ -128,9 +172,9 @@
       "id": "hardware_set_screw_m6_80_mm_length",
       "quantity": 1,
       "md5": "d3637ca222636e17bd491971ed18feca",
-      "md5_6_alpha": "88xh8",
-      "short_url": "https://oom.lt/a/88xh8",
-      "short_label": "oom.lt/a/88xh8",
+      "md5_6_alpha": "88xh8q",
+      "short_url": "https://oom.lt/a/88xh8q",
+      "short_label": "oom.lt/a/88xh8q",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
     },
     "guides": {
@@ -139,9 +183,9 @@
       "id": "hardware_bolt_m6_100_mm_length",
       "quantity": 2,
       "md5": "7cdac27767a444baf4dc8175bee4a683",
-      "md5_6_alpha": "4vdmq",
-      "short_url": "https://oom.lt/a/4vdmq",
-      "short_label": "oom.lt/a/4vdmq",
+      "md5_6_alpha": "4vdmqt",
+      "short_url": "https://oom.lt/a/4vdmqt",
+      "short_label": "oom.lt/a/4vdmqt",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length"
     },
     "long": {
@@ -150,9 +194,9 @@
       "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
       "quantity": 2,
       "md5": "c5188373a5b20a13a3b281d530b25c6a",
-      "md5_6_alpha": "7oupv",
-      "short_url": "https://oom.lt/a/7oupv",
-      "short_label": "oom.lt/a/7oupv",
+      "md5_6_alpha": "7oupvw",
+      "short_url": "https://oom.lt/a/7oupvw",
+      "short_label": "oom.lt/a/7oupvw",
       "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
     },
     "m3": {
@@ -161,9 +205,9 @@
       "id": "hardware_nut_m3",
       "quantity": 4,
       "md5": "632d2f1cf592d38bafebf6dcced02499",
-      "md5_6_alpha": "3vb5b",
-      "short_url": "https://oom.lt/a/3vb5b",
-      "short_label": "oom.lt/a/3vb5b",
+      "md5_6_alpha": "3vb5bz",
+      "short_url": "https://oom.lt/a/3vb5bz",
+      "short_label": "oom.lt/a/3vb5bz",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
     },
     "m6": {
@@ -172,9 +216,9 @@
       "id": "hardware_nut_m6",
       "quantity": 10,
       "md5": "0c5aa07f0758332d210758db9c5a2270",
-      "md5_6_alpha": "hcps",
-      "short_url": "https://oom.lt/a/hcps",
-      "short_label": "oom.lt/a/hcps",
+      "md5_6_alpha": "hcpsye",
+      "short_url": "https://oom.lt/a/hcpsye",
+      "short_label": "oom.lt/a/hcpsye",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
     },
     "short": {
@@ -183,9 +227,9 @@
       "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
       "quantity": 2,
       "md5": "2c6fb230ab08b4e2319686abe673d7e1",
-      "md5_6_alpha": "1qf1u",
-      "short_url": "https://oom.lt/a/1qf1u",
-      "short_label": "oom.lt/a/1qf1u",
+      "md5_6_alpha": "1qf1ul",
+      "short_url": "https://oom.lt/a/1qf1ul",
+      "short_label": "oom.lt/a/1qf1ul",
       "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
     }
   },
@@ -347,7 +391,7 @@
       }
     },
     {
-      "action": "Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
+      "action": "Use the two G1 guides. Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.",
       "add": [
         "guides"
       ],
@@ -1575,71 +1619,91 @@
         "key": "base",
         "name": "Fixed base",
         "quantity": 1,
-        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__base",
-        "identity_source": "3dpr_base.stl",
+        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
         "links": {
           "a": "https://oom.lt/a/9b3wat_1",
           "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_1",
           "md5": "https://oom.lt/md5/06a07c_1",
           "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_1"
         },
-        "index": 1
+        "index": 1,
+        "md5_6_alpha": "9b3wat_1",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_1",
+        "short_label": "part/9b3wat_1",
+        "code_prefix": "part/"
       },
       {
         "key": "slider",
         "name": "Sliding jaw",
         "quantity": 1,
-        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__slider",
-        "identity_source": "3dpr_slider.stl",
+        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
         "links": {
           "a": "https://oom.lt/a/9b3wat_2",
           "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_2",
           "md5": "https://oom.lt/md5/06a07c_2",
           "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_2"
         },
-        "index": 2
+        "index": 2,
+        "md5_6_alpha": "9b3wat_2",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_2",
+        "short_label": "part/9b3wat_2",
+        "code_prefix": "part/"
       },
       {
         "key": "cover",
         "name": "Retaining cover",
         "quantity": 1,
-        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__cover",
-        "identity_source": "3dpr_cover.stl",
+        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
         "links": {
           "a": "https://oom.lt/a/9b3wat_3",
           "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_3",
           "md5": "https://oom.lt/md5/06a07c_3",
           "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_3"
         },
-        "index": 3
+        "index": 3,
+        "md5_6_alpha": "9b3wat_3",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_3",
+        "short_label": "part/9b3wat_3",
+        "code_prefix": "part/"
       },
       {
         "key": "wheel",
         "name": "Knurled thumbwheel",
         "quantity": 1,
-        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__wheel",
-        "identity_source": "3dpr_wheel.stl",
+        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
         "links": {
           "a": "https://oom.lt/a/9b3wat_4",
           "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_4",
           "md5": "https://oom.lt/md5/06a07c_4",
           "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_4"
         },
-        "index": 4
+        "index": 4,
+        "md5_6_alpha": "9b3wat_4",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_4",
+        "short_label": "part/9b3wat_4",
+        "code_prefix": "part/"
       },
       {
         "key": "cap",
         "name": "Thumbwheel cap",
         "quantity": 1,
-        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth__cap",
-        "identity_source": "3dpr_cap.stl",
+        "id": "oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
         "links": {
           "a": "https://oom.lt/a/9b3wat_5",
           "bip": "https://oom.lt/bip/allow_advance_chalk_faculty_5",
           "md5": "https://oom.lt/md5/06a07c_5",
           "oomp": "https://oom.lt/oomp/oobb_part_holder_clamp_7_width_7_height_15_depth_5"
         },
-        "index": 5
+        "index": 5,
+        "md5_6_alpha": "9b3wat_5",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_5",
+        "short_label": "part/9b3wat_5",
+        "code_prefix": "part/"
       }
     ],
     "hardware": [
@@ -1649,9 +1713,9 @@
         "id": "hardware_set_screw_m6_80_mm_length",
         "quantity": 1,
         "md5": "d3637ca222636e17bd491971ed18feca",
-        "md5_6_alpha": "88xh8",
-        "short_url": "https://oom.lt/a/88xh8",
-        "short_label": "oom.lt/a/88xh8",
+        "md5_6_alpha": "88xh8q",
+        "short_url": "https://oom.lt/a/88xh8q",
+        "short_label": "oom.lt/a/88xh8q",
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
       },
       {
@@ -1660,9 +1724,9 @@
         "id": "hardware_bolt_m6_100_mm_length",
         "quantity": 2,
         "md5": "7cdac27767a444baf4dc8175bee4a683",
-        "md5_6_alpha": "4vdmq",
-        "short_url": "https://oom.lt/a/4vdmq",
-        "short_label": "oom.lt/a/4vdmq",
+        "md5_6_alpha": "4vdmqt",
+        "short_url": "https://oom.lt/a/4vdmqt",
+        "short_label": "oom.lt/a/4vdmqt",
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length"
       },
       {
@@ -1671,9 +1735,9 @@
         "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
         "quantity": 2,
         "md5": "c5188373a5b20a13a3b281d530b25c6a",
-        "md5_6_alpha": "7oupv",
-        "short_url": "https://oom.lt/a/7oupv",
-        "short_label": "oom.lt/a/7oupv",
+        "md5_6_alpha": "7oupvw",
+        "short_url": "https://oom.lt/a/7oupvw",
+        "short_label": "oom.lt/a/7oupvw",
         "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
       },
       {
@@ -1682,9 +1746,9 @@
         "id": "hardware_nut_m3",
         "quantity": 4,
         "md5": "632d2f1cf592d38bafebf6dcced02499",
-        "md5_6_alpha": "3vb5b",
-        "short_url": "https://oom.lt/a/3vb5b",
-        "short_label": "oom.lt/a/3vb5b",
+        "md5_6_alpha": "3vb5bz",
+        "short_url": "https://oom.lt/a/3vb5bz",
+        "short_label": "oom.lt/a/3vb5bz",
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
       },
       {
@@ -1693,9 +1757,9 @@
         "id": "hardware_nut_m6",
         "quantity": 10,
         "md5": "0c5aa07f0758332d210758db9c5a2270",
-        "md5_6_alpha": "hcps",
-        "short_url": "https://oom.lt/a/hcps",
-        "short_label": "oom.lt/a/hcps",
+        "md5_6_alpha": "hcpsye",
+        "short_url": "https://oom.lt/a/hcpsye",
+        "short_label": "oom.lt/a/hcpsye",
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
       },
       {
@@ -1704,9 +1768,9 @@
         "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
         "quantity": 2,
         "md5": "2c6fb230ab08b4e2319686abe673d7e1",
-        "md5_6_alpha": "1qf1u",
-        "short_url": "https://oom.lt/a/1qf1u",
-        "short_label": "oom.lt/a/1qf1u",
+        "md5_6_alpha": "1qf1ul",
+        "short_url": "https://oom.lt/a/1qf1ul",
+        "short_label": "oom.lt/a/1qf1ul",
         "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
       }
     ]
@@ -1720,6 +1784,13 @@
     },
     {
       "kind": "parts"
+    },
+    {
+      "kind": "cut_list"
+    },
+    {
+      "kind": "cut_sheet",
+      "number": 1
     },
     {
       "kind": "instructions",
@@ -1736,6 +1807,16 @@
     {
       "kind": "summary",
       "number": 11
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
+    },
+    {
+      "kind": "spacer",
+      "title": "Sketches",
+      "ruling": "dots"
     },
     {
       "kind": "back"

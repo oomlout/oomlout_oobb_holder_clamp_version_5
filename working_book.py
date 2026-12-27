@@ -1,5 +1,7 @@
 """Build the OOBB assembly books with the same instances as the CAD assembly."""
 import copy
+from oomp_labels import alpha_codes
+import working_cut
 import csv
 from collections import Counter
 import hashlib
@@ -65,9 +67,9 @@ def inventory(folder,data):
         parts[key]=dict(key=key,name=spec["label"],quantity=1,id=folder.name+"__"+key,
                         identity_source=f"3dpr_{key}.stl")
     for key,(name,identity,count) in data["guide_recipe"]["hardware"].items():
-        repo = "oomp_hardware_screw_version_5" if key in ("short","long") else "oomp_hardware_bolt_version_5"
+        repo = "oomp_hardware_screw_version_5" if identity.startswith("hardware_screw_") else "oomp_hardware_bolt_version_5"
         md5 = hashlib.md5(identity.encode("utf-8")).hexdigest()
-        code = np.base_repr(int(md5[:6],16),36).lower()
+        code = alpha_codes(md5)[1]
         parts[key]=dict(key=key,name=name,id=identity,quantity=count,md5=md5,md5_6_alpha=code,
                         short_url="https://oom.lt/a/"+code,short_label="oom.lt/a/"+code,
                         identity_source=f"https://github.com/oomlout/{repo}/tree/main/parts/{identity}")
@@ -142,25 +144,34 @@ def main(folder,data, **kwargs):
     raw.mkdir(exist_ok=True,parents=True)
     output.mkdir(exist_ok=True)
     parts=inventory(folder,data)
-    steps=stage(folder,data,raw,parts,**kwargs)
+    fancy=data["oobb_type"]=="clamp_fancy"
+    if fancy:
+        import working_fancy_render
+        steps=working_fancy_render.stage(folder,data,raw,parts,**kwargs)
+        working_fancy_render.sheet(folder,data)
+    else:
+        steps=stage(folder,data,raw,parts,**kwargs)
+    cut=working_cut.publish(folder,data)
     printed=working_printed_pieces.publish(folder,data["printed_pieces"])
     for item in printed:
         parts[item["role"]]["links"]=item["links"]
-        parts[item["role"]]["index"]=item["index"]
+        ref=working_printed_pieces.book_part(item,recipe["project"])
+        ref.update(short_url=ref["identity_source"],code_prefix="part/",short_label="part/"+ref["md5_6_alpha"])
+        parts[item["role"]].update(ref)
     title=recipe["description"]
-    prep=f"Print the five parts flat. Cut the two partially threaded guide bolts to {data['guide_length']} mm of smooth shank measured from under the head. Deburr the cut ends."
+    prep="Print the load-bearing arms on their broad faces. Check the barrel slides freely in both slots." if fancy else f"Print the five parts flat. Cut the two partially threaded guide bolts to {data['guide_length']} mm of smooth shank measured from under the head. Deburr the cut ends."
     adjustment=(f"The {data['shoulder_diameter']:g} mm contact face projects {data['shoulder_depth']:g} mm beyond the standoff. "
                 "Centre the nut pair and check that the rim clears the retainer through a full turn.")
-    if data["compact"]:
+    if data.get("compact",False):
         adjustment += " Leave 23 mm clear behind the fixed jaw for the guides and screw when fully closed."
-    book=dict(cover_title=title,cover_subtitle="OOBB / 15 mm lips / M6 adjustment",
+    book=dict(cover_title=title,cover_subtitle="OOBB / V seat and flat insert / M6 drive" if fancy else "OOBB / 15 mm lips / M6 adjustment",
               project_name="oomlout_oobb_holder_clamp_version_5",project_url=recipe["project"],
               logo_svg="source_file/assembly/oomlout-LOGO-unshaded-vector.svg",logo_symbol_subpaths=3,
               details_title="Print and assembly",details=[prep,*[s["action"] for s in steps],adjustment,
                   "AI-generated CAD images and instructions. Errors possible. Physical fit remains untested."],
               summary_title="Printed parts",hardware_title="Hardware",summary_view="book_cover",
               signature_pages=4,summary_step=True,viewer_layout="a4-landscape-four-step")
-    manifest=dict(configuration_title=title,style=STYLE,book=book,parts=parts,steps=steps,
+    manifest=dict(cut=cut,files=dict(guide="assembly_instructions.pdf",viewer="assembly_instructions.html",cut_files=["cut_sheet.pdf","cut_list.csv","guide.svg"] if cut else []),configuration_title=title,style=STYLE,book=book,parts=parts,steps=steps,
                   printed_keys=[p["role"] for p in data["pieces"]],
                   physical_item_count=sum(p["quantity"] for p in parts.values()),
                   print_layout_sha256=hashlib.sha256((folder/"3dpr.stl").read_bytes()).hexdigest())

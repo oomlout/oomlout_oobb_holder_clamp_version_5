@@ -23,7 +23,9 @@ def create_generic(**kwargs):
         print(f"      directory {directory_source} does not exist, creating it")
         #create it
         os.makedirs(directory_source)
-    directories = os.listdir(directory_source)
+    from part_details import load_definitions, definition_id
+    from pathlib import Path
+    directories = [definition_id(item) for item in load_definitions(Path.cwd())]
     for directory in directories:
         if directory.lower() == "first_item_second_item_none_code":
             continue  # Ignore the project_base example.

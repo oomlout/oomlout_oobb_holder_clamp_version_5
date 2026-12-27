@@ -2,11 +2,13 @@
 
 Use Python 3.12 with the project's OOMP and project_base modules and the [OOBB v5 library](https://github.com/oomlout/oomlout_oobb_version_5) on the Python path. Use OpenSCAD with Manifold, Blender 5, FFmpeg and Bambu Studio. Install the print dependencies in [components/print_profiles](../components/print_profiles/requirements.txt) plus NumPy, PyYAML, Pillow, SciPy, trimesh, manifold3d, resvg-py, ReportLab, PyMuPDF and svglib.
 
-From the repository root run `python action_make_all.py`. The build generates all four sizes, print projects, fit checks, catalogue images, the phone illustration, illustrated books, development records, movies and READMEs. The screen and handset are display references. Neither is included in the print projects.
+From the repository root run `python action_make_all.py`. The build generates the four sliding clamps and the swing clamp, print projects, fit checks, catalogue images, the phone illustration, illustrated books, development records, movies and READMEs. The screen and handset are display references. Neither is included in the print projects.
+
+Use `python action_make_all.py --no-movies` to keep existing films. To build only the swing clamp, run `python action_make_all.py --filter oobb_part_clamp_fancy_version_1`. The section comparisons require Shapely 2 and SciPy. See the [design inputs](../config/part_details/oobb_part_clamp_fancy_version_1/working.yaml) and [fit and stiffness study](../parts/oobb_part_clamp_fancy_version_1/README_AI.md). The Blender studio renders the actual print meshes in both mounting modes. The motion preview is independent of optional development recording.
 
 ## Edit a guide
 
-Edit the size and hardware dimensions under [config/part_details](../config/part_details/). Edit the operations, offsets and shared defaults in [guide_recipe](../working_oomp_populate.py), then run make-all. The book builder separates the touching jam nuts on their shared face and checks the number of physical pieces against every step. The M6 × 100 mm guide bolt is a stock example. Confirm 58 mm of smooth shank for the 3 × 3 and 65 mm for the other sizes before cutting. Inventory images show the finished guides. The guides use six hardware types each. The compact size takes a shorter drive screw and shorter retainer screws.
+Edit the size, hardware, operations and offsets in the relevant [definition](../config/part_details/) and its `guide_recipe`, then run make-all. The book builder checks the physical inventory against every step. For the sliding clamps, confirm 58 mm of smooth shank for the 3 × 3 and 65 mm for the other sizes before cutting the M6 × 100 mm guide bolts. The swing clamp uses stock fasteners throughout.
 
 To refresh the presentation from the current materialised files, run these commands in order.
 
@@ -17,7 +19,7 @@ python action_generate_readmes.py
 python -m unittest discover -s tests -q
 ```
 
-The assemblies use the OOBB [assembly book format](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/ASSEMBLY_INSTRUCTIONS_GUIDE.md), page planner, sheet helpers and viewer template. The project-specific composer and HTML exporter adapt the [phone holder booklet](https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5/tree/4d5b03c67dd533e7ff055184617faecc55e12973/presentation). The Pages workflow publishes the four standalone HTML guides and their index. Open a downloaded HTML file locally to use it offline. The PDFs are in reading order for landscape A4.
+The assemblies use the OOBB [assembly book format](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/ASSEMBLY_INSTRUCTIONS_GUIDE.md), page planner, sheet helpers and viewer template. The project-specific composer and HTML exporter adapt the [phone holder booklet](https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5/tree/4d5b03c67dd533e7ff055184617faecc55e12973/presentation). The Pages workflow publishes the five standalone HTML guides and their index. Open a downloaded HTML file locally to use it offline. The PDFs are in reading order for landscape A4.
 
 ### Size choices
 

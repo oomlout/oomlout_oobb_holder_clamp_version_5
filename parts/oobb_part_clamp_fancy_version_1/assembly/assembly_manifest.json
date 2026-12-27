@@ -1,0 +1,3740 @@
+{
+  "cut": null,
+  "files": {
+    "guide": "assembly_instructions.pdf",
+    "viewer": "assembly_instructions.html",
+    "cut_files": []
+  },
+  "configuration_title": "Fancy clamp V1",
+  "style": {
+    "border": "000000",
+    "border_radius_mm": 3,
+    "border_width_pt": 3,
+    "component_border_width_pt": 1.1,
+    "columns": 2,
+    "rows": 2,
+    "font_body_pt": 7,
+    "font_code_pt": 6.4,
+    "font_url_prefix_pt": 4.8,
+    "gutter_mm": 4,
+    "margin_mm": 6,
+    "page_mm": [
+      297,
+      210
+    ],
+    "quantity_pt": 5.8,
+    "quantity_shift_mm": 1,
+    "thumbnail_height_mm": 8.5
+  },
+  "book": {
+    "cover_title": "Fancy clamp V1",
+    "cover_subtitle": "OOBB / V seat and flat insert / M6 drive",
+    "project_name": "oomlout_oobb_holder_clamp_version_5",
+    "project_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5",
+    "logo_svg": "source_file/assembly/oomlout-LOGO-unshaded-vector.svg",
+    "logo_symbol_subpaths": 3,
+    "details_title": "Print and assembly",
+    "details": [
+      "Print the load-bearing arms on their broad faces. Check the barrel slides freely in both slots.",
+      "Fit optional downward M6 bolts first. Use low heads under the fork. Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
+      "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Leave the bottom row of M6 holes open.",
+      "Slide one M6 nut down through the barrel slot. Face the thread towards the drive block.",
+      "Press one M3 nut into the inner face of the front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
+      "Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
+      "Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through the near nut into the blind rear seat. Tighten against the near lug. Check the shoe swings freely.",
+      "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut into the blind socket.",
+      "Fit two M3 nuts at the shoulder. Seat the hex head of the fully threaded M6 screw in the other face.",
+      "Line up the knurls and fit the cap with the two M3 \u00d7 12 screws. Check the head cannot slip.",
+      "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to 27.7 mm from under the screw head. Leave the keeper off.",
+      "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 20 screws.",
+      "With the V bare, open the jaw only until the tube fits. Centre the pad. Close by hand and stop at first firm contact.",
+      "Slide an M3 nut in from the tip below the V. Align the insert hole with the nut. Fit an M3 \u00d7 20 screw from above. Check that the head sits below the flat face.",
+      "The 12 mm contact face projects 0.8 mm beyond the standoff. Centre the nut pair and check that the rim clears the retainer through a full turn.",
+      "AI-generated CAD images and instructions. Errors possible. Physical fit remains untested."
+    ],
+    "summary_title": "Printed parts",
+    "hardware_title": "Hardware",
+    "summary_view": "book_cover",
+    "signature_pages": 4,
+    "summary_step": true,
+    "viewer_layout": "a4-landscape-four-step",
+    "viewer_start": "page-01"
+  },
+  "parts": {
+    "near": {
+      "key": "near",
+      "name": "Front cheek",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_1",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_1",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_1",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_1",
+        "md5": "https://oom.lt/md5/b3742d_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_1"
+      },
+      "index": 1,
+      "md5_6_alpha": "702lpd_1",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_1",
+      "short_label": "part/702lpd_1",
+      "code_prefix": "part/"
+    },
+    "far": {
+      "key": "far",
+      "name": "Back cheek",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_2",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_2",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_2",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_2",
+        "md5": "https://oom.lt/md5/b3742d_2",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_2"
+      },
+      "index": 2,
+      "md5_6_alpha": "702lpd_2",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_2",
+      "short_label": "part/702lpd_2",
+      "code_prefix": "part/"
+    },
+    "saddle": {
+      "key": "saddle",
+      "name": "V saddle and drive block",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_3",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_3",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_3",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_3",
+        "md5": "https://oom.lt/md5/b3742d_3",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_3"
+      },
+      "index": 3,
+      "md5_6_alpha": "702lpd_3",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_3",
+      "short_label": "part/702lpd_3",
+      "code_prefix": "part/"
+    },
+    "wheel": {
+      "key": "wheel",
+      "name": "Thumbwheel",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_4",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_4",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_4",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_4",
+        "md5": "https://oom.lt/md5/b3742d_4",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_4"
+      },
+      "index": 4,
+      "md5_6_alpha": "702lpd_4",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_4",
+      "short_label": "part/702lpd_4",
+      "code_prefix": "part/"
+    },
+    "cap": {
+      "key": "cap",
+      "name": "Knurled cap",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_5",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_5",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_5",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_5",
+        "md5": "https://oom.lt/md5/b3742d_5",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_5"
+      },
+      "index": 5,
+      "md5_6_alpha": "702lpd_5",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_5",
+      "short_label": "part/702lpd_5",
+      "code_prefix": "part/"
+    },
+    "front": {
+      "key": "front",
+      "name": "Front beam half",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_6",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_6",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_6",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_6",
+        "md5": "https://oom.lt/md5/b3742d_6",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_6"
+      },
+      "index": 6,
+      "md5_6_alpha": "702lpd_6",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_6",
+      "short_label": "part/702lpd_6",
+      "code_prefix": "part/"
+    },
+    "back": {
+      "key": "back",
+      "name": "Rear beam half",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_7",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_7",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_7",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_7",
+        "md5": "https://oom.lt/md5/b3742d_7",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_7"
+      },
+      "index": 7,
+      "md5_6_alpha": "702lpd_7",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_7",
+      "short_label": "part/702lpd_7",
+      "code_prefix": "part/"
+    },
+    "gate": {
+      "key": "gate",
+      "name": "Bottom-entry keeper",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_8",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_8",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_8",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_8",
+        "md5": "https://oom.lt/md5/b3742d_8",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_8"
+      },
+      "index": 8,
+      "md5_6_alpha": "702lpd_8",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_8",
+      "short_label": "part/702lpd_8",
+      "code_prefix": "part/"
+    },
+    "carrier": {
+      "key": "carrier",
+      "name": "Nut barrel",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_9",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_9",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_9",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_9",
+        "md5": "https://oom.lt/md5/b3742d_9",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_9"
+      },
+      "index": 9,
+      "md5_6_alpha": "702lpd_9",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_9",
+      "short_label": "part/702lpd_9",
+      "code_prefix": "part/"
+    },
+    "shoe": {
+      "key": "shoe",
+      "name": "Swivel shoe",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_10",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_10",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_10",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_10",
+        "md5": "https://oom.lt/md5/b3742d_10",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_10"
+      },
+      "index": 10,
+      "md5_6_alpha": "702lpd_10",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_10",
+      "short_label": "part/702lpd_10",
+      "code_prefix": "part/"
+    },
+    "wedge": {
+      "key": "wedge",
+      "name": "Table insert",
+      "quantity": 1,
+      "id": "oobb_part_clamp_fancy_version_1/part_11",
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_11",
+      "links": {
+        "a": "https://oom.lt/a/702lpd_11",
+        "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_11",
+        "md5": "https://oom.lt/md5/b3742d_11",
+        "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_11"
+      },
+      "index": 11,
+      "md5_6_alpha": "702lpd_11",
+      "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_11",
+      "short_label": "part/702lpd_11",
+      "code_prefix": "part/"
+    },
+    "drive": {
+      "key": "drive",
+      "name": "M6 \u00d7 75 hex set screw",
+      "id": "hardware_set_screw_m6_75_mm_length",
+      "quantity": 1,
+      "md5": "6f45126c6f209394eb152e3718dfb8f1",
+      "md5_6_alpha": "4caoix",
+      "short_url": "https://oom.lt/a/4caoix",
+      "short_label": "oom.lt/a/4caoix",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length"
+    },
+    "insert": {
+      "key": "insert",
+      "name": "M3 \u00d7 25 countersunk screw",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
+      "quantity": 7,
+      "md5": "e3cd4677d5af0362a39b031e37813ee4",
+      "md5_6_alpha": "8vzgma",
+      "short_url": "https://oom.lt/a/8vzgma",
+      "short_label": "oom.lt/a/8vzgma",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length"
+    },
+    "long": {
+      "key": "long",
+      "name": "M3 \u00d7 20 countersunk screw",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+      "quantity": 3,
+      "md5": "c5188373a5b20a13a3b281d530b25c6a",
+      "md5_6_alpha": "7oupvw",
+      "short_url": "https://oom.lt/a/7oupvw",
+      "short_label": "oom.lt/a/7oupvw",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+    },
+    "m3": {
+      "key": "m3",
+      "name": "M3 hex nut",
+      "id": "hardware_nut_m3",
+      "quantity": 18,
+      "md5": "632d2f1cf592d38bafebf6dcced02499",
+      "md5_6_alpha": "3vb5bz",
+      "short_url": "https://oom.lt/a/3vb5bz",
+      "short_label": "oom.lt/a/3vb5bz",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+    },
+    "m6": {
+      "key": "m6",
+      "name": "M6 hex nut",
+      "id": "hardware_nut_m6",
+      "quantity": 8,
+      "md5": "0c5aa07f0758332d210758db9c5a2270",
+      "md5_6_alpha": "hcpsye",
+      "short_url": "https://oom.lt/a/hcpsye",
+      "short_label": "oom.lt/a/hcpsye",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+    },
+    "pivot": {
+      "key": "pivot",
+      "name": "M6 \u00d7 70 hex set screw",
+      "id": "hardware_set_screw_m6_70_mm_length",
+      "quantity": 1,
+      "md5": "1a9fe50a9d0c26fb0f9018c977e5de10",
+      "md5_6_alpha": "11eclq",
+      "short_url": "https://oom.lt/a/11eclq",
+      "short_label": "oom.lt/a/11eclq",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_70_mm_length"
+    },
+    "short": {
+      "key": "short",
+      "name": "M3 \u00d7 12 countersunk screw",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+      "quantity": 2,
+      "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+      "md5_6_alpha": "1qf1ul",
+      "short_url": "https://oom.lt/a/1qf1ul",
+      "short_label": "oom.lt/a/1qf1ul",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+    }
+  },
+  "steps": [
+    {
+      "action": "Fit optional downward M6 bolts first. Use low heads under the fork. Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
+      "add": [
+        "near",
+        "far",
+        "pivot_nut",
+        "upright_nuts",
+        "row_nuts"
+      ],
+      "offsets": {
+        "pivot_nut": [
+          0,
+          13,
+          0
+        ]
+      },
+      "title": "Prepare the cheeks",
+      "number": 1,
+      "key": "step_01",
+      "loose_parts": {
+        "near": 1,
+        "far": 1,
+        "m6": 1,
+        "m3": 6
+      },
+      "instances": [
+        "near",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "far",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "pivot_nut_0"
+      ],
+      "positions_mm": {
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -28,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -28,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -28,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          28,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          28,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          28,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          -29,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Leave the bottom row of M6 holes open.",
+      "add": [
+        "saddle",
+        "side_nuts",
+        "gate_nuts",
+        "tower_nuts"
+      ],
+      "offsets": {
+        "side_nuts": [
+          0,
+          0,
+          -16
+        ]
+      },
+      "title": "Load the frame nuts",
+      "number": 2,
+      "key": "step_02",
+      "loose_parts": {
+        "saddle": 1,
+        "m3": 6,
+        "m6": 4
+      },
+      "instances": [
+        "saddle",
+        "near",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "side_nuts_-1_0",
+        "side_nuts_-1_1",
+        "side_nuts_1_0",
+        "side_nuts_1_1",
+        "pivot_nut_0"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          -12,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -42,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          -12,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          -12,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          12,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          42,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          12,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          12,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          -16
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          -16
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          -16
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          -16
+        ],
+        "pivot_nut_0": [
+          0,
+          -42,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Slide one M6 nut down through the barrel slot. Face the thread towards the drive block.",
+      "add": [
+        "carrier",
+        "carrier_nut"
+      ],
+      "offsets": {
+        "carrier_nut": [
+          0,
+          0,
+          18
+        ]
+      },
+      "title": "Load the barrel",
+      "number": 3,
+      "key": "step_03",
+      "loose_parts": {
+        "carrier": 1,
+        "m6": 1
+      },
+      "instances": [
+        "saddle",
+        "carrier",
+        "near",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "side_nuts_-1_0",
+        "side_nuts_-1_1",
+        "side_nuts_1_0",
+        "side_nuts_1_1",
+        "pivot_nut_0"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          17
+        ],
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -42,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          42,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          35
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          -42,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Press one M3 nut into the inner face of the front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
+      "add": [
+        "front",
+        "back",
+        "pad_nut"
+      ],
+      "offsets": {
+        "back": [
+          0,
+          14,
+          0
+        ],
+        "front": [
+          0,
+          -14,
+          0
+        ],
+        "pad_nut": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "title": "Fit the two halves",
+      "number": 4,
+      "key": "step_04",
+      "loose_parts": {
+        "front": 1,
+        "back": 1,
+        "m3": 1
+      },
+      "instances": [
+        "saddle",
+        "carrier",
+        "near",
+        "front",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "side_nuts_-1_0",
+        "side_nuts_-1_1",
+        "side_nuts_1_0",
+        "side_nuts_1_1",
+        "pivot_nut_0",
+        "pad_nut_0"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "front": [
+          0,
+          -14,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -42,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "back": [
+          0,
+          14,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          42,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          -42,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          -6,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
+      "add": [
+        "ties",
+        "tie_nuts"
+      ],
+      "offsets": {
+        "tie_nuts": [
+          0,
+          16,
+          0
+        ],
+        "ties": [
+          0,
+          -27,
+          0
+        ]
+      },
+      "title": "Join the beam",
+      "number": 5,
+      "key": "step_05",
+      "loose_parts": {
+        "insert": 2,
+        "m3": 2
+      },
+      "instances": [
+        "saddle",
+        "carrier",
+        "near",
+        "front",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "side_nuts_-1_0",
+        "side_nuts_-1_1",
+        "side_nuts_1_0",
+        "side_nuts_1_1",
+        "pivot_nut_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -42,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          42,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          -42,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          -27,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          16,
+          0
+        ],
+        "ties_1": [
+          0,
+          -27,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          16,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through the near nut into the blind rear seat. Tighten against the near lug. Check the shoe swings freely.",
+      "add": [
+        "shoe",
+        "padpin"
+      ],
+      "offsets": {
+        "padpin": [
+          0,
+          -24,
+          0
+        ],
+        "shoe": [
+          15,
+          0,
+          -4
+        ]
+      },
+      "title": "Pin the shoe",
+      "number": 6,
+      "key": "step_06",
+      "loose_parts": {
+        "shoe": 1,
+        "insert": 1
+      },
+      "instances": [
+        "saddle",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "side_nuts_-1_0",
+        "side_nuts_-1_1",
+        "side_nuts_1_0",
+        "side_nuts_1_1",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "shoe": [
+          15,
+          0,
+          -4
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          -42,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          -42,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          -42,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          42,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          42,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          42,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          -42,
+          0
+        ],
+        "padpin_0": [
+          0,
+          -24,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut into the blind socket.",
+      "add": [
+        "side_screws",
+        "pivot"
+      ],
+      "offsets": {
+        "pivot": [
+          0,
+          -46,
+          0
+        ]
+      },
+      "title": "Fasten both cheeks",
+      "number": 7,
+      "key": "step_07",
+      "loose_parts": {
+        "insert": 4,
+        "pivot": 1
+      },
+      "instances": [
+        "saddle",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          -32.56,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          -32.56,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          32.56,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          32.56,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          -46,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Fit two M3 nuts at the shoulder. Seat the hex head of the fully threaded M6 screw in the other face.",
+      "add": [
+        "wheel",
+        "drive",
+        "wheel_nuts"
+      ],
+      "offsets": {
+        "drive": [
+          -26,
+          0,
+          0
+        ],
+        "wheel_nuts": [
+          14,
+          0,
+          0
+        ]
+      },
+      "title": "Load the wheel",
+      "number": 8,
+      "key": "step_08",
+      "loose_parts": {
+        "wheel": 1,
+        "drive": 1,
+        "m3": 2
+      },
+      "instances": [
+        "saddle",
+        "wheel",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "wheel": [
+          -80,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          -66,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          -66,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          -106,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Line up the knurls and fit the cap with the two M3 \u00d7 12 screws. Check the head cannot slip.",
+      "add": [
+        "cap",
+        "short"
+      ],
+      "offsets": {
+        "cap": [
+          -8,
+          0,
+          0
+        ],
+        "short": [
+          -22,
+          0,
+          0
+        ]
+      },
+      "title": "Close the wheel",
+      "number": 9,
+      "key": "step_09",
+      "loose_parts": {
+        "cap": 1,
+        "short": 2
+      },
+      "instances": [
+        "saddle",
+        "wheel",
+        "cap",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "short_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "short_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "wheel": [
+          -80,
+          0,
+          0
+        ],
+        "cap": [
+          -88,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          -80,
+          0,
+          0
+        ],
+        "short_-1": [
+          -102,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          -80,
+          0,
+          0
+        ],
+        "short_1": [
+          -102,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          -80,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to 27.7 mm from under the screw head. Leave the keeper off.",
+      "add": [
+        "jam"
+      ],
+      "offsets": {
+        "jam": [
+          23,
+          0,
+          0
+        ]
+      },
+      "title": "Lock the drive nuts",
+      "number": 10,
+      "key": "step_10",
+      "loose_parts": {
+        "m6": 2
+      },
+      "instances": [
+        "saddle",
+        "wheel",
+        "cap",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "short_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "short_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "jam_0",
+        "jam_1",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "wheel": [
+          -80,
+          0,
+          0
+        ],
+        "cap": [
+          -80,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          -80,
+          0,
+          0
+        ],
+        "short_-1": [
+          -80,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          -80,
+          0,
+          0
+        ],
+        "short_1": [
+          -80,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          -80,
+          0,
+          0
+        ],
+        "jam_0": [
+          -57,
+          0,
+          0
+        ],
+        "jam_1": [
+          -52,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 20 screws.",
+      "add": [
+        "gate",
+        "long"
+      ],
+      "offsets": {
+        "gate": [
+          0,
+          0,
+          -43
+        ],
+        "long": [
+          -24,
+          0,
+          0
+        ]
+      },
+      "title": "Slide the keeper up",
+      "number": 11,
+      "key": "step_11",
+      "loose_parts": {
+        "gate": 1,
+        "long": 2
+      },
+      "instances": [
+        "saddle",
+        "gate",
+        "wheel",
+        "cap",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "short_-1",
+        "long_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "short_1",
+        "long_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "jam_0",
+        "jam_1",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "gate": [
+          0,
+          0,
+          -43
+        ],
+        "wheel": [
+          0,
+          0,
+          0
+        ],
+        "cap": [
+          0,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "short_-1": [
+          0,
+          0,
+          0
+        ],
+        "long_-1": [
+          -24,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "short_1": [
+          0,
+          0,
+          0
+        ],
+        "long_1": [
+          -24,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "With the V bare, open the jaw only until the tube fits. Centre the pad. Close by hand and stop at first firm contact.",
+      "add": [],
+      "offsets": {},
+      "title": "Grip a tube",
+      "number": 12,
+      "key": "step_12",
+      "loose_parts": {},
+      "instances": [
+        "saddle",
+        "gate",
+        "wheel",
+        "cap",
+        "shoe",
+        "carrier",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "short_-1",
+        "long_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "short_1",
+        "long_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "jam_0",
+        "jam_1",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "gate": [
+          0,
+          0,
+          0
+        ],
+        "wheel": [
+          0,
+          0,
+          0
+        ],
+        "cap": [
+          0,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "short_-1": [
+          0,
+          0,
+          0
+        ],
+        "long_-1": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "short_1": [
+          0,
+          0,
+          0
+        ],
+        "long_1": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "action": "Slide an M3 nut in from the tip below the V. Align the insert hole with the nut. Fit an M3 \u00d7 20 screw from above. Check that the head sits below the flat face.",
+      "add": [
+        "wedge",
+        "wedge_nut",
+        "wedge_screw"
+      ],
+      "offsets": {
+        "wedge": [
+          0,
+          0,
+          12
+        ],
+        "wedge_nut": [
+          26,
+          0,
+          0
+        ],
+        "wedge_screw": [
+          0,
+          0,
+          30
+        ]
+      },
+      "title": "Fit the table insert",
+      "number": 13,
+      "key": "step_13",
+      "loose_parts": {
+        "wedge": 1,
+        "m3": 1,
+        "long": 1
+      },
+      "instances": [
+        "saddle",
+        "gate",
+        "wheel",
+        "cap",
+        "shoe",
+        "carrier",
+        "wedge",
+        "wedge_nut_0",
+        "wedge_screw_0",
+        "near",
+        "front",
+        "wheel_nuts_-1",
+        "short_-1",
+        "long_-1",
+        "gate_nuts_-1",
+        "upright_nuts_-1",
+        "row_nuts_-1_0",
+        "row_nuts_-1_1",
+        "tower_nuts_-1_-1",
+        "tower_nuts_-1_1",
+        "far",
+        "back",
+        "wheel_nuts_1",
+        "short_1",
+        "long_1",
+        "gate_nuts_1",
+        "upright_nuts_1",
+        "row_nuts_1_0",
+        "row_nuts_1_1",
+        "tower_nuts_1_-1",
+        "tower_nuts_1_1",
+        "carrier_nut_0",
+        "drive_0",
+        "jam_0",
+        "jam_1",
+        "side_screws_-1_0",
+        "side_nuts_-1_0",
+        "side_screws_-1_1",
+        "side_nuts_-1_1",
+        "side_screws_1_0",
+        "side_nuts_1_0",
+        "side_screws_1_1",
+        "side_nuts_1_1",
+        "pivot_0",
+        "pivot_nut_0",
+        "padpin_0",
+        "pad_nut_0",
+        "ties_0",
+        "tie_nuts_0",
+        "ties_1",
+        "tie_nuts_1"
+      ],
+      "positions_mm": {
+        "saddle": [
+          0,
+          0,
+          0
+        ],
+        "gate": [
+          0,
+          0,
+          0
+        ],
+        "wheel": [
+          0,
+          0,
+          0
+        ],
+        "cap": [
+          0,
+          0,
+          0
+        ],
+        "shoe": [
+          0,
+          0,
+          0
+        ],
+        "carrier": [
+          0,
+          0,
+          0
+        ],
+        "wedge": [
+          0,
+          0,
+          12
+        ],
+        "wedge_nut_0": [
+          26,
+          0,
+          0
+        ],
+        "wedge_screw_0": [
+          0,
+          0,
+          30
+        ],
+        "near": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "short_-1": [
+          0,
+          0,
+          0
+        ],
+        "long_-1": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_-1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "far": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "wheel_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "short_1": [
+          0,
+          0,
+          0
+        ],
+        "long_1": [
+          0,
+          0,
+          0
+        ],
+        "gate_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "upright_nuts_1": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "row_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_-1": [
+          0,
+          0,
+          0
+        ],
+        "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "carrier_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "drive_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_0": [
+          0,
+          0,
+          0
+        ],
+        "jam_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_-1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_0": [
+          0,
+          0,
+          0
+        ],
+        "side_screws_1_1": [
+          0,
+          0,
+          0
+        ],
+        "side_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "pivot_0": [
+          0,
+          0,
+          0
+        ],
+        "pivot_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "padpin_0": [
+          0,
+          0,
+          0
+        ],
+        "pad_nut_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_0": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_0": [
+          0,
+          0,
+          0
+        ],
+        "ties_1": [
+          0,
+          0,
+          0
+        ],
+        "tie_nuts_1": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "printed_keys": [
+    "near",
+    "far",
+    "saddle",
+    "wheel",
+    "cap",
+    "front",
+    "back",
+    "gate",
+    "carrier",
+    "shoe",
+    "wedge"
+  ],
+  "physical_item_count": 51,
+  "print_layout_sha256": "a517f8fd48ebd5c1d61fa55eda12ff88a00cca6710e71440b4e70401236b86cf",
+  "summary_inventory": {
+    "printed": [
+      {
+        "key": "near",
+        "name": "Front cheek",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_1",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_1",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_1",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_1",
+          "md5": "https://oom.lt/md5/b3742d_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_1"
+        },
+        "index": 1,
+        "md5_6_alpha": "702lpd_1",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_1",
+        "short_label": "part/702lpd_1",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "far",
+        "name": "Back cheek",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_2",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_2",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_2",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_2",
+          "md5": "https://oom.lt/md5/b3742d_2",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_2"
+        },
+        "index": 2,
+        "md5_6_alpha": "702lpd_2",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_2",
+        "short_label": "part/702lpd_2",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "saddle",
+        "name": "V saddle and drive block",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_3",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_3",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_3",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_3",
+          "md5": "https://oom.lt/md5/b3742d_3",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_3"
+        },
+        "index": 3,
+        "md5_6_alpha": "702lpd_3",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_3",
+        "short_label": "part/702lpd_3",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "wheel",
+        "name": "Thumbwheel",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_4",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_4",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_4",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_4",
+          "md5": "https://oom.lt/md5/b3742d_4",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_4"
+        },
+        "index": 4,
+        "md5_6_alpha": "702lpd_4",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_4",
+        "short_label": "part/702lpd_4",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "cap",
+        "name": "Knurled cap",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_5",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_5",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_5",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_5",
+          "md5": "https://oom.lt/md5/b3742d_5",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_5"
+        },
+        "index": 5,
+        "md5_6_alpha": "702lpd_5",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_5",
+        "short_label": "part/702lpd_5",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "front",
+        "name": "Front beam half",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_6",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_6",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_6",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_6",
+          "md5": "https://oom.lt/md5/b3742d_6",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_6"
+        },
+        "index": 6,
+        "md5_6_alpha": "702lpd_6",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_6",
+        "short_label": "part/702lpd_6",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "back",
+        "name": "Rear beam half",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_7",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_7",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_7",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_7",
+          "md5": "https://oom.lt/md5/b3742d_7",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_7"
+        },
+        "index": 7,
+        "md5_6_alpha": "702lpd_7",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_7",
+        "short_label": "part/702lpd_7",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "gate",
+        "name": "Bottom-entry keeper",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_8",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_8",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_8",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_8",
+          "md5": "https://oom.lt/md5/b3742d_8",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_8"
+        },
+        "index": 8,
+        "md5_6_alpha": "702lpd_8",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_8",
+        "short_label": "part/702lpd_8",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "carrier",
+        "name": "Nut barrel",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_9",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_9",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_9",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_9",
+          "md5": "https://oom.lt/md5/b3742d_9",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_9"
+        },
+        "index": 9,
+        "md5_6_alpha": "702lpd_9",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_9",
+        "short_label": "part/702lpd_9",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "shoe",
+        "name": "Swivel shoe",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_10",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_10",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_10",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_10",
+          "md5": "https://oom.lt/md5/b3742d_10",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_10"
+        },
+        "index": 10,
+        "md5_6_alpha": "702lpd_10",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_10",
+        "short_label": "part/702lpd_10",
+        "code_prefix": "part/"
+      },
+      {
+        "key": "wedge",
+        "name": "Table insert",
+        "quantity": 1,
+        "id": "oobb_part_clamp_fancy_version_1/part_11",
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_11",
+        "links": {
+          "a": "https://oom.lt/a/702lpd_11",
+          "bip": "https://oom.lt/bip/recall_pause_kitchen_draft_11",
+          "md5": "https://oom.lt/md5/b3742d_11",
+          "oomp": "https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_11"
+        },
+        "index": 11,
+        "md5_6_alpha": "702lpd_11",
+        "short_url": "https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5/tree/main/parts/oobb_part_clamp_fancy_version_1/part_11",
+        "short_label": "part/702lpd_11",
+        "code_prefix": "part/"
+      }
+    ],
+    "hardware": [
+      {
+        "key": "drive",
+        "name": "M6 \u00d7 75 hex set screw",
+        "id": "hardware_set_screw_m6_75_mm_length",
+        "quantity": 1,
+        "md5": "6f45126c6f209394eb152e3718dfb8f1",
+        "md5_6_alpha": "4caoix",
+        "short_url": "https://oom.lt/a/4caoix",
+        "short_label": "oom.lt/a/4caoix",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length"
+      },
+      {
+        "key": "insert",
+        "name": "M3 \u00d7 25 countersunk screw",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
+        "quantity": 7,
+        "md5": "e3cd4677d5af0362a39b031e37813ee4",
+        "md5_6_alpha": "8vzgma",
+        "short_url": "https://oom.lt/a/8vzgma",
+        "short_label": "oom.lt/a/8vzgma",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length"
+      },
+      {
+        "key": "long",
+        "name": "M3 \u00d7 20 countersunk screw",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "quantity": 3,
+        "md5": "c5188373a5b20a13a3b281d530b25c6a",
+        "md5_6_alpha": "7oupvw",
+        "short_url": "https://oom.lt/a/7oupvw",
+        "short_label": "oom.lt/a/7oupvw",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+      },
+      {
+        "key": "m3",
+        "name": "M3 hex nut",
+        "id": "hardware_nut_m3",
+        "quantity": 18,
+        "md5": "632d2f1cf592d38bafebf6dcced02499",
+        "md5_6_alpha": "3vb5bz",
+        "short_url": "https://oom.lt/a/3vb5bz",
+        "short_label": "oom.lt/a/3vb5bz",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+      },
+      {
+        "key": "m6",
+        "name": "M6 hex nut",
+        "id": "hardware_nut_m6",
+        "quantity": 8,
+        "md5": "0c5aa07f0758332d210758db9c5a2270",
+        "md5_6_alpha": "hcpsye",
+        "short_url": "https://oom.lt/a/hcpsye",
+        "short_label": "oom.lt/a/hcpsye",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+      },
+      {
+        "key": "pivot",
+        "name": "M6 \u00d7 70 hex set screw",
+        "id": "hardware_set_screw_m6_70_mm_length",
+        "quantity": 1,
+        "md5": "1a9fe50a9d0c26fb0f9018c977e5de10",
+        "md5_6_alpha": "11eclq",
+        "short_url": "https://oom.lt/a/11eclq",
+        "short_label": "oom.lt/a/11eclq",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_70_mm_length"
+      },
+      {
+        "key": "short",
+        "name": "M3 \u00d7 12 countersunk screw",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+        "quantity": 2,
+        "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+        "md5_6_alpha": "1qf1ul",
+        "short_url": "https://oom.lt/a/1qf1ul",
+        "short_label": "oom.lt/a/1qf1ul",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+      }
+    ]
+  },
+  "book_pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "instructions",
+      "group": 3
+    },
+    {
+      "kind": "summary",
+      "number": 14
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
+    },
+    {
+      "kind": "spacer",
+      "title": "Sketches",
+      "ruling": "dots"
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "printed_piece_count": 11
+}

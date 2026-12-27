@@ -130,7 +130,7 @@ class ClampTest(unittest.TestCase):
 
     def test_print_projects(self):
         from working_assembly import dimensions
-        self.assertEqual([(d["width"],d["height"]) for _,d in records()], [(5,5),(7,7),(7,5),(3,3)])
+        self.assertEqual([(d["width"],d["height"]) for _,d in records()], [(5,5),(7,7),(7,5),(3,3),(7,5)])
         sizes = dimensions(self.data)
         self.assertEqual(sizes["fixed"],21.5 if self.width==3 else (self.height-2)*15-1)
         self.assertEqual(sizes["moving"],21.5 if self.width==3 else 29)
@@ -146,11 +146,11 @@ class ClampTest(unittest.TestCase):
             obj = yaml.safe_load((directory / "plates.yaml").read_bytes())
             file = directory / obj["files"][0]["file"]
             self.assertEqual(sha256(file.read_bytes()).hexdigest(),obj["slice_validation"][0]["sha256"])
-            count = 1 if directory == self.part else 4
+            count = 1 if directory == self.part else 5
             results = obj["slice_validation"][0]["plates"]
             self.assertEqual(len(results),count)
-            for result in results:
-                self.assertEqual(result["objects"],5)
+            for i,result in enumerate(results):
+                self.assertEqual(result["objects"],11 if i==4 else 5)
                 self.assertEqual(result["warnings"],"")
             with ZipFile(file) as project:
                 config = json.loads(project.read("Metadata/project_settings.config"))
@@ -158,7 +158,9 @@ class ClampTest(unittest.TestCase):
                 settings = ElementTree.fromstring(project.read("Metadata/model_settings.config"))
                 slots = [int(node.find("metadata[@key='extruder']").get("value"))
                          for node in settings.findall("object")]
-                self.assertEqual(slots,plate.filaments*count)
+                fancy = next(records(filter="clamp_fancy"))[1]
+                expected = plate.filaments if count==1 else plate.filaments*4+[r["slot"] for r in fancy["pieces"]]
+                self.assertEqual(slots,expected)
 
     def test_sources(self):
         history = self.part / "history"

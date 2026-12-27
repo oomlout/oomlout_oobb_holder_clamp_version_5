@@ -1,3 +1,4 @@
+<!-- oomp:readme:start -->
 # OOBB 3 × 3 adjustable clamp
 
 AI-generated CAD images and instructions. Errors possible.
@@ -6,7 +7,7 @@ AI-generated CAD images and instructions. Errors possible.
 
 Hold an OOBB plate between two 15 mm lips. This size opens from 14 to 44 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv)
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Cut sheet (PDF)](assembly/cut_sheet.pdf) · [Cut list (CSV)](assembly/cut_list.csv) · [Guide template](assembly/guide.svg)
 
 [![Assembled clamp](assembled.png)](assembled.png)
 
@@ -68,12 +69,12 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 | Qty | Specification | OOMP ID | Short link |
 | ---: | --- | --- | --- |
-| 1 | [M6 × 75 hex set screw](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length) | [hardware_set_screw_m6_75_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length) | [4caoi](https://oom.lt/a/4caoi) |
-| 2 | [M6 × 100 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [hardware_bolt_m6_100_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [4vdmq](https://oom.lt/a/4vdmq) |
-| 2 | [M3 × 16 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length) | [5j422](https://oom.lt/a/5j422) |
-| 4 | [M3 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [hardware_nut_m3](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [3vb5b](https://oom.lt/a/3vb5b) |
-| 6 | [M6 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hardware_nut_m6](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hcps](https://oom.lt/a/hcps) |
-| 2 | [M3 × 12 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [1qf1u](https://oom.lt/a/1qf1u) |
+| 1 | [M6 × 75 hex set screw](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length) | [hardware_set_screw_m6_75_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length) | [4caoix](https://oom.lt/a/4caoix) |
+| 2 | [M6 × 100 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [hardware_bolt_m6_100_mm_length](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_bolt_m6_100_mm_length) | [4vdmqt](https://oom.lt/a/4vdmqt) |
+| 2 | [M3 × 16 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length) | [5j422v](https://oom.lt/a/5j422v) |
+| 4 | [M3 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [hardware_nut_m3](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | [3vb5bz](https://oom.lt/a/3vb5bz) |
+| 6 | [M6 hex nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hardware_nut_m6](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | [hcpsye](https://oom.lt/a/hcpsye) |
+| 2 | [M3 × 12 countersunk hex screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length) | [1qf1ul](https://oom.lt/a/1qf1ul) |
 
 Use a fully threaded external hex head M6 set screw with 1 mm pitch. Choose partially threaded guide bolts with at least 58 mm of smooth shank. Measure before cutting. The M6 heads are 10 mm across flats and 4 mm tall. The M6 nuts are 10 mm across flats and 5 mm thick.
 
@@ -95,7 +96,7 @@ Print the five parts flat. Cut the two partially threaded guide bolts to 58 mm o
 
     [![Fit the side nuts](presentation/images/thumbnails/step_02.png)](assembly/cards/step_02.png)
 
-3. **Insert the guides**. Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.
+3. **Insert the guides**. Use the two G1 guides. Push both smooth shanks through the slider from the front. Seat the hex heads in the recesses.
 
     [![Insert the guides](presentation/images/thumbnails/step_03.png)](assembly/cards/step_03.png)
 
@@ -131,8 +132,9 @@ Print the five parts flat. Cut the two partially threaded guide bolts to 58 mm o
 
 [![Completed clamp](studio_thumbnail.png)](assembly/cards/step_11.png)
 
-Centre the locked nuts in the Ø14 × 12.6 mm pocket. With 5 mm nuts, allow 1.2 mm at each end. The standoff should clear the retainer by 1.4 mm, leaving 4.4 mm behind the rim. [See the drive section](drive.png).
+Centre the locked nuts in the Ø14 × 12.6 mm pocket. With 5 mm nuts, allow 1.3 mm at each end. The standoff should clear the retainer by 1.4 mm, leaving 4.4 mm behind the rim. [See the drive section](drive.png).
 
 Start with a 14 mm wide one-row plate. Rest its flat edges against both jaws, leaving the other end free on the left. The 6.5 mm returns have 0.2 mm of extra clearance at the right-hand corners.
 
 Stop at 44 mm. There is no mechanical travel stop. The guides still engage by 12.8 mm at this opening. Dimensions are from CAD and physical fit remains untested.
+<!-- oomp:readme:end -->

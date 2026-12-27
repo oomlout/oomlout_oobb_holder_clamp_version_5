@@ -44,13 +44,20 @@ def main(**kwargs):
     import sys
 
     for folder, data in records(**kwargs):
-        working_assembly.main(folder, data)
+        if data["oobb_type"]=="clamp_fancy":
+            import working_fancy_checks
+            import working_fancy_views
+            working_fancy_views.main(folder,data)
+            working_fancy_checks.main(folder,data)
+        else:
+            working_assembly.main(folder, data)
         navigation(folder, data)
     kwargs["slice_profiles"] = slice_profiles
     working_3mf.main(**kwargs)
     for folder, data in records(**kwargs):
-        working_render.main(folder, data)
-        if (data["width"], data["height"]) == (7,7):
+        if data["oobb_type"]!="clamp_fancy":
+            working_render.main(folder, data)
+        if data["oobb_type"]=="clamp" and (data["width"], data["height"]) == (7,7):
             working_showcase.main(folder, data)
         working_book.main(folder, data)
         if data.get("document_oobb_development", False):
@@ -59,6 +66,8 @@ def main(**kwargs):
                 subprocess.run([sys.executable, str(folder / "history/make_animation.py"), "--build"],
                                check=True)
     working_readme.main(**kwargs)
+    import working_release
+    working_release.main(**kwargs)
 
 
 if __name__ == "__main__":

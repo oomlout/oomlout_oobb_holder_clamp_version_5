@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/\s+/g, " ")
       .trim();
 
-  const queryMode = (value) => (/\s/.test(String(value || "")) ? "bip39" : "md5_6");
+  const queryMode = (value) => (/[\s_-]/.test(String(value || "")) ? "bip39" : "md5_6");
 
   const applyFilter = () => {
     const rawQuery = searchInput.value;
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
       countNode.textContent = String(visibleTotal);
     }
     if (modeNode) {
-      modeNode.textContent = mode;
+      modeNode.textContent = mode === "bip39" ? "Words" : "Code";
     }
   };
 

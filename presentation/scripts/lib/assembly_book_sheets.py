@@ -61,7 +61,7 @@ def cell_layout(items, width, height, style, fonts):
             code_width = 0
             label_h = len(name) * (style["font_body_pt"] + 1)
             if part.get("short_url"):
-                code_width = (pdfmetrics.stringWidth("oom.lt/a/", mono, style["font_url_prefix_pt"])
+                code_width = (pdfmetrics.stringWidth(part.get("code_prefix","oom.lt/a/"), mono, style["font_url_prefix_pt"])
                               + pdfmetrics.stringWidth(part["md5_6_alpha"], mono_bold, style["font_code_pt"]))
                 label_h += .65*mm + style["font_code_pt"]
             if code_width > available or any(pdfmetrics.stringWidth(line, bold, style["font_body_pt"]) > available for line in name):
@@ -137,7 +137,7 @@ def draw_parts_page(pdf, *, data, raw):
                 start = centre - code_width/2
                 baseline -= .65*mm + style["font_code_pt"]
                 pdf.setFont(mono, style["font_url_prefix_pt"])
-                pdf.drawString(start, baseline, "oom.lt/a/")
+                pdf.drawString(start, baseline, part.get("code_prefix","oom.lt/a/"))
                 pdf.setFont(mono_bold, style["font_code_pt"])
                 pdf.drawRightString(start + code_width, baseline, part["md5_6_alpha"])
                 pdf.linkURL(part["short_url"], (start, baseline-1, start+code_width,

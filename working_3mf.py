@@ -31,9 +31,9 @@ def records(**kwargs):
 
 def print_template(**kwargs):
     supports = kwargs.get("supports", False)
-    walls = kwargs.get("walls", 4)
-    tower_x = kwargs.get("tower_x", 198)
-    tower_y = kwargs.get("tower_y", 185)
+    walls = kwargs.get("walls", 6)
+    tower_x = kwargs.get("tower_x", 211)
+    tower_y = kwargs.get("tower_y", 49)
     plate_count = kwargs.get("plate_count", 1)
     source = ROOT / "source_file/print_profiles/default.3mf"
     target = source.with_name("clamp.3mf")
@@ -45,7 +45,7 @@ def print_template(**kwargs):
                 settings = json.loads(payload)
                 settings["enable_support"] = "1" if supports else "0"
                 settings["wall_loops"] = str(walls)
-                # The 104 mm base reaches the original tower position at the rear.
+                # Reserve the front right corner beside the arms, clear of both cheeks.
                 settings["wipe_tower_x"] = [str(tower_x)] * plate_count
                 settings["wipe_tower_y"] = [str(tower_y)] * plate_count
                 payload = json.dumps(settings, indent=4).encode()
@@ -58,12 +58,15 @@ def build_plate(folder, data, **kwargs):
     source = folder / "3dpr.stl"
     layout = trimesh.load_mesh(source)
     bodies = layout.split(only_watertight=False, repair=False)
-    bodies = sorted(bodies, key=lambda mesh: (-round(mesh.bounds.mean(axis=0)[1], 2), mesh.bounds.mean(axis=0)[0]))
+    bodies = list(bodies)
     pieces = []
     slots = []
-    for spec, body in zip(data["pieces"], bodies, strict=True):
+    if len(bodies)!=len(data["pieces"]):
+        raise ValueError(f"Body count disagrees with print inventory in {folder}")
+    for spec in data["pieces"]:
         individual = trimesh.load_mesh(folder / f"3dpr_{spec['role']}.stl")
         individual.apply_translation([spec.get("x", 0), spec["y"], 0])
+        body = bodies.pop(min(range(len(bodies)), key=lambda i:np.linalg.norm(bodies[i].bounds-individual.bounds)))
         if not body.is_volume or not individual.is_volume or individual.body_count != 1:
             raise ValueError(f"Open or disconnected mesh in {spec['role']}")
         if abs(body.bounds[0, 2]) > tolerance or not np.allclose(
@@ -72,12 +75,14 @@ def build_plate(folder, data, **kwargs):
             raise ValueError(f"Check layout against {spec['role']}")
         pieces.append((spec["label"], body))
         slots.append(spec["slot"])
+    fancy = data["oobb_type"]=="clamp_fancy"
     return SummaryPlate(
         part_id=folder.name,
-        name=f"OOBB clamp {data['width']}x{data['height']} - {data['depth']} mm lip",
+        name=data["guide_recipe"]["description"] if fancy else f"OOBB clamp {data['width']}x{data['height']} - {data['depth']} mm lip",
         pieces=pieces, filaments=slots, keep_layout=True,
         source_stls=[source.relative_to(ROOT).as_posix()],
-        notes="Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up.",
+        notes=("Print both arms on the long edge of the beam. Clear the barrel slot and drive pocket before fitting the nuts." if fancy else
+               "Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up."),
     )
 
 

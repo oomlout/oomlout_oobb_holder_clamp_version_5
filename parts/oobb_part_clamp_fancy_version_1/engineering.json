@@ -1,0 +1,176 @@
+{
+  "cases": 125,
+  "motion_samples": 121,
+  "threshold_mm3": 0.001,
+  "entry_tube_mm": 54,
+  "entry_board_mm": 50,
+  "board_entry_gap_mm": 1,
+  "hardware_clashes": 0,
+  "joints": {
+    "pin_seats": {
+      "pivot_0": {
+        "engagement_mm": 9.5,
+        "bottom_gap_mm": 2.0
+      },
+      "padpin_0": {
+        "engagement_mm": 5.2,
+        "bottom_gap_mm": 1.3
+      }
+    },
+    "side_fixings": {
+      "count": 4,
+      "slot_width_mm": 5.8,
+      "entry_step_mm": 0.5,
+      "anti_rotation_test_deg": 30,
+      "thread_past_nut_mm": 2.25,
+      "tip_clearance_mm": 1.3,
+      "head_recess_mm": 0.45
+    },
+    "grid": {
+      "through_axes": 10,
+      "gauge_diameter_mm": 6.2,
+      "beam_width_mm": 35.0,
+      "fork_width_mm": 46.0,
+      "tie_past_nut_mm": [
+        1.5,
+        1.5
+      ],
+      "downward_axes": 6,
+      "down_web_head_height_mm": 4.1,
+      "down_v_head_height_mm": 6.1,
+      "base_through_mm": [
+        -75,
+        -60,
+        -45,
+        -30,
+        -15,
+        15
+      ],
+      "base_height_mm": 7.5,
+      "m3_through_axes": 4,
+      "m3_gauge_diameter_mm": 3.1,
+      "upright_m6_mm": [
+        7.5,
+        22.5,
+        37.5,
+        52.5
+      ],
+      "upright_m3_mm": [
+        15.0,
+        30.0,
+        45.0
+      ],
+      "row_m3_each_side": 2,
+      "row_m3_test_depth_mm": 13.25,
+      "upright_m6_test_depth_mm": 20.0,
+      "half_pitch_mm": 7.5,
+      "countersunk_m3_mm": [
+        12,
+        12,
+        20,
+        20,
+        20,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    "keeper_entry": "bottom",
+    "keeper_test_travel_mm": 44.0,
+    "keeper_step_mm": 0.5,
+    "closing_stop": "saddle",
+    "opening_stop": "gate",
+    "solid_thrust_wall_mm": 6.4
+  },
+  "layout_sha256": "a517f8fd48ebd5c1d61fa55eda12ff88a00cca6710e71440b4e70401236b86cf",
+  "axial_play_each_end_mm": 1.3,
+  "minimum_thread_beyond_nut_mm": 5.027,
+  "trial_load_N": 50,
+  "modulus_mpa": 2000,
+  "poisson": 0.35,
+  "models": {
+    "thin": {
+      "dimensions": {
+        "arm_thickness": 12,
+        "name": "thin",
+        "tail_radius": 11.7,
+        "web": 14.1,
+        "shoe_boss": 4.5
+      },
+      "floor_clearance_mm": 1.2,
+      "comparison": [
+        {
+          "mesh_pitch_mm": 1,
+          "triangles": 3245,
+          "shoe_motion_mm": 0.29383,
+          "area_p95_von_mises_mpa": 1.868,
+          "slot_wall_mm": 4.4
+        },
+        {
+          "mesh_pitch_mm": 0.65,
+          "triangles": 7380,
+          "shoe_motion_mm": 0.30084,
+          "area_p95_von_mises_mpa": 1.878,
+          "slot_wall_mm": 4.4
+        }
+      ]
+    },
+    "reinforced": {
+      "dimensions": {
+        "name": "reinforced",
+        "arm_thickness": 14,
+        "web": 14.1,
+        "tail_radius": 11.7,
+        "shoe_boss": 2.5
+      },
+      "floor_clearance_mm": 1.2,
+      "comparison": [
+        {
+          "mesh_pitch_mm": 1,
+          "triangles": 3233,
+          "shoe_motion_mm": 0.25214,
+          "area_p95_von_mises_mpa": 1.598,
+          "slot_wall_mm": 4.4
+        },
+        {
+          "mesh_pitch_mm": 0.65,
+          "triangles": 7385,
+          "shoe_motion_mm": 0.25778,
+          "area_p95_von_mises_mpa": 1.621,
+          "slot_wall_mm": 4.4
+        }
+      ]
+    },
+    "clearance_trial": {
+      "dimensions": {
+        "arm_thickness": 14,
+        "name": "clearance_trial",
+        "tail_radius": 13.5,
+        "web": 15.5,
+        "shoe_boss": 2.5
+      },
+      "floor_clearance_mm": -2.0,
+      "comparison": [
+        {
+          "mesh_pitch_mm": 1,
+          "triangles": 3648,
+          "shoe_motion_mm": 0.22623,
+          "area_p95_von_mises_mpa": 1.447,
+          "slot_wall_mm": 6.2
+        },
+        {
+          "mesh_pitch_mm": 0.65,
+          "triangles": 8322,
+          "shoe_motion_mm": 0.23104,
+          "area_p95_von_mises_mpa": 1.47,
+          "slot_wall_mm": 6.2
+        }
+      ]
+    }
+  },
+  "limitations": "Linear elastic 2D section. No print anisotropy, creep, interface or capacity prediction. No physical load test."
+}

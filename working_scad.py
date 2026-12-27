@@ -27,6 +27,22 @@ def make_scad(**kwargs):
     
     kwargs["parts"] = parts
 
+    from pathlib import Path
+    selected = kwargs.get("filter","")
+    from working_oomp_populate import clamp_options, build_oomp_id
+    active = {build_oomp_id(d) for d in clamp_options(**kwargs)}
+    kwargs["parts"] = []
+    for part in parts:
+        if part["id"] not in active and part["oobb_details"].get("pieces"):
+            continue
+        if part["oobb_details"]["oobb_type"] == "clamp_fancy":
+            if selected in part["id"]:
+                import working_fancy
+                import working_fancy_views
+                working_fancy.export(Path("parts")/part["id"],part["oobb_details"],make_stl=typ=="all")
+                working_fancy_views.main(Path("parts")/part["id"],part["oobb_details"])
+        else:
+            kwargs["parts"].append(part)
     scad_help.make_parts(**kwargs)
 
     if kwargs["navigation"]:

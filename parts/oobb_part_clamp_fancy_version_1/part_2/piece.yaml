@@ -1,0 +1,11 @@
+parent: oobb_part_clamp_fancy_version_1
+index: 2
+role: far
+name: Back cheek
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/702lpd_2
+  bip: https://oom.lt/bip/recall_pause_kitchen_draft_2
+  md5: https://oom.lt/md5/b3742d_2
+  oomp: https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_2

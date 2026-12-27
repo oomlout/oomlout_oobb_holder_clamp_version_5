@@ -22,8 +22,14 @@ class PublishedGuides(unittest.TestCase):
             with (book/"parts.csv").open(encoding="utf8") as fp:
                 for row in csv.DictReader(fp):
                     inventory[row["key"]] = int(row["quantity"])
-            self.assertEqual(inventory["m6"],data["width"]+3)
-            self.assertEqual(inventory.total(),data["width"]+19)
+            fancy = data["oobb_type"]=="clamp_fancy"
+            self.assertEqual(inventory["m6"],8 if fancy else data["width"]+3)
+            self.assertEqual(inventory.total(),51 if fancy else data["width"]+19)
+            if fancy:
+                self.assertEqual(inventory["m3"],18)
+                self.assertEqual(inventory["insert"],7)
+                self.assertEqual(inventory["long"],3)
+                self.assertFalse({"bolts","locks","padpin"} & inventory.keys())
             introduced = Counter()
             previous = set()
             for step in manifest["steps"]:
@@ -35,21 +41,23 @@ class PublishedGuides(unittest.TestCase):
                 self.assertTrue((book/"cards"/(step["key"]+".png")).is_file())
             self.assertEqual(inventory,introduced)
             hardware = {p["short_url"] for p in manifest["summary_inventory"]["hardware"]}
-            self.assertEqual(len(hardware),6)
+            self.assertEqual(len(hardware),7 if fancy else 6)
             with fitz.open(book/"assembly_instructions.pdf") as pdf:
-                self.assertEqual(len(pdf),8)
-                self.assertEqual({a["uri"] for a in pdf[2].get_links()},hardware)
+                self.assertEqual(len(pdf),12)
+                urls = {a["uri"] for a in pdf[2].get_links()}
+                self.assertTrue(hardware <= urls)
+                self.assertEqual(len(urls),len(inventory))
                 self.assertIn("Parts",pdf[2].get_text())
             report = json.loads((book/"validation.json").read_bytes())
             self.assertEqual(report["html_sha256"],sha256((book/"assembly_instructions.html").read_bytes()).hexdigest())
-            self.assertEqual(report["html_instruction_page_steps"],[[1,2,3,4],[5,6,7,8],[9,10]])
+            self.assertEqual(report["html_instruction_page_steps"],[[1,2,3,4],[5,6,7,8]] + ([[9,10,11,12],[13]] if fancy else [[9,10]]))
 
     def test_piece_references_and_documentation(self):
         from working_oomp_populate import clamp_options
         for definition,(folder,data) in zip(clamp_options(),records(),strict=True):
             self.assertEqual(data["guide_recipe"],definition["guide_recipe"])
             rows = json.loads((folder/"pieces.json").read_bytes())
-            self.assertEqual([r["index"] for r in rows], [1,2,3,4,5])
+            self.assertEqual([r["index"] for r in rows], list(range(1,12 if data["oobb_type"]=="clamp_fancy" else 6)))
             self.assertEqual([r["role"] for r in rows], [r["role"] for r in data["pieces"]])
             for row in rows:
                 path = folder / row["folder"]

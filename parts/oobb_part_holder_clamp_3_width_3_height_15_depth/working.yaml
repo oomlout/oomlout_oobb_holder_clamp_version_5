@@ -47,6 +47,18 @@ corner: 7
 cover: 3
 cover_height: 22
 cover_width: 44
+cut_stock: &id001
+    allowance: Finished length excludes kerf. Saw on the waste side.
+    datum: Underside of hex head
+    diameter_mm: 6
+    drilling: No drilling.
+    length_field: guide_length
+    material: Steel
+    operation: Cut off the threaded end. Deburr and break the edge.
+    piece_id: G1
+    quantity: 2
+    source: guides
+    stock_length_mm: 100
 deck: 22
 depth: 15
 development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -57,9 +69,12 @@ drive_radius: 7
 drive_seat: 12.6
 edge: 1.5
 end_clearance: 0.2
+evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+    Dry fit, fastener lengths and smooth shank stock need physical verification.
+filter: clamp_fancy
 fit: 0.25
 guide_length: 58
-guide_recipe: &id001
+guide_recipe: &id002
     description: "3 \xD7 3 adjustable clamp"
     explosion_factor: 1.35
     hardware:
@@ -114,8 +129,8 @@ guide_recipe: &id001
             - 15
             - 0
         title: Fit the side nuts
-    -   action: Push both smooth shanks through the slider from the front. Seat the
-            hex heads in the recesses.
+    -   action: Use the two G1 guides. Push both smooth shanks through the slider
+            from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -242,6 +257,7 @@ link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/p
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
 lip: 15
+material: PLA
 md5: cde0e8beac303530b65709a05c69febb
 md5_10: cde0e8beac
 md5_10_upper: CDE0E8BEAC
@@ -274,6 +290,7 @@ oobb_details:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock: *id001
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -283,48 +300,65 @@ oobb_details:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+        recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
     fit: 0.25
     guide_length: 58
-    guide_recipe: *id001
+    guide_recipe: *id002
     guide_seat: 4.3
     guide_x: 14.2
     height: 3
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    material: PLA
     moving_rows: 1.5
     nut_length: 5.5
     nut_wall: 3
     oobb_type: clamp
-    pieces: &id007
+    operations: &id010
+    - cut
+    - assemble
+    pieces: &id011
     -   height: 1.5
+        index: 1
         label: Fixed base
+        quantity: 1
         role: base
         slot: 2
         y: 0
     -   height: 1.5
+        index: 2
         label: Sliding jaw
+        quantity: 1
         role: slider
         slot: 2
         y: -29.5
     -   height: 1.5333333333333334
+        index: 3
         label: Retaining cover
+        quantity: 1
         role: cover
         slot: 1
         y: -59.25
     -   height: 2
+        index: 4
         label: Knurled thumbwheel
+        quantity: 1
         role: wheel
         slot: 3
         x: -20.0
         y: -94.25
     -   height: 2
+        index: 5
         label: Thumbwheel cap
+        quantity: 1
         role: cap
         slot: 3
         x: 20.0
         y: -94.25
-    printed_pieces: &id008
+    plate: 4
+    printed_pieces: &id012
     -   index: 1
         name: Fixed base
         plate: 1
@@ -357,10 +391,10 @@ oobb_details:
     run_solidcraft: false
     screw_length: 16
     screw_seat: 12
-    screw_x: &id009
+    screw_x: &id013
     - -17.6
     - 17.6
-    screw_z: &id010
+    screw_z: &id014
     - -7.2
     shoulder_depth: 0.8
     shoulder_diameter: 12
@@ -373,6 +407,7 @@ oobb_details:
     taxonomy_5: 3_width
     taxonomy_6: 3_height
     taxonomy_7: 15_depth
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -400,6 +435,18 @@ oomlout_ai_roboclick_1:
             cover: 3
             cover_height: 22
             cover_width: 44
+            cut_stock: &id003
+                allowance: Finished length excludes kerf. Saw on the waste side.
+                datum: Underside of hex head
+                diameter_mm: 6
+                drilling: No drilling.
+                length_field: guide_length
+                material: Steel
+                operation: Cut off the threaded end. Deburr and break the edge.
+                piece_id: G1
+                quantity: 2
+                source: guides
+                stock_length_mm: 100
             deck: 22
             depth: 15
             development_note: Clear the compact R7 returns by 0.2 mm for a one-row
@@ -411,9 +458,12 @@ oomlout_ai_roboclick_1:
             drive_seat: 12.6
             edge: 1.5
             end_clearance: 0.2
+            evidence: Original OOBB sliding clamp, migrated from the four published
+                plate recipes. Dry fit, fastener lengths and smooth shank stock need
+                physical verification.
             fit: 0.25
             guide_length: 58
-            guide_recipe: &id002
+            guide_recipe: &id004
                 description: "3 \xD7 3 adjustable clamp"
                 explosion_factor: 1.35
                 hardware:
@@ -468,8 +518,8 @@ oomlout_ai_roboclick_1:
                         - 15
                         - 0
                     title: Fit the side nuts
-                -   action: Push both smooth shanks through the slider from the front.
-                        Seat the hex heads in the recesses.
+                -   action: Use the two G1 guides. Push both smooth shanks through
+                        the slider from the front. Seat the hex heads in the recesses.
                     add:
                     - guides
                     offsets:
@@ -590,6 +640,7 @@ oomlout_ai_roboclick_1:
             inside_radius: 7
             jam_nut_thickness: 5
             lip: 15
+            material: PLA
             moving_rows: 1.5
             name: oobb_part_holder_clamp_3_width_3_height_15_depth
             name_proper: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
@@ -609,6 +660,7 @@ oomlout_ai_roboclick_1:
                 cover: 3
                 cover_height: 22
                 cover_width: 44
+                cut_stock: *id003
                 deck: 22
                 depth: 15
                 development_note: Clear the compact R7 returns by 0.2 mm for a one-row
@@ -619,48 +671,66 @@ oomlout_ai_roboclick_1:
                 drive_seat: 12.6
                 edge: 1.5
                 end_clearance: 0.2
+                evidence: Original OOBB sliding clamp, migrated from the four published
+                    plate recipes. Dry fit, fastener lengths and smooth shank stock
+                    need physical verification.
                 fit: 0.25
                 guide_length: 58
-                guide_recipe: *id002
+                guide_recipe: *id004
                 guide_seat: 4.3
                 guide_x: 14.2
                 height: 3
                 inside_radius: 7
                 jam_nut_thickness: 5
                 lip: 15
+                material: PLA
                 moving_rows: 1.5
                 nut_length: 5.5
                 nut_wall: 3
                 oobb_type: clamp
-                pieces: &id003
+                operations: &id005
+                - cut
+                - assemble
+                pieces: &id006
                 -   height: 1.5
+                    index: 1
                     label: Fixed base
+                    quantity: 1
                     role: base
                     slot: 2
                     y: 0
                 -   height: 1.5
+                    index: 2
                     label: Sliding jaw
+                    quantity: 1
                     role: slider
                     slot: 2
                     y: -29.5
                 -   height: 1.5333333333333334
+                    index: 3
                     label: Retaining cover
+                    quantity: 1
                     role: cover
                     slot: 1
                     y: -59.25
                 -   height: 2
+                    index: 4
                     label: Knurled thumbwheel
+                    quantity: 1
                     role: wheel
                     slot: 3
                     x: -20.0
                     y: -94.25
                 -   height: 2
+                    index: 5
                     label: Thumbwheel cap
+                    quantity: 1
                     role: cap
                     slot: 3
                     x: 20.0
                     y: -94.25
-                printed_pieces: &id004
+                plate: 4
+                printed_pieces: &id007
                 -   index: 1
                     name: Fixed base
                     plate: 1
@@ -693,10 +763,10 @@ oomlout_ai_roboclick_1:
                 run_solidcraft: false
                 screw_length: 16
                 screw_seat: 12
-                screw_x: &id005
+                screw_x: &id008
                 - -17.6
                 - 17.6
-                screw_z: &id006
+                screw_z: &id009
                 - -7.2
                 shoulder_depth: 0.8
                 shoulder_diameter: 12
@@ -709,6 +779,7 @@ oomlout_ai_roboclick_1:
                 taxonomy_5: 3_width
                 taxonomy_6: 3_height
                 taxonomy_7: 15_depth
+                units: mm except width and height in 15 mm grid pitches
                 wheel_depth: 13
                 wheel_head: 4.4
                 wheel_nut_seat: 7.5
@@ -718,8 +789,10 @@ oomlout_ai_roboclick_1:
                 wheel_standoff: 1.4
                 width: 3
             oobb_type: clamp
-            pieces: *id003
-            printed_pieces: *id004
+            operations: *id005
+            pieces: *id006
+            plate: 4
+            printed_pieces: *id007
             retainer_flats: 5.75
             return_length: 6.5
             return_width: 15
@@ -727,8 +800,8 @@ oomlout_ai_roboclick_1:
             run_solidcraft: false
             screw_length: 16
             screw_seat: 12
-            screw_x: *id005
-            screw_z: *id006
+            screw_x: *id008
+            screw_z: *id009
             shoulder_depth: 0.8
             shoulder_diameter: 12
             slider_corner: 3
@@ -748,6 +821,7 @@ oomlout_ai_roboclick_1:
             taxonomy_7: 15_depth
             taxonomy_8: ''
             taxonomy_9: ''
+            units: mm except width and height in 15 mm grid pitches
             url_chat: ''
             wheel_depth: 13
             wheel_head: 4.4
@@ -765,8 +839,10 @@ oomlout_ai_roboclick_1:
     file_test: label_oomp.pdf
     retries_until_complete: 0
 oomp_key: oomp_oobb_part_holder_clamp_3_width_3_height_15_depth
-pieces: *id007
-printed_pieces: *id008
+operations: *id010
+pieces: *id011
+plate: 4
+printed_pieces: *id012
 retainer_flats: 5.75
 return_length: 6.5
 return_width: 15
@@ -774,8 +850,8 @@ run_scad: true
 run_solidcraft: false
 screw_length: 16
 screw_seat: 12
-screw_x: *id009
-screw_z: *id010
+screw_x: *id013
+screw_z: *id014
 shoulder_depth: 0.8
 shoulder_diameter: 12
 slider_corner: 3
@@ -893,6 +969,7 @@ taxonomy_7_upper_length_4: 15_D
 taxonomy_7_upper_length_5: 15_DE
 taxonomy_8: ''
 taxonomy_9: ''
+units: mm except width and height in 15 mm grid pitches
 url_chat: ''
 wheel_depth: 13
 wheel_head: 4.4

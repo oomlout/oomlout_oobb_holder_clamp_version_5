@@ -9,6 +9,18 @@ corner: 7
 cover: 3
 cover_height: 18
 cover_width: 74
+cut_stock: &id001
+  allowance: Finished length excludes kerf. Saw on the waste side.
+  datum: Underside of hex head
+  diameter_mm: 6
+  drilling: No drilling.
+  length_field: guide_length
+  material: Steel
+  operation: Cut off the threaded end. Deburr and break the edge.
+  piece_id: G1
+  quantity: 2
+  source: guides
+  stock_length_mm: 100
 deck: 18
 depth: 15
 development_note: 5x5 clamp with a 12 mm contact face on the last 0.8 mm of the rear
@@ -19,9 +31,11 @@ drive_radius: 7
 drive_seat: 12.6
 edge: 1.5
 end_clearance: 0
+evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+  Dry fit, fastener lengths and smooth shank stock need physical verification.
 fit: 0.25
 guide_length: 65
-guide_recipe: &id001
+guide_recipe: &id002
   description: 5 × 5 adjustable clamp
   explosion_factor: 1.35
   hardware:
@@ -76,8 +90,8 @@ guide_recipe: &id001
       - 15
       - 0
     title: Fit the side nuts
-  - action: Push both smooth shanks through the slider from the front. Seat the hex
-      heads in the recesses.
+  - action: Use the two G1 guides. Push both smooth shanks through the slider from
+      the front. Seat the hex heads in the recesses.
     add:
     - guides
     offsets:
@@ -193,6 +207,7 @@ height: 5
 inside_radius: 7
 jam_nut_thickness: 5
 lip: 15
+material: PLA
 moving_rows: 2
 nut_length: 5.5
 nut_wall: 3
@@ -208,6 +223,7 @@ oobb_details:
   cover: 3
   cover_height: 18
   cover_width: 74
+  cut_stock: *id001
   deck: 18
   depth: 15
   development_note: 5x5 clamp with a 12 mm contact face on the last 0.8 mm of the
@@ -218,48 +234,65 @@ oobb_details:
   drive_seat: 12.6
   edge: 1.5
   end_clearance: 0
+  evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+    Dry fit, fastener lengths and smooth shank stock need physical verification.
   fit: 0.25
   guide_length: 65
-  guide_recipe: *id001
+  guide_recipe: *id002
   guide_seat: 4.3
   guide_x: 22.5
   height: 5
   inside_radius: 7
   jam_nut_thickness: 5
   lip: 15
+  material: PLA
   moving_rows: 2
   nut_length: 5.5
   nut_wall: 3
   oobb_type: clamp
-  pieces: &id002
+  operations: &id003
+  - cut
+  - assemble
+  pieces: &id004
   - height: 3
+    index: 1
     label: Fixed base
+    quantity: 1
     role: base
     slot: 2
     y: 0
   - height: 2
+    index: 2
     label: Sliding jaw
+    quantity: 1
     role: slider
     slot: 2
     y: -44.5
   - height: 1.2666666666666666
+    index: 3
     label: Retaining cover
+    quantity: 1
     role: cover
     slot: 1
     y: -76.0
   - height: 2
+    index: 4
     label: Knurled thumbwheel
+    quantity: 1
     role: wheel
     slot: 3
     x: -20.0
     y: -109.0
   - height: 2
+    index: 5
     label: Thumbwheel cap
+    quantity: 1
     role: cap
     slot: 3
     x: 20.0
     y: -109.0
-  printed_pieces: &id003
+  plate: 1
+  printed_pieces: &id005
   - index: 1
     name: Fixed base
     plate: 1
@@ -292,10 +325,10 @@ oobb_details:
   run_solidcraft: false
   screw_length: 20
   screw_seat: 15.5
-  screw_x: &id004
+  screw_x: &id006
   - -31.0
   - 31.0
-  screw_z: &id005
+  screw_z: &id007
   - 0
   shoulder_depth: 0.8
   shoulder_diameter: 12
@@ -308,6 +341,7 @@ oobb_details:
   taxonomy_5: 5_width
   taxonomy_6: 5_height
   taxonomy_7: 15_depth
+  units: mm except width and height in 15 mm grid pitches
   wheel_depth: 13
   wheel_head: 4.4
   wheel_nut_seat: 7.5
@@ -317,8 +351,10 @@ oobb_details:
   wheel_standoff: 1.4
   width: 5
 oobb_type: clamp
-pieces: *id002
-printed_pieces: *id003
+operations: *id003
+pieces: *id004
+plate: 1
+printed_pieces: *id005
 retainer_flats: 5.75
 return_length: 14
 return_width: 15
@@ -326,8 +362,8 @@ run_scad: true
 run_solidcraft: false
 screw_length: 20
 screw_seat: 15.5
-screw_x: *id004
-screw_z: *id005
+screw_x: *id006
+screw_z: *id007
 shoulder_depth: 0.8
 shoulder_diameter: 12
 slider_corner: 7
@@ -347,6 +383,7 @@ taxonomy_6: 5_height
 taxonomy_7: 15_depth
 taxonomy_8: ''
 taxonomy_9: ''
+units: mm except width and height in 15 mm grid pitches
 wheel_depth: 13
 wheel_head: 4.4
 wheel_nut_seat: 7.5

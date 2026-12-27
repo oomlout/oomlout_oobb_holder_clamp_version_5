@@ -47,6 +47,18 @@ corner: 7
 cover: 3
 cover_height: 22
 cover_width: 44
+cut_stock: &id001
+  allowance: Finished length excludes kerf. Saw on the waste side.
+  datum: Underside of hex head
+  diameter_mm: 6
+  drilling: No drilling.
+  length_field: guide_length
+  material: Steel
+  operation: Cut off the threaded end. Deburr and break the edge.
+  piece_id: G1
+  quantity: 2
+  source: guides
+  stock_length_mm: 100
 deck: 22
 depth: 15
 development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -57,10 +69,12 @@ drive_radius: 7
 drive_seat: 12.6
 edge: 1.5
 end_clearance: 0.2
-filter: 3_width_3
+evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+  Dry fit, fastener lengths and smooth shank stock need physical verification.
+filter: ''
 fit: 0.25
 guide_length: 58
-guide_recipe: &id001
+guide_recipe: &id002
   description: "3 \xD7 3 adjustable clamp"
   explosion_factor: 1.35
   hardware:
@@ -115,8 +129,8 @@ guide_recipe: &id001
       - 15
       - 0
     title: Fit the side nuts
-  - action: Push both smooth shanks through the slider from the front. Seat the hex
-      heads in the recesses.
+  - action: Use the two G1 guides. Push both smooth shanks through the slider from
+      the front. Seat the hex heads in the recesses.
     add:
     - guides
     offsets:
@@ -171,7 +185,7 @@ guide_recipe: &id001
       - 0
     title: Slide on the retainer
   - action: Thread on two M6 nuts. Lock them together with two thin spanners. For
-      5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.
+      5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.
     add:
     - jam
     eye:
@@ -249,6 +263,18 @@ kwargs:
   cover: 3
   cover_height: 22
   cover_width: 44
+  cut_stock:
+    allowance: Finished length excludes kerf. Saw on the waste side.
+    datum: Underside of hex head
+    diameter_mm: 6
+    drilling: No drilling.
+    length_field: guide_length
+    material: Steel
+    operation: Cut off the threaded end. Deburr and break the edge.
+    piece_id: G1
+    quantity: 2
+    source: guides
+    stock_length_mm: 100
   deck: 22
   depth: 15
   development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -258,7 +284,9 @@ kwargs:
   drive_seat: 12.6
   edge: 1.5
   end_clearance: 0.2
-  filter: 3_width_3
+  evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+    Dry fit, fastener lengths and smooth shank stock need physical verification.
+  filter: ''
   fit: 0.25
   guide_length: 58
   guide_recipe:
@@ -316,8 +344,8 @@ kwargs:
         - 15
         - 0
       title: Fit the side nuts
-    - action: Push both smooth shanks through the slider from the front. Seat the
-        hex heads in the recesses.
+    - action: Use the two G1 guides. Push both smooth shanks through the slider from
+        the front. Seat the hex heads in the recesses.
       add:
       - guides
       offsets:
@@ -372,7 +400,7 @@ kwargs:
         - 0
       title: Slide on the retainer
     - action: Thread on two M6 nuts. Lock them together with two thin spanners. For
-        5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.
+        5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.
       add:
       - jam
       eye:
@@ -434,6 +462,8 @@ kwargs:
   inside_radius: 7
   jam_nut_thickness: 5
   lip: 15
+  make_movie: false
+  material: PLA
   modes:
   - 3dpr
   - 'true'
@@ -443,35 +473,75 @@ kwargs:
   nut_wall: 3
   oomp_mode: project
   oomp_run: true
+  operations:
+  - cut
+  - assemble
   overwrite: true
   pieces:
   - height: 1.5
+    index: 1
     label: Fixed base
+    quantity: 1
     role: base
     slot: 2
     y: 0
   - height: 1.5
+    index: 2
     label: Sliding jaw
+    quantity: 1
     role: slider
     slot: 2
     y: -29.5
   - height: 1.5333333333333334
+    index: 3
     label: Retaining cover
+    quantity: 1
     role: cover
     slot: 1
     y: -59.25
   - height: 2
+    index: 4
     label: Knurled thumbwheel
+    quantity: 1
     role: wheel
     slot: 3
     x: -20.0
     y: -94.25
   - height: 2
+    index: 5
     label: Thumbwheel cap
+    quantity: 1
     role: cap
     slot: 3
     x: 20.0
     y: -94.25
+  plate: 4
+  printed_pieces:
+  - index: 1
+    name: Fixed base
+    plate: 1
+    role: base
+    slot: 2
+  - index: 2
+    name: Sliding jaw
+    plate: 1
+    role: slider
+    slot: 2
+  - index: 3
+    name: Retaining cover
+    plate: 1
+    role: cover
+    slot: 1
+  - index: 4
+    name: Knurled thumbwheel
+    plate: 1
+    role: wheel
+    slot: 3
+  - index: 5
+    name: Thumbwheel cap
+    plate: 1
+    role: cap
+    slot: 3
   retainer_flats: 5.75
   return_length: 6.5
   return_width: 15
@@ -494,6 +564,7 @@ kwargs:
   taxonomy_6: 3_height
   taxonomy_7: 15_depth
   typ: all
+  units: mm except width and height in 15 mm grid pitches
   wheel_depth: 13
   wheel_head: 4.4
   wheel_nut_seat: 7.5
@@ -506,6 +577,8 @@ link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/p
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
 lip: 15
+make_movie: false
+material: PLA
 md5: cde0e8beac303530b65709a05c69febb
 md5_10: cde0e8beac
 md5_10_upper: CDE0E8BEAC
@@ -538,6 +611,7 @@ oobb_details:
   cover: 3
   cover_height: 22
   cover_width: 44
+  cut_stock: *id001
   deck: 22
   depth: 15
   development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -547,47 +621,90 @@ oobb_details:
   drive_seat: 12.6
   edge: 1.5
   end_clearance: 0.2
+  evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+    Dry fit, fastener lengths and smooth shank stock need physical verification.
   fit: 0.25
   guide_length: 58
-  guide_recipe: *id001
+  guide_recipe: *id002
   guide_seat: 4.3
   guide_x: 14.2
   height: 3
   inside_radius: 7
   jam_nut_thickness: 5
   lip: 15
+  material: PLA
   moving_rows: 1.5
   nut_length: 5.5
   nut_wall: 3
   oobb_type: clamp
-  pieces: &id006
+  operations: &id010
+  - cut
+  - assemble
+  pieces: &id011
   - height: 1.5
+    index: 1
     label: Fixed base
+    quantity: 1
     role: base
     slot: 2
     y: 0
   - height: 1.5
+    index: 2
     label: Sliding jaw
+    quantity: 1
     role: slider
     slot: 2
     y: -29.5
   - height: 1.5333333333333334
+    index: 3
     label: Retaining cover
+    quantity: 1
     role: cover
     slot: 1
     y: -59.25
   - height: 2
+    index: 4
     label: Knurled thumbwheel
+    quantity: 1
     role: wheel
     slot: 3
     x: -20.0
     y: -94.25
   - height: 2
+    index: 5
     label: Thumbwheel cap
+    quantity: 1
     role: cap
     slot: 3
     x: 20.0
     y: -94.25
+  plate: 4
+  printed_pieces: &id012
+  - index: 1
+    name: Fixed base
+    plate: 1
+    role: base
+    slot: 2
+  - index: 2
+    name: Sliding jaw
+    plate: 1
+    role: slider
+    slot: 2
+  - index: 3
+    name: Retaining cover
+    plate: 1
+    role: cover
+    slot: 1
+  - index: 4
+    name: Knurled thumbwheel
+    plate: 1
+    role: wheel
+    slot: 3
+  - index: 5
+    name: Thumbwheel cap
+    plate: 1
+    role: cap
+    slot: 3
   retainer_flats: 5.75
   return_length: 6.5
   return_width: 15
@@ -595,10 +712,10 @@ oobb_details:
   run_solidcraft: false
   screw_length: 16
   screw_seat: 12
-  screw_x: &id007
+  screw_x: &id013
   - -17.6
   - 17.6
-  screw_z: &id008
+  screw_z: &id014
   - -7.2
   shoulder_depth: 0.8
   shoulder_diameter: 12
@@ -611,6 +728,7 @@ oobb_details:
   taxonomy_5: 3_width
   taxonomy_6: 3_height
   taxonomy_7: 15_depth
+  units: mm except width and height in 15 mm grid pitches
   wheel_depth: 13
   wheel_head: 4.4
   wheel_nut_seat: 7.5
@@ -639,6 +757,18 @@ oomlout_ai_roboclick_1:
       cover: 3
       cover_height: 22
       cover_width: 44
+      cut_stock: &id003
+        allowance: Finished length excludes kerf. Saw on the waste side.
+        datum: Underside of hex head
+        diameter_mm: 6
+        drilling: No drilling.
+        length_field: guide_length
+        material: Steel
+        operation: Cut off the threaded end. Deburr and break the edge.
+        piece_id: G1
+        quantity: 2
+        source: guides
+        stock_length_mm: 100
       deck: 22
       depth: 15
       development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -649,9 +779,11 @@ oomlout_ai_roboclick_1:
       drive_seat: 12.6
       edge: 1.5
       end_clearance: 0.2
+      evidence: Original OOBB sliding clamp, migrated from the four published plate
+        recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
       fit: 0.25
       guide_length: 58
-      guide_recipe: &id002
+      guide_recipe: &id004
         description: "3 \xD7 3 adjustable clamp"
         explosion_factor: 1.35
         hardware:
@@ -706,8 +838,8 @@ oomlout_ai_roboclick_1:
             - 15
             - 0
           title: Fit the side nuts
-        - action: Push both smooth shanks through the slider from the front. Seat
-            the hex heads in the recesses.
+        - action: Use the two G1 guides. Push both smooth shanks through the slider
+            from the front. Seat the hex heads in the recesses.
           add:
           - guides
           offsets:
@@ -763,7 +895,7 @@ oomlout_ai_roboclick_1:
             - 0
           title: Slide on the retainer
         - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-            For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the
+            For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the
             hex head.
           add:
           - jam
@@ -827,6 +959,7 @@ oomlout_ai_roboclick_1:
       inside_radius: 7
       jam_nut_thickness: 5
       lip: 15
+      material: PLA
       moving_rows: 1.5
       name: oobb_part_holder_clamp_3_width_3_height_15_depth
       name_proper: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
@@ -846,6 +979,7 @@ oomlout_ai_roboclick_1:
         cover: 3
         cover_height: 22
         cover_width: 44
+        cut_stock: *id003
         deck: 22
         depth: 15
         development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -855,47 +989,91 @@ oomlout_ai_roboclick_1:
         drive_seat: 12.6
         edge: 1.5
         end_clearance: 0.2
+        evidence: Original OOBB sliding clamp, migrated from the four published plate
+          recipes. Dry fit, fastener lengths and smooth shank stock need physical
+          verification.
         fit: 0.25
         guide_length: 58
-        guide_recipe: *id002
+        guide_recipe: *id004
         guide_seat: 4.3
         guide_x: 14.2
         height: 3
         inside_radius: 7
         jam_nut_thickness: 5
         lip: 15
+        material: PLA
         moving_rows: 1.5
         nut_length: 5.5
         nut_wall: 3
         oobb_type: clamp
-        pieces: &id003
+        operations: &id005
+        - cut
+        - assemble
+        pieces: &id006
         - height: 1.5
+          index: 1
           label: Fixed base
+          quantity: 1
           role: base
           slot: 2
           y: 0
         - height: 1.5
+          index: 2
           label: Sliding jaw
+          quantity: 1
           role: slider
           slot: 2
           y: -29.5
         - height: 1.5333333333333334
+          index: 3
           label: Retaining cover
+          quantity: 1
           role: cover
           slot: 1
           y: -59.25
         - height: 2
+          index: 4
           label: Knurled thumbwheel
+          quantity: 1
           role: wheel
           slot: 3
           x: -20.0
           y: -94.25
         - height: 2
+          index: 5
           label: Thumbwheel cap
+          quantity: 1
           role: cap
           slot: 3
           x: 20.0
           y: -94.25
+        plate: 4
+        printed_pieces: &id007
+        - index: 1
+          name: Fixed base
+          plate: 1
+          role: base
+          slot: 2
+        - index: 2
+          name: Sliding jaw
+          plate: 1
+          role: slider
+          slot: 2
+        - index: 3
+          name: Retaining cover
+          plate: 1
+          role: cover
+          slot: 1
+        - index: 4
+          name: Knurled thumbwheel
+          plate: 1
+          role: wheel
+          slot: 3
+        - index: 5
+          name: Thumbwheel cap
+          plate: 1
+          role: cap
+          slot: 3
         retainer_flats: 5.75
         return_length: 6.5
         return_width: 15
@@ -903,10 +1081,10 @@ oomlout_ai_roboclick_1:
         run_solidcraft: false
         screw_length: 16
         screw_seat: 12
-        screw_x: &id004
+        screw_x: &id008
         - -17.6
         - 17.6
-        screw_z: &id005
+        screw_z: &id009
         - -7.2
         shoulder_depth: 0.8
         shoulder_diameter: 12
@@ -919,6 +1097,7 @@ oomlout_ai_roboclick_1:
         taxonomy_5: 3_width
         taxonomy_6: 3_height
         taxonomy_7: 15_depth
+        units: mm except width and height in 15 mm grid pitches
         wheel_depth: 13
         wheel_head: 4.4
         wheel_nut_seat: 7.5
@@ -928,7 +1107,10 @@ oomlout_ai_roboclick_1:
         wheel_standoff: 1.4
         width: 3
       oobb_type: clamp
-      pieces: *id003
+      operations: *id005
+      pieces: *id006
+      plate: 4
+      printed_pieces: *id007
       retainer_flats: 5.75
       return_length: 6.5
       return_width: 15
@@ -936,8 +1118,8 @@ oomlout_ai_roboclick_1:
       run_solidcraft: false
       screw_length: 16
       screw_seat: 12
-      screw_x: *id004
-      screw_z: *id005
+      screw_x: *id008
+      screw_z: *id009
       shoulder_depth: 0.8
       shoulder_diameter: 12
       slider_corner: 3
@@ -957,6 +1139,7 @@ oomlout_ai_roboclick_1:
       taxonomy_7: 15_depth
       taxonomy_8: ''
       taxonomy_9: ''
+      units: mm except width and height in 15 mm grid pitches
       url_chat: ''
       wheel_depth: 13
       wheel_head: 4.4
@@ -974,8 +1157,10 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.pdf
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_holder_clamp_3_width_3_height_15_depth
-overwrite: true
-pieces: *id006
+operations: *id010
+pieces: *id011
+plate: 4
+printed_pieces: *id012
 project_name: C:\gh\oomlout_oobb_holder_clamp_version_5
 retainer_flats: 5.75
 return_length: 6.5
@@ -984,8 +1169,8 @@ run_scad: true
 run_solidcraft: false
 screw_length: 16
 screw_seat: 12
-screw_x: *id007
-screw_z: *id008
+screw_x: *id013
+screw_z: *id014
 shoulder_depth: 0.8
 shoulder_diameter: 12
 slider_corner: 3
@@ -4553,7 +4738,7 @@ thing:
   - - depth: 10
       h: 10
       inclusion: laser
-      pos: &id009
+      pos: &id015
       - -20.0
       - -94.25
       - 0.0
@@ -4564,7 +4749,7 @@ thing:
     - depth: 10
       h: 10
       inclusion: 3dpr
-      pos: *id009
+      pos: *id015
       r: 16
       radius: 16
       shape: cylinder
@@ -4572,14 +4757,14 @@ thing:
     - depth: 10
       h: 10
       inclusion: 'true'
-      pos: *id009
+      pos: *id015
       r: 16
       shape: cylinder
       type: positive
   - - depth: 2.2
       h: 2.2
       inclusion: laser
-      pos: &id010
+      pos: &id016
       - -20.0
       - -94.25
       - 10.0
@@ -4590,7 +4775,7 @@ thing:
     - depth: 2.2
       h: 2.2
       inclusion: 3dpr
-      pos: *id010
+      pos: *id016
       r: 7.0
       radius: 7.0
       shape: cylinder
@@ -4598,14 +4783,14 @@ thing:
     - depth: 2.2
       h: 2.2
       inclusion: 'true'
-      pos: *id010
+      pos: *id016
       r: 7.0
       shape: cylinder
       type: positive
   - - depth: 0.8
       h: 0.8
       inclusion: laser
-      pos: &id011
+      pos: &id017
       - -20.0
       - -94.25
       - 12.2
@@ -4616,7 +4801,7 @@ thing:
     - depth: 0.8
       h: 0.8
       inclusion: 3dpr
-      pos: *id011
+      pos: *id017
       r: 6.0
       radius: 6.0
       shape: cylinder
@@ -4624,7 +4809,7 @@ thing:
     - depth: 0.8
       h: 0.8
       inclusion: 'true'
-      pos: *id011
+      pos: *id017
       r: 6.0
       shape: cylinder
       type: positive
@@ -9423,6 +9608,18 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock:
+      allowance: Finished length excludes kerf. Saw on the waste side.
+      datum: Underside of hex head
+      diameter_mm: 6
+      drilling: No drilling.
+      length_field: guide_length
+      material: Steel
+      operation: Cut off the threaded end. Deburr and break the edge.
+      piece_id: G1
+      quantity: 2
+      source: guides
+      stock_length_mm: 100
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -9432,7 +9629,9 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
-    filter: 3_width_3
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
+    filter: ''
     fit: 0.25
     guide_length: 58
     guide_recipe:
@@ -9490,8 +9689,8 @@ thing:
           - 15
           - 0
         title: Fit the side nuts
-      - action: Push both smooth shanks through the slider from the front. Seat the
-          hex heads in the recesses.
+      - action: Use the two G1 guides. Push both smooth shanks through the slider
+          from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -9546,7 +9745,7 @@ thing:
           - 0
         title: Slide on the retainer
       - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-          For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex
+          For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex
           head.
         add:
         - jam
@@ -9610,6 +9809,8 @@ thing:
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    make_movie: false
+    material: PLA
     modes:
     - 3dpr
     - 'true'
@@ -9619,11 +9820,41 @@ thing:
     nut_wall: 3
     oomp_mode: project
     oomp_run: true
+    operations:
+    - cut
+    - assemble
     overwrite: true
+    plate: 4
     pos:
     - 0
     - -5.0
     - 0
+    printed_pieces:
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -9653,6 +9884,7 @@ thing:
     taxonomy_7: 15_depth
     typ: all
     type: negative
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -10016,6 +10248,18 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock:
+      allowance: Finished length excludes kerf. Saw on the waste side.
+      datum: Underside of hex head
+      diameter_mm: 6
+      drilling: No drilling.
+      length_field: guide_length
+      material: Steel
+      operation: Cut off the threaded end. Deburr and break the edge.
+      piece_id: G1
+      quantity: 2
+      source: guides
+      stock_length_mm: 100
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -10025,7 +10269,9 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
-    filter: 3_width_3
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
+    filter: ''
     fit: 0.25
     guide_length: 58
     guide_recipe:
@@ -10083,8 +10329,8 @@ thing:
           - 15
           - 0
         title: Fit the side nuts
-      - action: Push both smooth shanks through the slider from the front. Seat the
-          hex heads in the recesses.
+      - action: Use the two G1 guides. Push both smooth shanks through the slider
+          from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -10139,7 +10385,7 @@ thing:
           - 0
         title: Slide on the retainer
       - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-          For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex
+          For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex
           head.
         add:
         - jam
@@ -10203,6 +10449,8 @@ thing:
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    make_movie: false
+    material: PLA
     modes:
     - 3dpr
     - 'true'
@@ -10212,11 +10460,41 @@ thing:
     nut_wall: 3
     oomp_mode: project
     oomp_run: true
+    operations:
+    - cut
+    - assemble
     overwrite: true
+    plate: 4
     pos:
     - -15.0
     - -37.25
     - 26.45
+    printed_pieces:
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -10246,6 +10524,7 @@ thing:
     taxonomy_7: 15_depth
     typ: all
     type: negative
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -10293,6 +10572,18 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock:
+      allowance: Finished length excludes kerf. Saw on the waste side.
+      datum: Underside of hex head
+      diameter_mm: 6
+      drilling: No drilling.
+      length_field: guide_length
+      material: Steel
+      operation: Cut off the threaded end. Deburr and break the edge.
+      piece_id: G1
+      quantity: 2
+      source: guides
+      stock_length_mm: 100
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -10302,7 +10593,9 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
-    filter: 3_width_3
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
+    filter: ''
     fit: 0.25
     guide_length: 58
     guide_recipe:
@@ -10360,8 +10653,8 @@ thing:
           - 15
           - 0
         title: Fit the side nuts
-      - action: Push both smooth shanks through the slider from the front. Seat the
-          hex heads in the recesses.
+      - action: Use the two G1 guides. Push both smooth shanks through the slider
+          from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -10416,7 +10709,7 @@ thing:
           - 0
         title: Slide on the retainer
       - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-          For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex
+          For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex
           head.
         add:
         - jam
@@ -10480,6 +10773,8 @@ thing:
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    make_movie: false
+    material: PLA
     modes:
     - 3dpr
     - 'true'
@@ -10489,11 +10784,41 @@ thing:
     nut_wall: 3
     oomp_mode: project
     oomp_run: true
+    operations:
+    - cut
+    - assemble
     overwrite: true
+    plate: 4
     pos:
     - 0.0
     - -37.25
     - 26.45
+    printed_pieces:
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -10523,6 +10848,7 @@ thing:
     taxonomy_7: 15_depth
     typ: all
     type: negative
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -10570,6 +10896,18 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock:
+      allowance: Finished length excludes kerf. Saw on the waste side.
+      datum: Underside of hex head
+      diameter_mm: 6
+      drilling: No drilling.
+      length_field: guide_length
+      material: Steel
+      operation: Cut off the threaded end. Deburr and break the edge.
+      piece_id: G1
+      quantity: 2
+      source: guides
+      stock_length_mm: 100
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -10579,7 +10917,9 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
-    filter: 3_width_3
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
+    filter: ''
     fit: 0.25
     guide_length: 58
     guide_recipe:
@@ -10637,8 +10977,8 @@ thing:
           - 15
           - 0
         title: Fit the side nuts
-      - action: Push both smooth shanks through the slider from the front. Seat the
-          hex heads in the recesses.
+      - action: Use the two G1 guides. Push both smooth shanks through the slider
+          from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -10693,7 +11033,7 @@ thing:
           - 0
         title: Slide on the retainer
       - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-          For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex
+          For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex
           head.
         add:
         - jam
@@ -10757,6 +11097,8 @@ thing:
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    make_movie: false
+    material: PLA
     modes:
     - 3dpr
     - 'true'
@@ -10766,11 +11108,41 @@ thing:
     nut_wall: 3
     oomp_mode: project
     oomp_run: true
+    operations:
+    - cut
+    - assemble
     overwrite: true
+    plate: 4
     pos:
     - 15.0
     - -37.25
     - 26.45
+    printed_pieces:
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -10800,6 +11172,7 @@ thing:
     taxonomy_7: 15_depth
     typ: all
     type: negative
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -12144,12 +12517,12 @@ thing:
   - oobb_hole_shape_negative_type_m6_radius_name_21.5_depth_0_-10.75_11_pos_-90_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_21.5_depth_14.2_-10.75_11_pos_-90_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_0_-7.75_11_pos_0_90_90_rot_true_overhang
-  - "oobb_cube_center_shape_negative_type_15_depth_0_-5.0_0_pos_true_overwrite_3_width_3_filter_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_0.25_fit_58_guide_length_{'description':'3\xD7\
+  - "oobb_cube_center_shape_negative_type_15_depth_0_-5.0_0_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_{'allowance':'finishedlengthexcludeskerf.sawonthewasteside.'_'datum':'undersideofhexhead'_'diameter_mm':6_'drilling':'nodrilling.'_'length_field':'guide_length'_'material':'steel'_'operation':'cutoffthethreadedend.deburrandbreaktheedge.'_'piece_id':'g1'_'quantity':2_'source':'guides'_'stock_length_mm':100}_cut_stock_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_originaloobbslidingclamp_migratedfromthefourpublishedplaterecipes.dryfit_fastenerlengthsandsmoothshankstockneedphysicalverification._evidence_0.25_fit_58_guide_length_{'description':'3\xD7\
     3adjustableclamp'_'explosion_factor':1.35_'hardware':{'drive':'m6\xD775hexsetscrew'_'hardware_set_screw_m6_75_mm_length'_1_'guides':'m6\xD7\
     100hexbolt'_'hardware_bolt_m6_100_mm_length'_2_'long':'m3\xD716countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length'_2_'m3':'m3hexnut'_'hardware_nut_m3'_4_'m6':'m6hexnut'_'hardware_nut_m6'_6_'short':'m3\xD7\
-    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
-    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.2to24.2mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
-    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_1.5_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_5.5_11_size"
+    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'usethetwog1guides.pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
+    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.3to24.3mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
+    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_pla_material_1.5_moving_rows_5.5_nut_length_3_nut_wall_'cut'_'assemble'_operations_4_plate_{'index':1_'name':'fixedbase'_'plate':1_'role':'base'_'slot':2}_{'index':2_'name':'slidingjaw'_'plate':1_'role':'slider'_'slot':2}_{'index':3_'name':'retainingcover'_'plate':1_'role':'cover'_'slot':1}_{'index':4_'name':'knurledthumbwheel'_'plate':1_'role':'wheel'_'slot':3}_{'index':5_'name':'thumbwheelcap'_'plate':1_'role':'cap'_'slot':3}_printed_pieces_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_mmexceptwidthandheightin15mmgridpitches_units_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_5.5_11_size"
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_-15_3.75_20.5_pos_0_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_0_3.75_20.5_pos_0_0_0_rot
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_15_3.75_20.5_pos_0_0_0_rot
@@ -12238,28 +12611,28 @@ thing:
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_17.6_-25.25_3.8_pos_90_0_0_rot_side_clearance_5.899999999999999_clearance_side_length_0.0019264805429419773_clearance_tightness_laser_mode_true_overhang
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_-15.0_-33.25_20.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_-15.0_-33.25_26.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - "oobb_cube_center_shape_negative_type_15_depth_-15.0_-37.25_26.45_pos_true_overwrite_3_width_3_filter_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_0.25_fit_58_guide_length_{'description':'3\xD7\
+  - "oobb_cube_center_shape_negative_type_15_depth_-15.0_-37.25_26.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_{'allowance':'finishedlengthexcludeskerf.sawonthewasteside.'_'datum':'undersideofhexhead'_'diameter_mm':6_'drilling':'nodrilling.'_'length_field':'guide_length'_'material':'steel'_'operation':'cutoffthethreadedend.deburrandbreaktheedge.'_'piece_id':'g1'_'quantity':2_'source':'guides'_'stock_length_mm':100}_cut_stock_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_originaloobbslidingclamp_migratedfromthefourpublishedplaterecipes.dryfit_fastenerlengthsandsmoothshankstockneedphysicalverification._evidence_0.25_fit_58_guide_length_{'description':'3\xD7\
     3adjustableclamp'_'explosion_factor':1.35_'hardware':{'drive':'m6\xD775hexsetscrew'_'hardware_set_screw_m6_75_mm_length'_1_'guides':'m6\xD7\
     100hexbolt'_'hardware_bolt_m6_100_mm_length'_2_'long':'m3\xD716countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length'_2_'m3':'m3hexnut'_'hardware_nut_m3'_4_'m6':'m6hexnut'_'hardware_nut_m6'_6_'short':'m3\xD7\
-    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
-    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.2to24.2mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
-    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_1.5_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
+    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'usethetwog1guides.pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
+    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.3to24.3mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
+    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_pla_material_1.5_moving_rows_5.5_nut_length_3_nut_wall_'cut'_'assemble'_operations_4_plate_{'index':1_'name':'fixedbase'_'plate':1_'role':'base'_'slot':2}_{'index':2_'name':'slidingjaw'_'plate':1_'role':'slider'_'slot':2}_{'index':3_'name':'retainingcover'_'plate':1_'role':'cover'_'slot':1}_{'index':4_'name':'knurledthumbwheel'_'plate':1_'role':'wheel'_'slot':3}_{'index':5_'name':'thumbwheelcap'_'plate':1_'role':'cap'_'slot':3}_printed_pieces_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_mmexceptwidthandheightin15mmgridpitches_units_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_0.0_-33.25_20.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_0.0_-33.25_26.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - "oobb_cube_center_shape_negative_type_15_depth_0.0_-37.25_26.45_pos_true_overwrite_3_width_3_filter_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_0.25_fit_58_guide_length_{'description':'3\xD7\
+  - "oobb_cube_center_shape_negative_type_15_depth_0.0_-37.25_26.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_{'allowance':'finishedlengthexcludeskerf.sawonthewasteside.'_'datum':'undersideofhexhead'_'diameter_mm':6_'drilling':'nodrilling.'_'length_field':'guide_length'_'material':'steel'_'operation':'cutoffthethreadedend.deburrandbreaktheedge.'_'piece_id':'g1'_'quantity':2_'source':'guides'_'stock_length_mm':100}_cut_stock_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_originaloobbslidingclamp_migratedfromthefourpublishedplaterecipes.dryfit_fastenerlengthsandsmoothshankstockneedphysicalverification._evidence_0.25_fit_58_guide_length_{'description':'3\xD7\
     3adjustableclamp'_'explosion_factor':1.35_'hardware':{'drive':'m6\xD775hexsetscrew'_'hardware_set_screw_m6_75_mm_length'_1_'guides':'m6\xD7\
     100hexbolt'_'hardware_bolt_m6_100_mm_length'_2_'long':'m3\xD716countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length'_2_'m3':'m3hexnut'_'hardware_nut_m3'_4_'m6':'m6hexnut'_'hardware_nut_m6'_6_'short':'m3\xD7\
-    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
-    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.2to24.2mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
-    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_1.5_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
+    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'usethetwog1guides.pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
+    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.3to24.3mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
+    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_pla_material_1.5_moving_rows_5.5_nut_length_3_nut_wall_'cut'_'assemble'_operations_4_plate_{'index':1_'name':'fixedbase'_'plate':1_'role':'base'_'slot':2}_{'index':2_'name':'slidingjaw'_'plate':1_'role':'slider'_'slot':2}_{'index':3_'name':'retainingcover'_'plate':1_'role':'cover'_'slot':1}_{'index':4_'name':'knurledthumbwheel'_'plate':1_'role':'wheel'_'slot':3}_{'index':5_'name':'thumbwheelcap'_'plate':1_'role':'cap'_'slot':3}_printed_pieces_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_mmexceptwidthandheightin15mmgridpitches_units_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
   - oobb_hole_shape_negative_type_m6_radius_name_17.5_depth_15.0_-33.25_20.5_pos_0_0_0_rot
   - oobb_nut_shape_negative_type_m6_radius_name_5.5_depth_15.0_-33.25_26.5_pos_0_0_-90_rot_side_clearance_8_clearance_side_length_true_overhang
-  - "oobb_cube_center_shape_negative_type_15_depth_15.0_-37.25_26.45_pos_true_overwrite_3_width_3_filter_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_0.25_fit_58_guide_length_{'description':'3\xD7\
+  - "oobb_cube_center_shape_negative_type_15_depth_15.0_-37.25_26.45_pos_false_make_movie_all_typ_false_navigation_'3dpr'_'true'_modes_all_save_type_true_overwrite_project_oomp_mode_true_oomp_run_5.2_access_depth_7_access_radius_11_axis_14.25_blind_floor_3_boss_depth_14_boss_diameter_true_compact_7_corner_3_cover_22_cover_height_44_cover_width_{'allowance':'finishedlengthexcludeskerf.sawonthewasteside.'_'datum':'undersideofhexhead'_'diameter_mm':6_'drilling':'nodrilling.'_'length_field':'guide_length'_'material':'steel'_'operation':'cutoffthethreadedend.deburrandbreaktheedge.'_'piece_id':'g1'_'quantity':2_'source':'guides'_'stock_length_mm':100}_cut_stock_22_deck_clearthecompactr7returnsby0.2mmforaone-rowworkpiece._development_note_true_document_oobb_development_75_drive_length_7_drive_radius_12.6_drive_seat_1.5_edge_0.2_end_clearance_originaloobbslidingclamp_migratedfromthefourpublishedplaterecipes.dryfit_fastenerlengthsandsmoothshankstockneedphysicalverification._evidence_0.25_fit_58_guide_length_{'description':'3\xD7\
     3adjustableclamp'_'explosion_factor':1.35_'hardware':{'drive':'m6\xD775hexsetscrew'_'hardware_set_screw_m6_75_mm_length'_1_'guides':'m6\xD7\
     100hexbolt'_'hardware_bolt_m6_100_mm_length'_2_'long':'m3\xD716countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length'_2_'m3':'m3hexnut'_'hardware_nut_m3'_4_'m6':'m6hexnut'_'hardware_nut_m6'_6_'short':'m3\xD7\
-    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
-    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.2to24.2mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
-    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_1.5_moving_rows_5.5_nut_length_3_nut_wall_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
+    12countersunkhexscrew'_'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length'_2}_'holder':'https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5'_'inspiration':'https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/'_'maker':'https://gubglobal.com/'_'parking_x':60_'project':'https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5'_'steps':{'action':'slide3m6nutsthroughthefrontslotsoftheraisedjaw.centreeachnutunderitstophole.'_'add':'slider'_'lip'_'offsets':{'lip':0_-14_0}_'title':'loadtheraisedjaw'}_{'action':'slideonem3nutinfromeachend.keeptheflatsagainsttheroofandflooroftheslots.'_'add':'side'_'offsets':{'side':'out'_15_0}_'title':'fitthesidenuts'}_{'action':'usethetwog1guides.pushbothsmoothshanksthroughthesliderfromthefront.seatthehexheadsintherecesses.'_'add':'guides'_'offsets':{'guides':0_-21_0}_'title':'inserttheguides'}_{'action':'placetwom3nutsinthebackofthewheel_besidetheroundstandoff.feedthem6setscrewthroughfromtheoppositefaceandseatitshexhead.'_'add':'wheel'_'wheel_nuts'_'drive'_'eye':0.19_-0.69_1.25_'offsets':{'drive':0_-25_0_'wheel_nuts':0_26_0}_'title':'loadthewheel'}_{'action':'aligntheknurlsandcountersinks.fitbothm3\xD7\
+    12mmscrewsthroughthecapintothewheelnuts.'_'add':'cap'_'short'_'offsets':{'cap':0_-9_0_'short':0_-23_0}_'title':'securethecap'}_{'action':'slidetheblackretainerovertheshaftwiththecountersinksfacingthewheel.pointitsslopingedgetowardsthelip.'_'add':'cover'_'offsets':{'cover':0_28_0}_'title':'slideontheretainer'}_{'action':'threadontwom6nuts.lockthemtogetherwithtwothinspanners.for5mmnuts_setthepair14.3to24.3mmfromtheundersideofthehexhead.'_'add':'jam'_'eye':0.64_0.95_0.8_'offsets':{'jam':0_17_0}_'title':'lockthenuts'}_{'action':'passtheshaftthroughthesliderandnestthenutpairintheroundpocket.matchtheslopingfacesandsecuretheretainerwithtwom3\xD7\
+    16mmscrews.'_'add':'long'_'offsets':{'drive_group':0_-19_0_'long':0_-39_0}_'title':'traptheguides'}_{'action':'inserttheremainingm6nutfrombelowintothecentralpocketatthefrontofthefixedplate.holditinplacewhileyouturntheplateover.'_'add':'base'_'fixed'_'eye':0.43_-1_-0.91_'offsets':{'base_group':0_28_0_'fixed':0_0_-28}_'title':'loadthefixedplate'}_{'action':'startbothguidestogether.turnthewheeltoengagethecentrescrew.checkthatthejawsstayparallelandthewheelturnsfreely.'_'add':_'offsets':{'base_group':0_12_0}_'title':'engagethescrew'}}_guide_recipe_4.3_guide_seat_14.2_guide_x_1.5_height_7_inside_radius_5_jam_nut_thickness_15_lip_pla_material_1.5_moving_rows_5.5_nut_length_3_nut_wall_'cut'_'assemble'_operations_4_plate_{'index':1_'name':'fixedbase'_'plate':1_'role':'base'_'slot':2}_{'index':2_'name':'slidingjaw'_'plate':1_'role':'slider'_'slot':2}_{'index':3_'name':'retainingcover'_'plate':1_'role':'cover'_'slot':1}_{'index':4_'name':'knurledthumbwheel'_'plate':1_'role':'wheel'_'slot':3}_{'index':5_'name':'thumbwheelcap'_'plate':1_'role':'cap'_'slot':3}_printed_pieces_5.75_retainer_flats_6.5_return_length_15_return_width_16_screw_length_12_screw_seat_-17.6_17.6_screw_x_-7.2_screw_z_0.8_shoulder_depth_12_shoulder_diameter_3_slider_corner_4.5_slot_offset_oobb_taxonomy_1_part_taxonomy_2_holder_taxonomy_3_clamp_taxonomy_4_3_width_taxonomy_5_3_height_taxonomy_6_15_depth_taxonomy_7_mmexceptwidthandheightin15mmgridpitches_units_13_wheel_depth_4.4_wheel_head_7.5_wheel_nut_seat_16_wheel_radius_12_wheel_screw_length_10.5_wheel_screw_x_1.4_wheel_standoff_3_width_bottom_zz_10.4_8.4_5.6_size"
   - oobb_rounded_rectangle_rounded_shape_positive_type_0_-70.25_-7.75_pos_44_width_mm_21.5_length_25_thickness_0_top_edge_3_corner_-90_0_0_rot_44_21.5_25_size_3_radius_1.5_radius_rounded_0_radius_top_1.5_radius_bottom
   - 'raw_scad_shape_negative_type_0_-48.25_0_pos_//extrudeacutintheyzplanealongthewidthofthejaw.
 
@@ -12372,6 +12745,18 @@ thing:
   cover: 3
   cover_height: 22
   cover_width: 44
+  cut_stock: &id018
+    allowance: Finished length excludes kerf. Saw on the waste side.
+    datum: Underside of hex head
+    diameter_mm: 6
+    drilling: No drilling.
+    length_field: guide_length
+    material: Steel
+    operation: Cut off the threaded end. Deburr and break the edge.
+    piece_id: G1
+    quantity: 2
+    source: guides
+    stock_length_mm: 100
   deck: 22
   depth: 15
   description: default clamp 3x3x0
@@ -12385,10 +12770,12 @@ thing:
   drive_seat: 12.6
   edge: 1.5
   end_clearance: 0.2
-  filter: 3_width_3
+  evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+    Dry fit, fastener lengths and smooth shank stock need physical verification.
+  filter: ''
   fit: 0.25
   guide_length: 58
-  guide_recipe: &id012
+  guide_recipe: &id019
     description: "3 \xD7 3 adjustable clamp"
     explosion_factor: 1.35
     hardware:
@@ -12443,8 +12830,8 @@ thing:
         - 15
         - 0
       title: Fit the side nuts
-    - action: Push both smooth shanks through the slider from the front. Seat the
-        hex heads in the recesses.
+    - action: Use the two G1 guides. Push both smooth shanks through the slider from
+        the front. Seat the hex heads in the recesses.
       add:
       - guides
       offsets:
@@ -12499,7 +12886,7 @@ thing:
         - 0
       title: Slide on the retainer
     - action: Thread on two M6 nuts. Lock them together with two thin spanners. For
-        5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex head.
+        5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.
       add:
       - jam
       eye:
@@ -12577,6 +12964,18 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock:
+      allowance: Finished length excludes kerf. Saw on the waste side.
+      datum: Underside of hex head
+      diameter_mm: 6
+      drilling: No drilling.
+      length_field: guide_length
+      material: Steel
+      operation: Cut off the threaded end. Deburr and break the edge.
+      piece_id: G1
+      quantity: 2
+      source: guides
+      stock_length_mm: 100
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -12586,7 +12985,9 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
-    filter: 3_width_3
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
+    filter: ''
     fit: 0.25
     guide_length: 58
     guide_recipe:
@@ -12644,8 +13045,8 @@ thing:
           - 15
           - 0
         title: Fit the side nuts
-      - action: Push both smooth shanks through the slider from the front. Seat the
-          hex heads in the recesses.
+      - action: Use the two G1 guides. Push both smooth shanks through the slider
+          from the front. Seat the hex heads in the recesses.
         add:
         - guides
         offsets:
@@ -12700,7 +13101,7 @@ thing:
           - 0
         title: Slide on the retainer
       - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-          For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the hex
+          For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex
           head.
         add:
         - jam
@@ -12764,6 +13165,8 @@ thing:
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    make_movie: false
+    material: PLA
     modes:
     - 3dpr
     - 'true'
@@ -12773,35 +13176,75 @@ thing:
     nut_wall: 3
     oomp_mode: project
     oomp_run: true
+    operations:
+    - cut
+    - assemble
     overwrite: true
     pieces:
     - height: 1.5
+      index: 1
       label: Fixed base
+      quantity: 1
       role: base
       slot: 2
       y: 0
     - height: 1.5
+      index: 2
       label: Sliding jaw
+      quantity: 1
       role: slider
       slot: 2
       y: -29.5
     - height: 1.5333333333333334
+      index: 3
       label: Retaining cover
+      quantity: 1
       role: cover
       slot: 1
       y: -59.25
     - height: 2
+      index: 4
       label: Knurled thumbwheel
+      quantity: 1
       role: wheel
       slot: 3
       x: -20.0
       y: -94.25
     - height: 2
+      index: 5
       label: Thumbwheel cap
+      quantity: 1
       role: cap
       slot: 3
       x: 20.0
       y: -94.25
+    plate: 4
+    printed_pieces:
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -12825,6 +13268,7 @@ thing:
     taxonomy_6: 3_height
     taxonomy_7: 15_depth
     typ: all
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -12837,7 +13281,9 @@ thing:
   link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
   link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_clamp_3_width_3_height_15_depth
   lip: 15
+  make_movie: false
   manufacturer: ''
+  material: PLA
   md5: cde0e8beac303530b65709a05c69febb
   md5_10: cde0e8beac
   md5_10_upper: CDE0E8BEAC
@@ -12872,6 +13318,7 @@ thing:
     cover: 3
     cover_height: 22
     cover_width: 44
+    cut_stock: *id018
     deck: 22
     depth: 15
     development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -12881,47 +13328,90 @@ thing:
     drive_seat: 12.6
     edge: 1.5
     end_clearance: 0.2
+    evidence: Original OOBB sliding clamp, migrated from the four published plate
+      recipes. Dry fit, fastener lengths and smooth shank stock need physical verification.
     fit: 0.25
     guide_length: 58
-    guide_recipe: *id012
+    guide_recipe: *id019
     guide_seat: 4.3
     guide_x: 14.2
     height: 3
     inside_radius: 7
     jam_nut_thickness: 5
     lip: 15
+    material: PLA
     moving_rows: 1.5
     nut_length: 5.5
     nut_wall: 3
     oobb_type: clamp
-    pieces: &id017
+    operations: &id027
+    - cut
+    - assemble
+    pieces: &id028
     - height: 1.5
+      index: 1
       label: Fixed base
+      quantity: 1
       role: base
       slot: 2
       y: 0
     - height: 1.5
+      index: 2
       label: Sliding jaw
+      quantity: 1
       role: slider
       slot: 2
       y: -29.5
     - height: 1.5333333333333334
+      index: 3
       label: Retaining cover
+      quantity: 1
       role: cover
       slot: 1
       y: -59.25
     - height: 2
+      index: 4
       label: Knurled thumbwheel
+      quantity: 1
       role: wheel
       slot: 3
       x: -20.0
       y: -94.25
     - height: 2
+      index: 5
       label: Thumbwheel cap
+      quantity: 1
       role: cap
       slot: 3
       x: 20.0
       y: -94.25
+    plate: 4
+    printed_pieces: &id029
+    - index: 1
+      name: Fixed base
+      plate: 1
+      role: base
+      slot: 2
+    - index: 2
+      name: Sliding jaw
+      plate: 1
+      role: slider
+      slot: 2
+    - index: 3
+      name: Retaining cover
+      plate: 1
+      role: cover
+      slot: 1
+    - index: 4
+      name: Knurled thumbwheel
+      plate: 1
+      role: wheel
+      slot: 3
+    - index: 5
+      name: Thumbwheel cap
+      plate: 1
+      role: cap
+      slot: 3
     retainer_flats: 5.75
     return_length: 6.5
     return_width: 15
@@ -12929,10 +13419,10 @@ thing:
     run_solidcraft: false
     screw_length: 16
     screw_seat: 12
-    screw_x: &id018
+    screw_x: &id030
     - -17.6
     - 17.6
-    screw_z: &id019
+    screw_z: &id031
     - -7.2
     shoulder_depth: 0.8
     shoulder_diameter: 12
@@ -12945,6 +13435,7 @@ thing:
     taxonomy_5: 3_width
     taxonomy_6: 3_height
     taxonomy_7: 15_depth
+    units: mm except width and height in 15 mm grid pitches
     wheel_depth: 13
     wheel_head: 4.4
     wheel_nut_seat: 7.5
@@ -12973,6 +13464,18 @@ thing:
         cover: 3
         cover_height: 22
         cover_width: 44
+        cut_stock: &id020
+          allowance: Finished length excludes kerf. Saw on the waste side.
+          datum: Underside of hex head
+          diameter_mm: 6
+          drilling: No drilling.
+          length_field: guide_length
+          material: Steel
+          operation: Cut off the threaded end. Deburr and break the edge.
+          piece_id: G1
+          quantity: 2
+          source: guides
+          stock_length_mm: 100
         deck: 22
         depth: 15
         development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -12983,9 +13486,12 @@ thing:
         drive_seat: 12.6
         edge: 1.5
         end_clearance: 0.2
+        evidence: Original OOBB sliding clamp, migrated from the four published plate
+          recipes. Dry fit, fastener lengths and smooth shank stock need physical
+          verification.
         fit: 0.25
         guide_length: 58
-        guide_recipe: &id013
+        guide_recipe: &id021
           description: "3 \xD7 3 adjustable clamp"
           explosion_factor: 1.35
           hardware:
@@ -13040,8 +13546,8 @@ thing:
               - 15
               - 0
             title: Fit the side nuts
-          - action: Push both smooth shanks through the slider from the front. Seat
-              the hex heads in the recesses.
+          - action: Use the two G1 guides. Push both smooth shanks through the slider
+              from the front. Seat the hex heads in the recesses.
             add:
             - guides
             offsets:
@@ -13097,7 +13603,7 @@ thing:
               - 0
             title: Slide on the retainer
           - action: Thread on two M6 nuts. Lock them together with two thin spanners.
-              For 5 mm nuts, set the pair 14.2 to 24.2 mm from the underside of the
+              For 5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the
               hex head.
             add:
             - jam
@@ -13161,6 +13667,7 @@ thing:
         inside_radius: 7
         jam_nut_thickness: 5
         lip: 15
+        material: PLA
         moving_rows: 1.5
         name: oobb_part_holder_clamp_3_width_3_height_15_depth
         name_proper: Oobb Part Holder Clamp 3 Width 3 Height 15 Depth
@@ -13180,6 +13687,7 @@ thing:
           cover: 3
           cover_height: 22
           cover_width: 44
+          cut_stock: *id020
           deck: 22
           depth: 15
           development_note: Clear the compact R7 returns by 0.2 mm for a one-row workpiece.
@@ -13189,47 +13697,91 @@ thing:
           drive_seat: 12.6
           edge: 1.5
           end_clearance: 0.2
+          evidence: Original OOBB sliding clamp, migrated from the four published
+            plate recipes. Dry fit, fastener lengths and smooth shank stock need physical
+            verification.
           fit: 0.25
           guide_length: 58
-          guide_recipe: *id013
+          guide_recipe: *id021
           guide_seat: 4.3
           guide_x: 14.2
           height: 3
           inside_radius: 7
           jam_nut_thickness: 5
           lip: 15
+          material: PLA
           moving_rows: 1.5
           nut_length: 5.5
           nut_wall: 3
           oobb_type: clamp
-          pieces: &id014
+          operations: &id022
+          - cut
+          - assemble
+          pieces: &id023
           - height: 1.5
+            index: 1
             label: Fixed base
+            quantity: 1
             role: base
             slot: 2
             y: 0
           - height: 1.5
+            index: 2
             label: Sliding jaw
+            quantity: 1
             role: slider
             slot: 2
             y: -29.5
           - height: 1.5333333333333334
+            index: 3
             label: Retaining cover
+            quantity: 1
             role: cover
             slot: 1
             y: -59.25
           - height: 2
+            index: 4
             label: Knurled thumbwheel
+            quantity: 1
             role: wheel
             slot: 3
             x: -20.0
             y: -94.25
           - height: 2
+            index: 5
             label: Thumbwheel cap
+            quantity: 1
             role: cap
             slot: 3
             x: 20.0
             y: -94.25
+          plate: 4
+          printed_pieces: &id024
+          - index: 1
+            name: Fixed base
+            plate: 1
+            role: base
+            slot: 2
+          - index: 2
+            name: Sliding jaw
+            plate: 1
+            role: slider
+            slot: 2
+          - index: 3
+            name: Retaining cover
+            plate: 1
+            role: cover
+            slot: 1
+          - index: 4
+            name: Knurled thumbwheel
+            plate: 1
+            role: wheel
+            slot: 3
+          - index: 5
+            name: Thumbwheel cap
+            plate: 1
+            role: cap
+            slot: 3
           retainer_flats: 5.75
           return_length: 6.5
           return_width: 15
@@ -13237,10 +13789,10 @@ thing:
           run_solidcraft: false
           screw_length: 16
           screw_seat: 12
-          screw_x: &id015
+          screw_x: &id025
           - -17.6
           - 17.6
-          screw_z: &id016
+          screw_z: &id026
           - -7.2
           shoulder_depth: 0.8
           shoulder_diameter: 12
@@ -13253,6 +13805,7 @@ thing:
           taxonomy_5: 3_width
           taxonomy_6: 3_height
           taxonomy_7: 15_depth
+          units: mm except width and height in 15 mm grid pitches
           wheel_depth: 13
           wheel_head: 4.4
           wheel_nut_seat: 7.5
@@ -13262,7 +13815,10 @@ thing:
           wheel_standoff: 1.4
           width: 3
         oobb_type: clamp
-        pieces: *id014
+        operations: *id022
+        pieces: *id023
+        plate: 4
+        printed_pieces: *id024
         retainer_flats: 5.75
         return_length: 6.5
         return_width: 15
@@ -13270,8 +13826,8 @@ thing:
         run_solidcraft: false
         screw_length: 16
         screw_seat: 12
-        screw_x: *id015
-        screw_z: *id016
+        screw_x: *id025
+        screw_z: *id026
         shoulder_depth: 0.8
         shoulder_diameter: 12
         slider_corner: 3
@@ -13291,6 +13847,7 @@ thing:
         taxonomy_7: 15_depth
         taxonomy_8: ''
         taxonomy_9: ''
+        units: mm except width and height in 15 mm grid pitches
         url_chat: ''
         wheel_depth: 13
         wheel_head: 4.4
@@ -13308,9 +13865,11 @@ thing:
     file_test: label_oomp.pdf
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_holder_clamp_3_width_3_height_15_depth
-  overwrite: true
+  operations: *id027
   part_number: ''
-  pieces: *id017
+  pieces: *id028
+  plate: 4
+  printed_pieces: *id029
   retainer_flats: 5.75
   return_length: 6.5
   return_width: 15
@@ -13318,8 +13877,8 @@ thing:
   run_solidcraft: false
   screw_length: 16
   screw_seat: 12
-  screw_x: *id018
-  screw_z: *id019
+  screw_x: *id030
+  screw_z: *id031
   short_name: ''
   shoulder_depth: 0.8
   shoulder_diameter: 12
@@ -13440,6 +13999,7 @@ thing:
   taxonomy_8: ''
   taxonomy_9: ''
   type: part
+  units: mm except width and height in 15 mm grid pitches
   url_chat: ''
   wheel_depth: 13
   wheel_head: 4.4
@@ -13450,6 +14010,7 @@ thing:
   wheel_standoff: 1.4
   width: 3
   width_mm: 44
+units: mm except width and height in 15 mm grid pitches
 url_chat: ''
 wheel_depth: 13
 wheel_head: 4.4

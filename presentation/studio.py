@@ -72,6 +72,8 @@ finish("ceramic","F4F3EF",.18,.08)
 finish("gold","DAB57B",.2,.95)
 finish("lens","131623",.13,.42)
 finish("warm","F6F4EF",.65)
+finish("oak","D7A26A",.57)
+finish("tube","778591",.27,.72)
 assets={}
 for key, color in job["assets"].items():
     bpy.ops.wm.stl_import(filepath=str(root/(key+".stl")))
@@ -79,6 +81,10 @@ for key, color in job["assets"].items():
     obj.name=key
     obj.scale=(.001,)*3
     obj.data.materials.append(mats[color])
+    if job.get("soft_edges"):
+        obj.data.set_sharp_from_angle(angle=math.radians(32))
+        for poly in obj.data.polygons:
+            poly.use_smooth=True
     assets[key]=obj
 
 def phone_face():
@@ -173,6 +179,9 @@ def render(name, offsets, eye, width, height, pad=1.06):
     scene.render.resolution_x=width
     scene.render.resolution_y=height
     scene.render.filepath=str(output/(name+".png"))
+    if name in job.get("save_views",[]):
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.wm.save_as_mainfile(filepath=str(output/(name+".blend")),compress=True)
     if hero:
         scene.render.filepath="//"+name+".png"
         bpy.context.preferences.filepaths.save_version = 0

@@ -1,6 +1,6 @@
 # Webserver
 
-Flask app for browsing generated parts from `parts/` and recording new manual entries into `working_manual.yaml`.
+Flask app for browsing generated parts from `parts/` and creating [part definitions](../config/part_details/README.md).
 
 ## Run
 
@@ -33,7 +33,7 @@ Create the name-to-IP record in the DNS service used by the visiting devices. In
 - `Reload Fast` promotes itself to a full rebuild if `config_ui.yaml` changes
 - `Reload All` rebuilds the cache from disk
 - `Run Generation` launches `action_make_all.py` in a separate visible Windows `cmd` window
-- `/add` records a new manual entry into `working_manual.yaml` at the repo root
+- `/add` creates `config/part_details/<oomp-id>/working.yaml`
 - preview image selection is driven by `config_ui.yaml`
 - image previews are served through a derived-image route when possible instead of always using full-size originals
 - clicking preview images opens an in-page popup viewer with previous and next controls
@@ -119,6 +119,6 @@ The default deployment uses a trusted local network. Set `PART_MANUAL_EDIT_ENABL
 - `config_form_base.yaml` is the default add-form config
 - `config_form.yaml` overrides it whenever that file exists
 - The default generic family exposes `taxonomy_1` through `taxonomy_15`
-- Add item saves each submission under `options` in the project-root `working_manual.yaml`. The population stage reads this list on every run alongside the built-in parts.
+- Add Item creates one definition under `config/part_details/`. The population stage also supports existing entries in the project-root `working_manual.yaml`.
 - Entries with explicit taxonomy use that path. The hole-cover form derives a part ID from the diameter, depth and top-hole diameter. Other entries without taxonomy use their position in the manual list.
 - Run generation, then reload Explore to see new parts. The × beside a selected taxonomy level returns to its parent and keeps the applied search and sort.

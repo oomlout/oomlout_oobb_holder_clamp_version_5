@@ -1,40 +1,288 @@
-id: oobb_part_holder_clamp_5_width_5_height_15_depth
-plate: 1
-width: 5
+oobb_type: clamp
+guide_recipe:
+  steps:
+  - title: Load the raised jaw
+    action: Slide 5 M6 nuts through the front slots of the raised jaw. Centre each
+      nut under its top hole.
+    add:
+    - slider
+    - lip
+    offsets:
+      lip:
+      - 0
+      - -14
+      - 0
+  - title: Fit the side nuts
+    action: Slide one M3 nut in from each end. Keep the flats against the roof and
+      floor of the slots.
+    add:
+    - side
+    offsets:
+      side:
+      - out
+      - 15
+      - 0
+  - title: Insert the guides
+    action: Use the two G1 guides. Push both smooth shanks through the slider from
+      the front. Seat the hex heads in the recesses.
+    add:
+    - guides
+    offsets:
+      guides:
+      - 0
+      - -21
+      - 0
+  - title: Load the wheel
+    action: Place two M3 nuts in the back of the wheel, beside the round standoff.
+      Feed the M6 set screw through from the opposite face and seat its hex head.
+    add:
+    - wheel
+    - wheel_nuts
+    - drive
+    offsets:
+      wheel_nuts:
+      - 0
+      - 26
+      - 0
+      drive:
+      - 0
+      - -25
+      - 0
+    eye:
+    - 0.19
+    - -0.69
+    - 1.25
+  - title: Secure the cap
+    action: Align the knurls and countersinks. Fit both M3 × 12 mm screws through
+      the cap into the wheel nuts.
+    add:
+    - cap
+    - short
+    offsets:
+      cap:
+      - 0
+      - -9
+      - 0
+      short:
+      - 0
+      - -23
+      - 0
+  - title: Slide on the retainer
+    action: Slide the black retainer over the shaft with the countersinks facing the
+      wheel. Point its sloping edge towards the lip.
+    add:
+    - cover
+    offsets:
+      cover:
+      - 0
+      - 28
+      - 0
+  - title: Lock the nuts
+    action: Thread on two M6 nuts. Lock them together with two thin spanners. For
+      5 mm nuts, set the pair 14.3 to 24.3 mm from the underside of the hex head.
+    add:
+    - jam
+    offsets:
+      jam:
+      - 0
+      - 17
+      - 0
+    eye:
+    - 0.64
+    - 0.95
+    - 0.8
+  - title: Trap the guides
+    action: Pass the shaft through the slider and nest the nut pair in the round pocket.
+      Match the sloping faces and secure the retainer with two M3 × 20 mm screws.
+    add:
+    - long
+    offsets:
+      long:
+      - 0
+      - -39
+      - 0
+      drive_group:
+      - 0
+      - -19
+      - 0
+  - title: Load the fixed plate
+    action: Insert the remaining M6 nut from below into the central pocket at the
+      front of the fixed plate. Hold it in place while you turn the plate over.
+    add:
+    - base
+    - fixed
+    offsets:
+      fixed:
+      - 0
+      - 0
+      - -28
+      base_group:
+      - 0
+      - 28
+      - 0
+    eye:
+    - 0.43
+    - -1
+    - -0.91
+  - title: Engage the screw
+    action: Start both guides together. Turn the wheel to engage the centre screw.
+      Check that the jaws stay parallel and the wheel turns freely.
+    add: []
+    offsets:
+      base_group:
+      - 0
+      - 12
+      - 0
+  explosion_factor: 1.35
+  parking_x: 90
+  description: 5 × 5 adjustable clamp
+  project: https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5
+  inspiration: https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/
+  maker: https://gubglobal.com/
+  holder: https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5
+  hardware:
+    m6:
+    - M6 hex nut
+    - hardware_nut_m6
+    - 8
+    m3:
+    - M3 hex nut
+    - hardware_nut_m3
+    - 4
+    guides:
+    - M6 × 100 hex bolt
+    - hardware_bolt_m6_100_mm_length
+    - 2
+    drive:
+    - M6 × 80 hex set screw
+    - hardware_set_screw_m6_80_mm_length
+    - 1
+    short:
+    - M3 × 12 countersunk hex screw
+    - hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+    - 2
+    long:
+    - M3 × 20 countersunk hex screw
+    - hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+    - 2
+document_oobb_development: true
+development_note: 5x5 clamp with a 12 mm contact face on the last 0.8 mm of the rear
+  standoff.
 height: 5
-dimensions:
-  depth: 15
-  moving_rows: 2
-  deck: 18
-  cover: 3
-  lip: 15
-  axis: 9
-  guide_x: 22.5
-  screw_x:
-  - -31.0
-  - 31.0
-  screw_z:
-  - 0
-  screw_seat: 15.5
-  screw_length: 20
-  guide_length: 65
-  drive_length: 80
-  return_width: 15
-  return_length: 14
-  end_clearance: 0
-  slider_corner: 7
-  inside_radius: 7
-  corner: 7
-  edge: 1.5
-  wheel_radius: 16
-  wheel_depth: 13
-  wheel_standoff: 1.4
-  boss_diameter: 14
-  boss_depth: 3
-  shoulder_diameter: 12
-  shoulder_depth: 0.8
-  wheel_nut_seat: 7.5
-  drive_seat: 12.6
-  drive_radius: 7
-  nut_wall: 3
-  retainer_flats: 5.75
+pieces:
+- role: base
+  label: Fixed base
+  height: 3
+  y: 0
+  slot: 2
+  index: 1
+  quantity: 1
+- role: slider
+  label: Sliding jaw
+  height: 2
+  y: -44.5
+  slot: 2
+  index: 2
+  quantity: 1
+- role: cover
+  label: Retaining cover
+  height: 1.2666666666666666
+  y: -76.0
+  slot: 1
+  index: 3
+  quantity: 1
+- role: wheel
+  label: Knurled thumbwheel
+  height: 2
+  x: -20.0
+  y: -109.0
+  slot: 3
+  index: 4
+  quantity: 1
+- role: cap
+  label: Thumbwheel cap
+  height: 2
+  x: 20.0
+  y: -109.0
+  slot: 3
+  index: 5
+  quantity: 1
+guide_length: 65
+drive_length: 80
+screw_length: 20
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: clamp
+taxonomy_5: 5_width
+taxonomy_6: 5_height
+taxonomy_7: 15_depth
+width: 5
+depth: 15
+deck: 18
+cover: 3
+lip: 15
+axis: 9
+return_width: 15
+end_clearance: 0
+return_length: 14
+inside_radius: 7
+fit: 0.25
+compact: false
+slider_corner: 7
+corner: 7
+edge: 1.5
+blind_floor: 14.25
+slot_offset: 4.5
+cover_height: 18
+moving_rows: 2
+cover_width: 74
+wheel_radius: 16
+wheel_depth: 13
+boss_diameter: 14
+shoulder_diameter: 12
+shoulder_depth: 0.8
+boss_depth: 3
+wheel_nut_seat: 7.5
+wheel_head: 4.4
+wheel_screw_x: 10.5
+wheel_screw_length: 12
+wheel_standoff: 1.4
+guide_x: 22.5
+screw_z:
+- 0
+screw_x:
+- -31.0
+- 31.0
+guide_seat: 4.3
+drive_seat: 12.6
+drive_radius: 7
+jam_nut_thickness: 5
+nut_wall: 3
+nut_length: 5.5
+screw_seat: 15.5
+retainer_flats: 5.75
+access_radius: 7
+access_depth: 5.2
+run_scad: true
+run_solidcraft: false
+plate: 1
+units: mm except width and height in 15 mm grid pitches
+material: PLA
+operations:
+- cut
+- assemble
+evidence: Original OOBB sliding clamp, migrated from the four published plate recipes.
+  Dry fit, fastener lengths and smooth shank stock need physical verification.
+cut_stock:
+  piece_id: G1
+  material: Steel
+  source: guides
+  diameter_mm: 6
+  stock_length_mm: 100
+  quantity: 2
+  length_field: guide_length
+  datum: Underside of hex head
+  operation: Cut off the threaded end. Deburr and break the edge.
+  allowance: Finished length excludes kerf. Saw on the waste side.
+  drilling: No drilling.

@@ -1,10 +1,10 @@
 project: OOBB adjustable clamp
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 4
+total_plates: 5
 files:
 - file: working.3mf
-  sha256: b90a3c751a3769400f1dd783d79da2c961f8cc22d6c9c2dcd682141b6d513383
+  sha256: 06629b0e654fd047542769e9cc4dba3369bad3b6b1e6b35fb62ce33d3cf15302
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -94,6 +94,40 @@ files:
     printed_pieces: 5
     notes: Print flat. Leave the guide bores clear. Keep the countersinks on both
       covers facing up.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_clamp_fancy_version_1
+    name: Fancy clamp V1
+    source_stls:
+    - parts/oobb_part_clamp_fancy_version_1/3dpr.stl
+    source_sha256:
+    - a517f8fd48ebd5c1d61fa55eda12ff88a00cca6710e71440b4e70401236b86cf
+    objects:
+    - name: Front cheek
+      filament: 2
+    - name: Back cheek
+      filament: 2
+    - name: V saddle and drive block
+      filament: 2
+    - name: Thumbwheel
+      filament: 1
+    - name: Knurled cap
+      filament: 1
+    - name: Front beam half
+      filament: 2
+    - name: Rear beam half
+      filament: 2
+    - name: Bottom-entry keeper
+      filament: 1
+    - name: Nut barrel
+      filament: 1
+    - name: Swivel shoe
+      filament: 1
+    - name: Table insert
+      filament: 2
+    printed_pieces: 11
+    notes: Print both arms on the long edge of the beam. Clear the barrel slot and
+      drive pocket before fitting the nuts.
 makerworld:
   design_type: Original
   model_name: OOBB adjustable clamp
@@ -116,23 +150,23 @@ makerworld:
     process: oobb_base_layer_p1s
     build_plate: Textured PEI Plate
     layer_height_mm: 0.2
-    wall_loops: 4
+    wall_loops: 6
     infill_density: 30%
     infill_pattern: tri-hexagon
     supports_enabled: false
   material: PLA
   print_profiles:
   - file: working.3mf
-    name: OOBB adjustable clamp · 1–4
-    description: Catalogue plates 1–4. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
+    name: OOBB adjustable clamp · 1–5
+    description: Catalogue plates 1–5. PLA, 0.2 mm layers, 6 walls and 30% tri-hexagon
       infill.
 format: oobb-print-projects-v1
 scope: catalogue
 template: source_file/print_profiles/clamp.3mf
-template_sha256: 9fbd591f0c8b9870fe5e4682e0fd63c33897d1636852fb913f24e5a8ba48f806
+template_sha256: 9528a3c5eec4021fb35da1ab1ddc2dedc0c46b30b8eeeac623bb0f8f17e5d729
 slice_validation:
 - file: working.3mf
-  sha256: b90a3c751a3769400f1dd783d79da2c961f8cc22d6c9c2dcd682141b6d513383
+  sha256: 06629b0e654fd047542769e9cc4dba3369bad3b6b1e6b35fb62ce33d3cf15302
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -142,7 +176,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 14042440
+    gcode_bytes: 18573529
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -152,7 +186,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 29846975
+    gcode_bytes: 42562016
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -162,7 +196,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 18075095
+    gcode_bytes: 24815919
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -172,6 +206,15 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 6229091
+    gcode_bytes: 7635141
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 11
+    filament_changes: 228
+    filament_slots:
+    - 1
+    - 2
+    gcode_bytes: 23651847
     warnings: ''
     pause_after_mm: []

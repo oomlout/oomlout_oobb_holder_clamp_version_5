@@ -103,6 +103,7 @@ def publish(**kwargs):
         steps_per_page=per_page,
         signature_pages=book["signature_pages"],
         summary_step=book["summary_step"],
+        cut_sheet_count=int(bool(data.get("cut"))),
     )
     book["viewer_start"] = "page-01"
     groups = inventory_groups(data=data)
@@ -191,7 +192,7 @@ def publish(**kwargs):
     def part_url(part, x, baseline):
         if "short_url" not in part:
             return
-        prefix = "oom.lt/a/"
+        prefix = part.get("code_prefix","oom.lt/a/")
         pdf.setFillColor(ink)
         pdf.setFont(mono, style["font_url_prefix_pt"])
         pdf.drawString(x, baseline, prefix)
@@ -340,7 +341,7 @@ def publish(**kwargs):
                 pdf.setFillColor(ink)
                 pdf.circle(25 * mm, top - 1.6 * mm, 0.65 * mm, fill=1, stroke=0)
                 used = text(detail, 30 * mm, top, page_w - 55 * mm, 12 * mm, 9)
-                top -= used + 5 * mm
+                top -= used + 3.3 * mm
         elif kind == "instructions":
             for slot in range(per_page):
                 index = page["group"] * per_page + slot
@@ -359,6 +360,9 @@ def publish(**kwargs):
                 page_w - 58 * mm,
                 page_h - 40 * mm,
             )
+        elif kind in ("cut_list","cut_sheet"):
+            from working_cut import draw
+            draw(pdf,data,kind)
         elif kind == "parts":
             draw_parts_page(pdf, data=data, raw=kwargs.get("raw", output / "render/raw"))
         elif kind == "spacer":
@@ -383,7 +387,8 @@ def review_outputs(**kwargs):
     cards_dir.mkdir(exist_ok=True)
     pdf = fitz.open(output / "assembly_instructions.pdf")
     assert len(pdf) == len(plan) and len(pdf) % data["book"]["signature_pages"] == 0
-    assert [p["kind"] for p in plan[:4]] == ["cover", "details", "parts", "instructions"]
+    assert [p["kind"] for p in plan[:3]] == ["cover", "details", "parts"]
+    assert plan[3]["kind"]==("cut_list" if data.get("cut") else "instructions")
     assert plan[-1]["kind"] == "back"
     card_w, card_h = panel_geometry(style)
     per_page = style["columns"] * style["rows"]

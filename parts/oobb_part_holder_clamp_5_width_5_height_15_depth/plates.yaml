@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 0503d8756a9a9dad1b1a1256a6e245563c8b3fab0b11e9793f3bf8ec5221daec
+  sha256: d3178dd949ba23d94e7a0458845f11dd7c6be18f64d9154b4c39413d43c64de6
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -48,17 +48,17 @@ print_setup:
     process: oobb_base_layer_p1s
     build_plate: Textured PEI Plate
     layer_height_mm: 0.2
-    wall_loops: 4
+    wall_loops: 6
     infill_density: 30%
     infill_pattern: tri-hexagon
     supports_enabled: false
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/clamp.3mf
-template_sha256: 9fbd591f0c8b9870fe5e4682e0fd63c33897d1636852fb913f24e5a8ba48f806
+template_sha256: 9528a3c5eec4021fb35da1ab1ddc2dedc0c46b30b8eeeac623bb0f8f17e5d729
 slice_validation:
 - file: working.3mf
-  sha256: 0503d8756a9a9dad1b1a1256a6e245563c8b3fab0b11e9793f3bf8ec5221daec
+  sha256: d3178dd949ba23d94e7a0458845f11dd7c6be18f64d9154b4c39413d43c64de6
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -68,6 +68,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 14042413
+    gcode_bytes: 18573277
     warnings: ''
     pause_after_mm: []

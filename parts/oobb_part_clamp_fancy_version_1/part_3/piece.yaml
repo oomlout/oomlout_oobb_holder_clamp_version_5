@@ -1,0 +1,11 @@
+parent: oobb_part_clamp_fancy_version_1
+index: 3
+role: saddle
+name: V saddle and drive block
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/702lpd_3
+  bip: https://oom.lt/bip/recall_pause_kitchen_draft_3
+  md5: https://oom.lt/md5/b3742d_3
+  oomp: https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_3

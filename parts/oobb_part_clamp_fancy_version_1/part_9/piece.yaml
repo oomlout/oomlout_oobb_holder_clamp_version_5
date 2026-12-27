@@ -1,0 +1,11 @@
+parent: oobb_part_clamp_fancy_version_1
+index: 9
+role: carrier
+name: Nut barrel
+folder: part_9
+plate: 1
+links:
+  a: https://oom.lt/a/702lpd_9
+  bip: https://oom.lt/bip/recall_pause_kitchen_draft_9
+  md5: https://oom.lt/md5/b3742d_9
+  oomp: https://oom.lt/oomp/oobb_part_clamp_fancy_version_1_9

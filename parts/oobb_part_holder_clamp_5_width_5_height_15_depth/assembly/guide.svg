@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140mm" height="60mm" viewBox="0 0 140 60">
+<title>G1. Side marking reference at 1:1, dimensions in mm</title>
+<g id="outline" fill="none" stroke="black" stroke-width=".18">
+<path d="M18 15 H22 V25 H18 Z M22 17 H122 v6 H22 Z"/></g>
+<g id="cut" stroke="#00848A" stroke-width=".2"><path d="M87 11 V29"/></g>
+<g id="annotations" font-family="sans-serif" font-size="3.6">
+<text x="17" y="7">G1   /   2 off   /   M6 × 100 hex bolt   /   underside datum</text>
+<path d="M22 32 H87 M22 29 V35 M87 29 V35" stroke="black" stroke-width=".18"/>
+<text x="25" y="39">Keep 65 mm under head. Deburr cut end.</text>
+<path d="M22 48 h50 m-50 -2 v4 m50 -4 v4" stroke="black" stroke-width=".2"/>
+<text x="22" y="56">Check bar   50 mm   /   No drilling</text></g></svg>
