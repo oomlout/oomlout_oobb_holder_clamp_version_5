@@ -6,6 +6,8 @@ AI-generated CAD images and instructions. Errors possible.
 
 Hold an OOBB plate between two 15 mm lips. This size opens from 74 to 104 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv)
+
 [![7 × 7 clamp holding an iPhone 6 in its OOBB shell](iphone_6.png)](iphone_6.png)
 
 [Editable Blender scene](iphone_6.blend) · [Oomlout iPhone 6 holder](https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5/tree/main/parts/oobb_part_phone_ios_iphone_6_phone_model_10_width_6_height_12_depth) · [CAD fit measurements](phone_fit.json)

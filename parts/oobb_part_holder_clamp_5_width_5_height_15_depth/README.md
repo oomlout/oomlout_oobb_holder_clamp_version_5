@@ -6,6 +6,8 @@ AI-generated CAD images and instructions. Errors possible.
 
 Hold an OOBB plate between two 15 mm lips. This size opens from 44 to 74 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv)
+
 [![Assembled clamp](assembled.png)](assembled.png)
 
 This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.

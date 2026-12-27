@@ -8,3 +8,4 @@ parts/**/3dpr.stl binary
 *.3mf binary
 *.blend binary
 *.mp4 binary
+parts/**/assembly/parts.csv text eol=lf

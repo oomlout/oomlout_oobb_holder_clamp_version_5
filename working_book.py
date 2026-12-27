@@ -166,13 +166,13 @@ def main(folder,data, **kwargs):
                   print_layout_sha256=hashlib.sha256((folder/"3dpr.stl").read_bytes()).hexdigest())
     assembly_booklet.publish(output=output,data=manifest,raw=raw)
     assembly_booklet.review_outputs(output=output,data=manifest)
-    assembly_viewer.publish(output=output,data=manifest)
     shutil.copyfile(raw/"printed.png",folder/"printed.png")
     columns=["key","name","quantity","id","md5","md5_6_alpha","short_url","identity_source"]
     with (output/"parts.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=columns,extrasaction="ignore",lineterminator="\n")
         writer.writeheader()
         writer.writerows(parts.values())
+    assembly_viewer.publish(output=output,data=manifest)
     for step in steps:
         with Image.open(output/"cards"/(step["key"]+".png")) as image:
             image.thumbnail((480,480),Image.Resampling.LANCZOS)

@@ -13,6 +13,10 @@ The plate order is stable. [Populate](working_oomp_populate.py) applies the size
 
 ## Regeneration
 
+Open the offline HTML file to view the illustrated steps and save the embedded PDF or parts CSV.
+After changing only the viewer, run `python working_viewers.py` to refresh all guides from their existing books.
+Use `--filter` with an ID fragment for one size. Rebuild the full assembly after any design changes.
+
 Run `python action_make_all.py` at the project root for a full rebuild. Use `python action_generate_readmes.py` to refresh the guides from existing illustrations and published files. Use `python -m unittest discover -s tests -q` to check outputs.
 
 Check [plate reports](output/main/plates.yaml) and each assembly validation report. Confirm hardware fit and travel on printed parts before relying on the mechanism.

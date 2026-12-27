@@ -70,6 +70,14 @@ def films(folder, data):
 </details>"""
 
 
+def downloads(prefix=""):
+    assembly = prefix + "assembly/"
+    links = [f"[Offline assembly guide (HTML)]({assembly}assembly_instructions.html)",
+             f"[Full assembly guide (PDF)]({assembly}assembly_instructions.pdf)",
+             f"[Parts CSV]({assembly}parts.csv)"]
+    return " · ".join(links)
+
+
 def guide(folder, data):
     path, viewer = routes(folder)
     recipe = data["guide_recipe"]
@@ -131,6 +139,8 @@ def guide(folder, data):
 ## Summary
 
 Hold an OOBB plate between two 15 mm lips. This size opens from {low:g} to {high:g} mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
+
+{downloads()}
 
 {hero}
 
@@ -223,6 +233,7 @@ def main(**kwargs):
         image.thumbnail((1120,810),Image.Resampling.LANCZOS)
         image.save(phone/"iphone_6_readme.jpg",quality=94,subsampling=0)
     recipe = sizes[0][1]["guide_recipe"]
+    guides = []
     rows = []
     movies = []
     plates = []
@@ -232,12 +243,14 @@ def main(**kwargs):
         low = span["minimum"]+1
         high = span["minimum"]+span["max_gap"]
         name = data["guide_recipe"]["description"]
+        guides.append(f"- [{name}]({path}/) · {downloads(path + '/')}")
         plates.append(f"| {len(plates)+1} | [{name}]({path}/) | {low:g}–{high:g} mm | [3MF]({path}/working.3mf) |")
         rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {low:g}–{high:g} mm opening | [Build files]({path}/) | [Open guide]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
         movie = movie_path(folder, "assembled")
         if data.get("document_oobb_development") and movie and workbench_preview(folder=folder):
             movies.append(f"[![{name} on the cutting mat]({path}/history/source_files/workbench_preview.png)]({path}/history/{movie.name})")
     first = sizes[0][0].relative_to(ROOT).as_posix()
+    guide_index = "\n".join(guides)
     catalogue = f"""# OOBB adjustable clamp
 
 Hold a plate or phone holder on the 15 mm OOBB grid. A thumbwheel moves one jaw on two steel guides. The rounded stops locate the right end of the plate and the open left side lets longer parts project beyond the clamp. Choose from four sizes covering 14 to 104 mm.
@@ -247,6 +260,8 @@ The screw adjustment was inspired by the [Plus 6 phone holder]({recipe['inspirat
 {AI}
 
 {NOTICE}
+
+{guide_index}
 
 [![7 × 7 clamp holding an iPhone 6 in a black OOBB holder]({hero}/iphone_6_readme.jpg)]({hero}/iphone_6.png)
 
@@ -293,6 +308,10 @@ Choose the size by the distance between its jaws and open the illustrated guide 
 The plate order is stable. [Populate](working_oomp_populate.py) applies the size definitions and owns the shared geometry defaults, illustrated steps and hardware. The [OOMP stage](working_oomp.py) materialises each complete design. The SCAD and action stages generate manufacturing files and publication outputs. The [wheel geometry](working_scad.py) includes a 0.8 mm shoulder within the 3 mm standoff.
 
 ## Regeneration
+
+Open the offline HTML file to view the illustrated steps and save the embedded PDF or parts CSV.
+After changing only the viewer, run `python working_viewers.py` to refresh all guides from their existing books.
+Use `--filter` with an ID fragment for one size. Rebuild the full assembly after any design changes.
 
 Run `python action_make_all.py` at the project root for a full rebuild. Use `python action_generate_readmes.py` to refresh the guides from existing illustrations and published files. Use `python -m unittest discover -s tests -q` to check outputs.
 

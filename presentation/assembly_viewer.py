@@ -21,7 +21,7 @@ def publish(**kwargs):
     assert per_page == 4 and data["style"]["page_mm"] == [297, 210]
     images, slides = {}, []
     with fitz.open(output / "assembly_instructions.pdf") as pdf:
-        for index, (spec, page) in enumerate(zip(data["book_pages"], pdf), 1):
+        for index, (spec, page) in enumerate(zip(data["book_pages"], pdf, strict=True), 1):
             key = f"page-{index:02d}"
             kind = spec["kind"]
             numbers = []
@@ -37,6 +37,8 @@ def publish(**kwargs):
                     "cover": "Cover",
                     "details": "Project details",
                     "parts": "Parts",
+                    "cut_list": "Cut list",
+                    "cut_sheet": "Cut sheet",
                     "back": "Back cover",
                     "spacer": spec.get("title", ""),
                 }[kind]
@@ -71,7 +73,18 @@ def publish(**kwargs):
                 )
             )
     assert len(slides) == len(data["book_pages"])
+    labels = {"assembly_instructions.pdf": "Save PDF", "parts.csv": "Parts CSV",
+              "cut_sheet.pdf": "Cut sheet", "cut_list.csv": "Cut list", "guide.svg": "Template"}
+    downloads = []
+    for name in ("assembly_instructions.pdf", "parts.csv", *data.get("files", {}).get("cut_files", [])):
+        if name not in labels:
+            raise ValueError(f"Unexpected guide attachment {name}")
+        content = (output / name).read_bytes()
+        if not content:
+            raise ValueError(f"Empty guide attachment {name}")
+        downloads.append(dict(label=labels[name], name=name, base64=base64.b64encode(content).decode("ascii")))
     payload = dict(
+        downloads=downloads,
         slides=slides,
         images=images,
         start=book["viewer_start"],
@@ -92,7 +105,7 @@ def publish(**kwargs):
         "__DATA__", json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
     )
     target = output / "assembly_instructions.html"
-    target.write_text(result, encoding="utf-8")
+    target.write_text(result, encoding="utf-8", newline="\n")
     report_path = output / "validation.json"
     report = json.loads(report_path.read_text())
     report.update(
