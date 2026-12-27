@@ -30,3 +30,5 @@ if __name__ == '__main__':
     parser.add_argument("--filter", default="", help="Full ID or unique fragment")
     parser.add_argument("--no-movies", action="store_false", dest="make_movie")
     main(**vars(parser.parse_args()))
+    import working_showcase
+    working_showcase.main(render=True)
