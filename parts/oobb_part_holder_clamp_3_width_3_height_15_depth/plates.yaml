@@ -68,6 +68,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 7632050
+    gcode_bytes: 7632692
     warnings: ''
     pause_after_mm: []

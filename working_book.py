@@ -159,7 +159,7 @@ def main(folder,data, **kwargs):
         ref.update(short_url=ref["identity_source"],code_prefix="part/",short_label="part/"+ref["md5_6_alpha"])
         parts[item["role"]].update(ref)
     title=recipe["description"]
-    prep="Print the load-bearing arms on their broad faces. Check the barrel slides freely in both slots." if fancy else f"Print the five parts flat. Cut the two partially threaded guide bolts to {data['guide_length']} mm of smooth shank measured from under the head. Deburr the cut ends."
+    prep="Print both arms and both cheeks with their outer faces down. Check that the barrel slides freely in both slots." if fancy else f"Print the five parts flat. Cut the two partially threaded guide bolts to {data['guide_length']} mm of smooth shank measured from under the head. Deburr the cut ends."
     adjustment=(f"The {data['shoulder_diameter']:g} mm contact face projects {data['shoulder_depth']:g} mm beyond the standoff. "
                 "Centre the nut pair and check that the rim clears the retainer through a full turn.")
     if data.get("compact",False):

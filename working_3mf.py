@@ -81,7 +81,7 @@ def build_plate(folder, data, **kwargs):
         name=data["guide_recipe"]["description"] if fancy else f"OOBB clamp {data['width']}x{data['height']} - {data['depth']} mm lip",
         pieces=pieces, filaments=slots, keep_layout=True,
         source_stls=[source.relative_to(ROOT).as_posix()],
-        notes=("Print both arms on the long edge of the beam. Clear the barrel slot and drive pocket before fitting the nuts." if fancy else
+        notes=("Print both arms and side plates outside down as arranged. Keep the barrel tracks and pad recesses facing up." if fancy else
                "Print flat. Leave the guide bores clear. Keep the countersinks on both covers facing up."),
     )
 

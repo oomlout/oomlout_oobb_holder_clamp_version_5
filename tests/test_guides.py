@@ -23,12 +23,12 @@ class PublishedGuides(unittest.TestCase):
                 for row in csv.DictReader(fp):
                     inventory[row["key"]] = int(row["quantity"])
             fancy = data["oobb_type"]=="clamp_fancy"
-            self.assertEqual(inventory["m6"],8 if fancy else data["width"]+3)
-            self.assertEqual(inventory.total(),51 if fancy else data["width"]+19)
+            self.assertEqual(inventory["m6"],15 if fancy else data["width"]+3)
+            self.assertEqual(inventory.total(),57 if fancy else data["width"]+19)
             if fancy:
-                self.assertEqual(inventory["m3"],18)
-                self.assertEqual(inventory["insert"],7)
-                self.assertEqual(inventory["long"],3)
+                self.assertEqual(inventory["m3"],17)
+                self.assertEqual(inventory["insert"],8)
+                self.assertEqual(inventory["long"],1)
                 self.assertFalse({"bolts","locks","padpin"} & inventory.keys())
             introduced = Counter()
             previous = set()
@@ -41,7 +41,7 @@ class PublishedGuides(unittest.TestCase):
                 self.assertTrue((book/"cards"/(step["key"]+".png")).is_file())
             self.assertEqual(inventory,introduced)
             hardware = {p["short_url"] for p in manifest["summary_inventory"]["hardware"]}
-            self.assertEqual(len(hardware),7 if fancy else 6)
+            self.assertEqual(len(hardware),8 if fancy else 6)
             with fitz.open(book/"assembly_instructions.pdf") as pdf:
                 self.assertEqual(len(pdf),12)
                 urls = {a["uri"] for a in pdf[2].get_links()}

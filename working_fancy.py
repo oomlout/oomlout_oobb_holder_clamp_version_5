@@ -4,19 +4,20 @@ import json
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
+MIRRORED_ON_BED = {"far","front"}
+TURN_OVER_ON_BED = {"near","far"}
 
 
 def layout(data, **kwargs):
     centre = (data["rear"]-data["cover_thickness"]-data["cover_land"]+data["cheek_end"])/2
     level = (data["upright_top"]+data["corner"])/2
-    track = data["depth"]/2-data["cheek"]-.5
     z = (data["apex"]+data["half_v"]*.5)
     return {
         "near":("frame_side(true)", centre,level),
         "far":("frame_side(false)",centre,level),
         "saddle":("rotate([90,0,0]) fixed_saddle()",(data["rear"]+data["nose"])/2,data["cheek"]-data["depth"]/2),
-        "front":("print_jaw(true)",16,track/2),
-        "back":("print_jaw(false)",16,track/2),
+        "front":("jaw(true)",16,-5.5),
+        "back":("jaw(false)",16,-5.5),
         "shoe":("shoe()",0,0),
         "carrier":("barrel()",0,0),
         "wedge":("table_insert()",0,z),
@@ -48,7 +49,9 @@ def export(folder,data,**kwargs):
             body = path.read_text(encoding="utf8").replace('#FEC600','#121212')
         else:
             call,x,z = roles[role]
-            body = header + source + f"\ntranslate([{-x},{-z},0]) {call};\n"
+            mirror = "mirror([1,0,0]) " if role in MIRRORED_ON_BED else ""
+            turn = "translate([0,0,cheek]) rotate([180,0,0]) " if role in TURN_OVER_ON_BED else ""
+            body = header + source + f"\n{turn}{mirror}translate([{-x},{-z},0]) {call};\n"
         path.write_text(body,encoding="utf8")
         name = "print_"+role
         color = {1:"#121212",2:"#00B1B7",3:"#FEC600"}[piece["slot"]]
@@ -58,6 +61,14 @@ def export(folder,data,**kwargs):
         for stem in ["3dpr_"+item["role"] for item in data["pieces"]]+["3dpr"]:
             subprocess.run(["openscad","--backend","Manifold","--export-format","binstl","-o",
                             str(folder/(stem+".stl")),str(folder/(stem+".scad"))],check=True)
+        if folder.name==data.get("id",folder.name) and (folder/"working.yaml").exists() and data.get("printed_pieces"):
+            from working_printed_pieces import describe
+            import shutil
+            for row in describe(folder,data["printed_pieces"]):
+                leaf=folder/row["folder"]
+                if (leaf/"piece.yaml").exists():
+                    for ext in ("scad","stl"):
+                        shutil.copyfile(folder/f"3dpr_{row['role']}.{ext}",leaf/f"3dpr.{ext}")
     (folder/"true.scad").write_text(code,encoding="utf8")
 
 

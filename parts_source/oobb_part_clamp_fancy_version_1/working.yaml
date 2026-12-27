@@ -7,21 +7,23 @@ barrel_centre: 17.2
 barrel_nut_start: -2.7
 barrel_pin: 7
 barrel_radius: 10
-barrel_span: 45.6
+barrel_span: 57.6
+barrel_track_clearance: 0.5
 base_z: 7.5
 beam_round: 7
-beam_width: 35
+beam_width: 46
 beam_x: 14.5
 beam_z: 19
 bore_r: 3.3
 boss_depth: 3
 boss_diameter: 14
+bridge_layer: 0.3
 cheek: 13.5
 cheek_bores: &id001
 - -67.5
 - -22.5
 cheek_end: -3.5
-cheek_mid: 31
+cheek_mid: 38
 cheek_shoulder: -35.5
 cheek_step: 17.5
 cheek_top: 58
@@ -40,31 +42,27 @@ desk_range: &id002
 display_board: 50
 display_tube: 50
 document_oobb_development: false
-down_head_r: 6.2
-down_v_seat: 12.5
 down_v_x: 0
-down_web_seat: 10.9
 down_web_x: -45
-drive_evidence: At 70 mm, full opening left only 0.43 mm beyond the nut. The 75 mm
-  drive and 1.8 mm wheel gap improve both engagement and end clearance.
-drive_length: 75
-drive_radius: 7.3
-drive_seat: 12.6
+drive_evidence: Check the M6 x 80 drive against both stops of the 15 mm jam-nut pocket.
+drive_length: 80
+drive_radius: 7.7
+drive_seat: 15
 edge: 1.5
 evidence: &id003
   base: The floor extends beneath the moving fork. The offset insert screw enters
     from the top and stops above the mounting row.
   design: Original low screw fork, captive printed barrel and reversible jam-nut drive.
     The dimensions are proposals.
-  downward: Use flat seats for M6 hex heads under the fork and in the V. Mount before
-    fitting the fork. The rear row shares its crossing with the transverse hole.
+  downward: Insert six M6 nuts from above before fitting the moving jaw. Attach from
+    below.
   exclusions: The two upper half-pitch holes are occupied by beam ties. Two lower
-    ones hold the cheeks. Omit the transverse hole below the V to leave the middle
-    bolt seats solid.
-  iteration: Keep the 14 mm beam halves and hinge pins. Slide the keeper upwards into
-    bottom-open slots. Two M3 x 20 screws engage side-loaded nuts in the saddle.
-  jaw: Flat relief on both upper lugs and two short lands on the V support thick table
-    edges. Full screw lengths include the countersunk heads.
+    ones hold the cheeks. Omit transverse holes through the two rows of mounting nuts.
+  iteration: Each arm half meets the centreline along its length except at the moving
+    barrel and pad. Print the arms and both side plates outside down. The thicker
+    pad lug holds the near M6 nut. The keeper slides up and takes two M3 x 25 screws.
+  jaw: Flat relief on both upper lugs and two 5 mm lands on the pointed V support
+    table edges. Full screw lengths include the countersunk heads.
   mechanism: https://www.manfrotto.com/media/downloadable/manual/035.pdf
   parts: https://bogentripodparts.com/pdf_partspages/035_20040426.pdf
   pin_reference: oomlout_oobb_part_hinge_version_5 / concealed six bar / pivots A
@@ -74,12 +72,12 @@ evidence: &id003
   testing: Bench trials only. Check nut clearances, creep, layer adhesion, slip, insert
     seating and thread engagement.
   upright: Continue the rear centreline in 7.5 mm steps. Use M3 nuts in the cheeks
-    at drive height and M6 nuts in the saddle immediately above and below the drive.
+    at drive height and M6 nuts in the saddle above and below the drive. Those bores
+    cross the jam pocket.
 fork_clearance: 0.65
 free_bores: &id004
 - -75
 - -60
-- -45
 - -30
 - -15
 - 15
@@ -87,28 +85,32 @@ guide_recipe: &id005
   description: Fancy clamp V1
   hardware:
     drive:
-    - M6 × 75 hex set screw
-    - hardware_set_screw_m6_75_mm_length
+    - M6 × 80 hex set screw
+    - hardware_set_screw_m6_80_mm_length
     - 1
     insert:
     - M3 × 25 countersunk screw
     - hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length
-    - 7
+    - 8
     long:
     - M3 × 20 countersunk screw
     - hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
-    - 3
+    - 1
     m3:
     - M3 hex nut
     - hardware_nut_m3
-    - 18
+    - 17
     m6:
     - M6 hex nut
     - hardware_nut_m6
-    - 8
+    - 15
     pivot:
     - M6 × 70 hex set screw
     - hardware_set_screw_m6_70_mm_length
+    - 1
+    shoe_pin:
+    - M6 × 40 hex set screw
+    - hardware_set_screw_m6_40_mm_length
     - 1
     short:
     - M3 × 12 countersunk screw
@@ -116,8 +118,8 @@ guide_recipe: &id005
     - 2
   project: https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5
   steps:
-  - action: Fit optional downward M6 bolts first. Use low heads under the fork. Seat
-      two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.
+  - action: Seat two M3 nuts low on each cheek and one at wheel height. Fit the front
+      pivot nut.
     add:
     - near
     - far
@@ -131,14 +133,19 @@ guide_recipe: &id005
       - 0
     title: Prepare the cheeks
   - action: Push four M3 nuts up into the saddle. On each side seat two M6 nuts in
-      the upright and slide one M3 nut between them for the keeper. Leave the bottom
-      row of M6 holes open.
+      the upright and slide one M3 nut between them for the keeper. Load both rows
+      of three M6 nuts from above.
     add:
     - saddle
     - side_nuts
     - gate_nuts
     - tower_nuts
+    - base_nuts
     offsets:
+      base_nuts:
+      - 0
+      - 0
+      - 16
       side_nuts:
       - 0
       - 0
@@ -155,8 +162,8 @@ guide_recipe: &id005
       - 0
       - 18
     title: Load the barrel
-  - action: Press one M3 nut into the inner face of the front shoe lug. Slip both
-      beam halves over the barrel journals. Bring the flat shoulders together.
+  - action: Press one M6 nut into the inner face of the thicker front shoe lug. Slip
+      both beam halves over the barrel journals. Bring the flat shoulders together.
     add:
     - front
     - back
@@ -175,7 +182,7 @@ guide_recipe: &id005
       - -6
       - 0
     title: Fit the two halves
-  - action: Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly
+  - action: Seat two M3 nuts in the rear pockets. Draw the 46 mm beam together evenly
       with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores
       clear.
     add:
@@ -191,9 +198,9 @@ guide_recipe: &id005
       - -27
       - 0
     title: Join the beam
-  - action: Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through
-      the near nut into the blind rear seat. Tighten against the near lug. Check the
-      shoe swings freely.
+  - action: Fit the swivel shoe between the lugs. Turn an M6 x 40 hex set screw through
+      the near nut and into the through hole in the rear lug. Tighten against the
+      near lug. Check the shoe swings freely.
     add:
     - shoe
     - padpin
@@ -208,8 +215,8 @@ guide_recipe: &id005
       - -4
     title: Pin the shoe
   - action: Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly.
-      Pin the jaw with the fully threaded M6 x 70 through the near nut into the blind
-      socket.
+      Pin the jaw with the fully threaded M6 x 70 through the near nut and into the
+      rear cheek's through hole.
     add:
     - side_screws
     - pivot
@@ -250,8 +257,8 @@ guide_recipe: &id005
       - 0
       - 0
     title: Close the wheel
-  - action: Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to
-      27.7 mm from under the screw head. Leave the keeper off.
+  - action: Lock two 5 mm M6 nuts together with thin spanners. Set the pair 21.4 to
+      31.4 mm from under the screw head. Leave the keeper off.
     add:
     - jam
     offsets:
@@ -262,7 +269,7 @@ guide_recipe: &id005
     title: Lock the drive nuts
   - action: Thread the drive into the barrel. Seat the jam nuts. Slide the keeper
       up from below with the notch facing the shaft. Hold it against the stops and
-      fit two M3 x 20 screws.
+      fit two M3 x 25 screws.
     add:
     - gate
     - long
@@ -302,25 +309,27 @@ guide_recipe: &id005
       - 0
       - 30
     title: Fit the table insert
-half_v: 20.5
+half_v: 17.5
 hardware_lengths: &id006
   insert: 25
   long: 20
   pivot: 70
+  shoe_pin: 40
   short: 12
 height: 5
 insert_nut_z: 15.8
 insert_recess: 0.8
+insert_tip_gap: 0.5
 insert_width: 36
 insert_x: 8.5
 insert_y: -7.5
 jam_nut_thickness: 5
 jaw_stop: 58
-land_rear: 23
+land_rear: 22.5
 load_case_n: 50
 m3_r: 1.7
 material: PLA prototype with six wall loops
-nose: 22
+nose: 22.5
 nut_depth: 5.55
 nut_flats: 10.5
 oobb_details:
@@ -333,19 +342,21 @@ oobb_details:
   barrel_nut_start: -2.7
   barrel_pin: 7
   barrel_radius: 10
-  barrel_span: 45.6
+  barrel_span: 57.6
+  barrel_track_clearance: 0.5
   base_z: 7.5
   beam_round: 7
-  beam_width: 35
+  beam_width: 46
   beam_x: 14.5
   beam_z: 19
   bore_r: 3.3
   boss_depth: 3
   boss_diameter: 14
+  bridge_layer: 0.3
   cheek: 13.5
   cheek_bores: *id001
   cheek_end: -3.5
-  cheek_mid: 31
+  cheek_mid: 38
   cheek_shoulder: -35.5
   cheek_step: 17.5
   cheek_top: 58
@@ -362,43 +373,39 @@ oobb_details:
   display_board: 50
   display_tube: 50
   document_oobb_development: false
-  down_head_r: 6.2
-  down_v_seat: 12.5
   down_v_x: 0
-  down_web_seat: 10.9
   down_web_x: -45
-  drive_evidence: At 70 mm, full opening left only 0.43 mm beyond the nut. The 75
-    mm drive and 1.8 mm wheel gap improve both engagement and end clearance.
-  drive_length: 75
-  drive_radius: 7.3
-  drive_seat: 12.6
+  drive_evidence: Check the M6 x 80 drive against both stops of the 15 mm jam-nut
+    pocket.
+  drive_length: 80
+  drive_radius: 7.7
+  drive_seat: 15
   edge: 1.5
   evidence: *id003
   fork_clearance: 0.65
   free_bores: *id004
   guide_recipe: *id005
-  half_v: 20.5
+  half_v: 17.5
   hardware_lengths: *id006
   height: 5
   insert_nut_z: 15.8
   insert_recess: 0.8
+  insert_tip_gap: 0.5
   insert_width: 36
   insert_x: 8.5
   insert_y: -7.5
   jam_nut_thickness: 5
   jaw_stop: 58
-  land_rear: 23
+  land_rear: 22.5
   load_case_n: 50
   m3_r: 1.7
   material: PLA prototype with six wall loops
-  nose: 22
+  nose: 22.5
   nut_depth: 5.55
   nut_flats: 10.5
   oobb_type: clamp_fancy
   operations: &id007
   - assemble
-  pad_home: 6.5
-  pad_sink: 9.6
   pieces: &id008
   - index: 1
     label: Front cheek
@@ -412,7 +419,7 @@ oobb_details:
     quantity: 1
     role: far
     slot: 2
-    x: 40
+    x: 42
     y: 85
   - index: 3
     label: V saddle and drive block
@@ -440,14 +447,14 @@ oobb_details:
     quantity: 1
     role: front
     slot: 2
-    x: -51
+    x: -56
     y: -44
   - index: 7
     label: Rear beam half
     quantity: 1
     role: back
     slot: 2
-    x: 33
+    x: 24
     y: -44
   - index: 8
     label: Bottom-entry keeper
@@ -477,9 +484,8 @@ oobb_details:
     slot: 2
     x: 52
     y: -91
-  pin_clearance: 1.8
+  pin_clearance: 3.3
   pitch: 15
-  pivot_home: 11.5
   pivot_nut_depth: 5.6
   pivot_x: -42
   pivot_z: 47
@@ -540,7 +546,7 @@ oobb_details:
     plate: 1
     role: wedge
     slot: 2
-  rear: -82
+  rear: -87
   row_mounts: &id010
   - -52.5
   - -37.5
@@ -550,11 +556,14 @@ oobb_details:
     No measured material properties or capacity.
   screen_modulus_mpa: 2000
   screen_poisson: 0.35
-  shoe_boss: 2.5
-  shoe_counter: 3
-  shoe_drop: 7
+  shoe_counter: 5.6
+  shoe_drop: 9.5
   shoe_half: 9
-  shoe_width: 12.3
+  shoe_lug_back: 11
+  shoe_lug_front: 13
+  shoe_radius: 6.6
+  shoe_relief_radius: 13.6
+  shoe_width: 20.8
   shoulder_depth: 0.8
   shoulder_diameter: 12
   side_bore_depth: 13.25
@@ -567,29 +576,27 @@ oobb_details:
   slot_start: 16.4
   small_flats: 5.8
   small_nut_depth: 3
-  table_depth: 22
+  table_depth: 20.5
   tail_radius: 11.7
   taxonomy_1: oobb
   taxonomy_2: part
   taxonomy_3: clamp
   taxonomy_4: fancy
   taxonomy_5: version_1
-  tie_nut_seat: 8.5
-  tie_sink: 5
+  tie_nut_seat: 14
+  tie_sink: 10.5
   tip_angle: 55
-  tip_flat: 5.3
-  tip_r: 6.2
+  tip_flat: 7.6
+  tip_r: 8.3
   tower_end: -63
   tower_height: 42.5
   tube_range: &id011
   - 25
   - 54
   units: mm and degrees. Width and height are 15 mm grid counts.
-  upright_m6_depth: 8
   upright_top: 52.5
   upright_x: -75
   v_edge: 0.4
-  v_floor: 19.25
   variants: &id012
   - arm_thickness: 12
     name: thin
@@ -607,22 +614,19 @@ oobb_details:
   wheel_radius: 16
   wheel_screw_length: 12
   wheel_screw_x: 10.5
-  wheel_standoff: 1.8
+  wheel_standoff: 4.3
   width: 7
 oobb_type: clamp_fancy
 operations: *id007
-pad_home: 6.5
-pad_sink: 9.6
 pieces: *id008
-pin_clearance: 1.8
+pin_clearance: 3.3
 pitch: 15
-pivot_home: 11.5
 pivot_nut_depth: 5.6
 pivot_x: -42
 pivot_z: 47
 plate: 5
 printed_pieces: *id009
-rear: -82
+rear: -87
 row_mounts: *id010
 run_scad: true
 run_solidcraft: false
@@ -630,11 +634,14 @@ screen_assumption: Hypothetical isotropic material for comparing sections only. 
   measured material properties or capacity.
 screen_modulus_mpa: 2000
 screen_poisson: 0.35
-shoe_boss: 2.5
-shoe_counter: 3
-shoe_drop: 7
+shoe_counter: 5.6
+shoe_drop: 9.5
 shoe_half: 9
-shoe_width: 12.3
+shoe_lug_back: 11
+shoe_lug_front: 13
+shoe_radius: 6.6
+shoe_relief_radius: 13.6
+shoe_width: 20.8
 shoulder_depth: 0.8
 shoulder_diameter: 12
 side_bore_depth: 13.25
@@ -647,7 +654,7 @@ slot_slack: 0.25
 slot_start: 16.4
 small_flats: 5.8
 small_nut_depth: 3
-table_depth: 22
+table_depth: 20.5
 tail_radius: 11.7
 taxonomy_1: oobb
 taxonomy_10: ''
@@ -664,20 +671,18 @@ taxonomy_6: ''
 taxonomy_7: ''
 taxonomy_8: ''
 taxonomy_9: ''
-tie_nut_seat: 8.5
-tie_sink: 5
+tie_nut_seat: 14
+tie_sink: 10.5
 tip_angle: 55
-tip_flat: 5.3
-tip_r: 6.2
+tip_flat: 7.6
+tip_r: 8.3
 tower_end: -63
 tower_height: 42.5
 tube_range: *id011
 units: mm and degrees. Width and height are 15 mm grid counts.
-upright_m6_depth: 8
 upright_top: 52.5
 upright_x: -75
 v_edge: 0.4
-v_floor: 19.25
 variants: *id012
 web: 14.1
 wheel_depth: 13
@@ -686,5 +691,5 @@ wheel_nut_seat: 7.5
 wheel_radius: 16
 wheel_screw_length: 12
 wheel_screw_x: 10.5
-wheel_standoff: 1.8
+wheel_standoff: 4.3
 width: 7

@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: eafbf68fe385e70681a6f3800ace3e7bded16649a8ff9a20d3252564c6ce7cd2
+  sha256: f62d1be207b379d227e5f0cdef0b80029245e4fdb84981c0d2b653a74f3d6255
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_clamp_fancy_version_1/3dpr.stl
     source_sha256:
-    - a517f8fd48ebd5c1d61fa55eda12ff88a00cca6710e71440b4e70401236b86cf
+    - f09d069490002c1ac63302e512581e94c672e5fb5ca1bfc3529775b33a44e1be
     objects:
     - name: Front cheek
       filament: 2
@@ -38,8 +38,8 @@ files:
     - name: Table insert
       filament: 2
     printed_pieces: 11
-    notes: Print both arms on the long edge of the beam. Clear the barrel slot and
-      drive pocket before fitting the nuts.
+    notes: Print both arms and side plates outside down as arranged. Keep the barrel
+      tracks and pad recesses facing up.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -66,15 +66,15 @@ template: source_file/print_profiles/clamp.3mf
 template_sha256: 9528a3c5eec4021fb35da1ab1ddc2dedc0c46b30b8eeeac623bb0f8f17e5d729
 slice_validation:
 - file: working.3mf
-  sha256: eafbf68fe385e70681a6f3800ace3e7bded16649a8ff9a20d3252564c6ce7cd2
+  sha256: f62d1be207b379d227e5f0cdef0b80029245e4fdb84981c0d2b653a74f3d6255
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 11
-    filament_changes: 228
+    filament_changes: 288
     filament_slots:
     - 1
     - 2
-    gcode_bytes: 23647635
+    gcode_bytes: 29195727
     warnings: ''
     pause_after_mm: []

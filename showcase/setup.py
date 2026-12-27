@@ -39,7 +39,7 @@ def arrange(**kwargs):
     # The installed V and shoe in assembled.blend use the display tube pose.
     dimensions = json.loads((DEST / "tube.json").read_text())
     radius = dimensions["diameter"] / 2
-    centre = dimensions["apex"] + math.sqrt(2) * radius
+    centre = dimensions["centre"]
     # Revolve a thin-walled open tube along the Y axis.
     vertices, faces = [], []
     n = 144

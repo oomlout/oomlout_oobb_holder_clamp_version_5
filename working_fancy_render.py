@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageOps
 import trimesh as tm
 from working_3mf import ROOT
 from working_phone_scene import render_scene
-from working_fancy_assembly import scene, meshes, workpiece, fastener, HARDWARE, TABLE, MATERIAL
+from working_fancy_assembly import scene, meshes, workpiece, HARDWARE, TABLE, MATERIAL
 
 VIEWS=("assembled","tube","desk","retainer","drive","carrier_detail","3dpr","open","grid_detail","shoe_section",
        "beam_detail","keeper_detail","pin_detail","cheek_detail","cheek_section","base_top","base_bottom","base_seats")
@@ -34,7 +34,7 @@ def stage(folder,d,raw,parts,**kwargs):
         role=HARDWARE.get(groups[k],groups[k])
         if "part_"+role not in views:
             pos=[.65,-1,.67]
-            if role in ("short","long","insert","pivot"):pos=[1,-.48,.54]
+            if role in ("short","long","insert","pivot","shoe_pin"):pos=[1,-.48,.54]
             if role in ("gate","wheel","cap","drive","carrier"):pos=eye
             view("part_"+role,[k],pos,520,390)
     active=[k for k,g in groups.items() if g not in TABLE]
@@ -43,15 +43,10 @@ def stage(folder,d,raw,parts,**kwargs):
     frame=[k for k,g in groups.items() if g in ("saddle","near","far","side_screws","side_nuts")]
     view("base_top",frame,[0,-.005,1],1610,1100,1.05)
     view("base_bottom",frame,[0,-.005,-1],1610,1100,1.05)
-    # Cut through the centre of each flat bearing seat and leave the example bolts intact.
+    # Cut through the saddle and show the two centre nuts in their pockets.
     window=tm.creation.box([90,32,60]).apply_translation([-16,16,12])
     store("seat_profile",tm.boolean.intersection([pieces["saddle"],window],engine="manifold"),"teal")
-    for row in ("web","v"):
-        screw=fastener(("hex",6,20)).copy()
-        screw.apply_transform(tm.transformations.rotation_matrix(3.141592653589793,[1,0,0]))
-        screw.apply_translation([d[f"down_{row}_x"],0,d[f"down_{row}_seat"]])
-        store("example_"+row,screw,"metal")
-    view("base_seats",["seat_profile","example_web","example_v"],[.1,-1,.24],1550,940,1.07)
+    view("base_seats",["seat_profile","base_nuts_web_0","base_nuts_v_0"],[.1,-1,.24],1550,940,1.07)
     view("printed",[k for k in active if k in parts and k in printed_keys(d)])
     view("book_cover",active,w=1720,h=1100)
     view("retainer",{k:plan[k][3] for k in plan},[-.49,-1,.77],1900,1440)
@@ -187,8 +182,8 @@ def sheet(folder,d,**kwargs):
     pen.text((2100,126),"Teal frame    ·    Black drive    ·    Steel hardware",anchor="rt",fill=ink,font=font("segoeui",27))
     tiles=[("assembled","Swing jaw","Joined beam on a captive M6 pin"),("tube","Round stock",f'Ø{d["display_tube"]} mm tube in the bare V'),
            ("desk","Table edge",f'{d["display_board"]} mm board on the insert'),("cheek_detail","Side fixings","Four M3 nuts slide up from below"),
-           ("base_top","Downward mounts","Two rows of three plain M6 holes"),
-           ("base_seats","Flat bolt seats","Section through two optional hex bolts"),
+           ("base_top","Downward mounts","Two rows of three M6 nut pockets"),
+           ("base_seats","Captive nuts","Section through the two centre seats"),
            ("beam_detail",f'{d["beam_width"]} mm beam',"Two M3 × 25 screws join the halves"),("keeper_detail","Bottom-entry keeper","Slide up with the notch facing the screw"),
            ("grid_detail","Side mounting","Solid below the centre of the V"),("drive","Drive section","Closing force bears on the solid saddle"),
            ("retainer","Exploded assembly","Frame, drive and moving jaw"),

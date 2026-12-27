@@ -44,7 +44,9 @@ travel={json.dumps(travel)};
 module spin() {{
     translate([0,0,{d['axis']}]) rotate([-360*travel[n],0,0]) translate([0,0,{-d['axis']}]) children();
 }}
-if(!moving && show_stock && mode=="tube") color("#859095") translate([0,0,{d['apex']}+diameter/sqrt(2)]) rotate([90,0,0]) difference(){{
+lip={d['half_v']};
+rise=diameter/2<=lip*sqrt(2)?diameter/sqrt(2):lip+sqrt(pow(diameter/2,2)-lip*lip);
+if(!moving && show_stock && mode=="tube") color("#859095") translate([0,0,{d['apex']}+rise]) rotate([90,0,0]) difference(){{
     cylinder(r=diameter/2,h=120,center=true); cylinder(r=diameter/2-2,h=122,center=true);
 }}
 if(!moving && show_stock && mode=="desk") color("#D7A26A") translate([{-d['table_depth']},-55,{d['apex']+d['half_v']}]) cube([86,110,thickness]);

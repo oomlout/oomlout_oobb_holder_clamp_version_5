@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import numpy as np
 import trimesh as tm
-from working_fancy_assembly import SIDE, jaw_from_bed, matrix, meshes, pose, scene, workpiece, overlaps
+from working_fancy_assembly import SIDE, tube_height, jaw_from_bed, matrix, meshes, pose, scene, workpiece, overlaps
 from working_fancy import ROOT
 
 
@@ -21,8 +21,8 @@ def arm_case(mesh,d,**kwargs):
     E=kwargs.get("modulus",d["screen_modulus_mpa"])
     nu=kwargs.get("poisson",d["screen_poisson"])
     t=d["arm_thickness"]
-    # Sample the material around the pin below the counterbore.
-    section=mesh.section([0,0,1],[0,0,d["pad_sink"]+2.25])
+    # Sample between the shoulder of the beam screw and the inner shoe nut.
+    section=mesh.section([0,0,1],[0,0,min(t-.15,d["shoe_lug_front"]-d["shoe_counter"]-1)])
     rings=[p[:,:2] for p in section.discrete]
     poly=sh.build_area(sh.MultiLineString(rings)).simplify(.025)
     if poly.geom_type!="Polygon" or len(poly.interiors)!=8:
@@ -51,7 +51,7 @@ def arm_case(mesh,d,**kwargs):
     ix=(tri[:,:,None]*2+[0,1]).reshape(-1,6)
     K=coo_matrix((ke.ravel(),(np.repeat(ix,6,axis=1).ravel(),np.tile(ix,6).ravel())),shape=(2*len(xy),)*2).tocsr()
     pivot=np.linalg.norm(xy,axis=1)<d["bore_r"]+.12
-    shoe=np.linalg.norm(xy-[d["arm_length"],0],axis=1)<d["m3_r"]+.12
+    shoe=np.linalg.norm(xy-[d["arm_length"],0],axis=1)<d["bore_r"]+.12
     b=m.radians(d["slot_angle"])
     tangent=np.array([m.cos(b),-m.sin(b)])
     along=np.array([-m.sin(b),-m.cos(b)])
@@ -81,7 +81,6 @@ def study(folder,d):
     for case in d["variants"]:
         if case["name"]=="reinforced":
             case=dict(name=case["name"],**{k:d[k] for k in ("arm_thickness","web","tail_radius")})
-        case=dict(case,shoe_boss=d["arm_thickness"]+d["shoe_boss"]-case["arm_thickness"])
         variant={**d,**case}
         path=work/(case["name"]+".scad")
         code=(folder/"3dpr_front.scad").read_text(encoding="utf8")
@@ -107,31 +106,33 @@ def base_pins(d,**kwargs):
 
 
 def down_pins(d,**kwargs):
-    """Allow for the corners of an M6 hex head at any angle and a 6 mm socket head in the V."""
-    radius=kwargs.get("gauge_radius",3.1)
-    head=kwargs.get("head_radius",5.85)
+    """A nominal shank from below stops just inside the top surface."""
+    radius=kwargs.get("gauge_radius",3)
     reach=kwargs.get("below_base",10)
-    pitch=d["pitch"]
     gauges={}
-    for row,height in (("web",4.1),("v",6.1)):
+    pitch=d["pitch"]
+    for row,level in (("web",d["web"]),("v",d["apex"])):
         x=d[f"down_{row}_x"]
-        z=d[f"down_{row}_seat"]
-        profile=[[0,-reach],[radius,-reach],[radius,z],[head,z],[head,z+height],[0,z+height]]
         for y in (-pitch,0,pitch):
-            gauges[f"down_{x}_{y}"]=tm.creation.revolve(profile,sections=64).apply_translation([x,y,0])
+            height=level+reach-.25
+            pin=tm.creation.cylinder(radius,height,sections=48)
+            gauges[f"down_{x}_{y}"]=pin.apply_translation([x,y,height/2-reach])
     return gauges
 
 
-def check_downward(pins,parts):
-    # The two sets of gauges occupy the same crossings. Check them separately.
-    # Only add nearby pairs to the boolean test to keep the motion sweep fast.
-    bounds={k:v.bounds for k,v in parts.items()}
-    for name,pin in pins.items():
-        nearby={k:parts[k] for k,b in bounds.items()
-                if np.all(pin.bounds[1]>b[0]) and np.all(pin.bounds[0]<b[1])}
-        for k,part in nearby.items():
-            if overlaps({name:pin,k:part}):
-                raise ValueError(("Downward bolt interference",name,k))
+def check_base_nuts(parts,d,**kwargs):
+    step=kwargs.get("step",.5)
+    for key,nut in parts.items():
+        if not key.startswith("base_nuts_"):continue
+        level=d["web"] if "_web_" in key else d["apex"]
+        if nut.bounds[1,2]>level:raise ValueError(("Proud nut",key))
+        for dz in np.arange(0,d["half_v"]+d["nut_depth"]+4,step):
+            if overlaps(dict(nut=nut.copy().apply_translation([0,0,dz]),host=parts["saddle"])):
+                raise ValueError(("Obstructed top entry",key,dz))
+        twist=tm.transformations.rotation_matrix(m.pi/6,[0,0,1],nut.bounds.mean(axis=0))
+        for bad in (nut.copy().apply_transform(twist),nut.copy().apply_translation([0,0,-.1])):
+            if not overlaps(dict(nut=bad,host=parts["saddle"])):
+                raise ValueError(("Check nut retention",key))
 
 
 def check_motion(folder,d,loaded,**kwargs):
@@ -139,15 +140,13 @@ def check_motion(folder,d,loaded,**kwargs):
     start=m.degrees(pose(d,"tube",d["tube_range"][0])[0])
     # Sweep the entire empty stroke with the shoe level, including the space
     # above the largest tube. Check the slotted joint against its pitch line.
-    pins=base_pins(d)
-    downward=down_pins(d)
+    pins={**base_pins(d),**down_pins(d)}
     rows=[]
     for angle in np.linspace(start,d["jaw_stop"],samples+1):
         case={**d,"jaw_stop":float(angle)}
         parts,_=meshes(folder,case,kind="open",size=0,loaded=loaded)
         issues=overlaps({**parts,**pins})
         if issues:raise ValueError((angle,issues))
-        check_downward(downward,{k:parts[k] for k in ("front","back","shoe","carrier","carrier_nut_0")})
         journal=parts["carrier"].bounds.mean(axis=0)
         slot=m.radians(angle-d["slot_angle"])
         delta=journal[[0,2]]-[d["pivot_x"],d["pivot_z"]]
@@ -217,7 +216,7 @@ def check_grid(parts,d,**kwargs):
         raise ValueError("Use M3 countersunk screws of 25 mm or shorter")
     pitch=d["pitch"]
     m6=d["free_bores"]
-    if sorted(m6+[d["down_v_x"]])!=[d["upright_x"]+i*pitch for i in range(d["width"])] or d["down_web_x"] not in m6:
+    if sorted(m6+[d["down_v_x"],d["down_web_x"]])!=[d["upright_x"]+i*pitch for i in range(d["width"])]:
         raise ValueError("Irregular cheek pitch")
     for screw in d["cheek_bores"]:
         if not np.isclose(min(abs(x-screw) for x in m6),pitch/2):
@@ -247,11 +246,11 @@ def check_grid(parts,d,**kwargs):
         engagement.append(round(float(beyond),3))
         if beyond<1:
             raise ValueError("Tie screw fails to engage nut fully")
-    def probe(x,z,r,length,y=0):
+    def probe(x,z,r,length,y=0,hosts=parts):
         gauge=tm.creation.cylinder(r,length,sections=64)
         gauge.apply_transform(tm.transformations.rotation_matrix(m.pi/2,[1,0,0]))
         gauge.apply_translation([x,y,z])
-        for key,part in parts.items():
+        for key,part in hosts.items():
             if overlaps(dict(host=part,gauge=gauge)):
                 raise ValueError(("Grid interference",key,x,y,z,r))
     ux=d["upright_x"]
@@ -278,20 +277,25 @@ def check_grid(parts,d,**kwargs):
         probe(ux,h,1.5,depth,y)
         for x in middle:
             probe(x,base,1.5,depth,y)
-        depth=d["cheek"]+d["upright_m6_depth"]-1.5
-        for sign in (-1,1):
-            probe(ux,h+sign*pitch/2,3,depth,side*(d["depth"]-depth)/2)
+    # These two holes intentionally intersect the jam-nut envelope. Test the bare frame.
+    frame={key:parts[key] for key in ("near","saddle","far")}
+    for sign in (-1,1):
+        probe(ux,h+sign*pitch/2,radius,d["depth"]+4,hosts=frame)
+        probe(ux,h+sign*pitch/2,3,d["depth"]+4,
+              hosts={k:v for k,v in parts.items() if not k.startswith("jam_")})
     downward=down_pins(d)
-    check_downward(downward,parts)
+    check_base_nuts(parts,d)
+    issues=overlaps({**parts,**downward})
+    if issues:raise ValueError(("Check base threads",issues))
     return dict(through_axes=len(axes),gauge_diameter_mm=2*radius,
                 beam_width_mm=round(float(beam_width),3),fork_width_mm=round(float(fork_width),3),
                 tie_past_nut_mm=engagement,downward_axes=len(downward),
-                down_web_head_height_mm=4.1,down_v_head_height_mm=6.1,
+                nut_recess_mm=round(d["nut_depth"]-5,3),shared_drive_axes=2,
                 base_through_mm=m6,base_height_mm=base,
                 m3_through_axes=len(minor),m3_gauge_diameter_mm=3.1,
                 upright_m6_mm=large.tolist(),upright_m3_mm=small.tolist(),
                 row_m3_each_side=len(middle),row_m3_test_depth_mm=d["cheek"]-.25,
-                upright_m6_test_depth_mm=depth,
+                upright_m6_test_depth_mm=d["depth"]/2-d["drive_radius"]-1,
                 half_pitch_mm=pitch/2,countersunk_m3_mm=sorted(screws))
 
 
@@ -329,14 +333,21 @@ def check_joints(folder,d,**kwargs):
             nut=parts[key].copy().apply_translation([0,sign*offset,0])
             if overlaps(dict(nut=nut,host=parts[host])):raise ValueError((key,offset))
     seats={}
-    for key,nut,home,entry in (("pivot_0","pivot_nut_0","pivot_home",d["depth"]/2-d["cheek"]),
-                               ("padpin_0","pad_nut_0","pad_home",d["depth"]/2-d["cheek"]-.5-d["arm_thickness"]-d["shoe_boss"])):
+    for key,nut,outer,front,rear,hosts in (
+            ("pivot_0","pivot_nut_0",d["depth"]/2,d["cheek"],d["cheek"],("near","front","back","far")),
+            ("padpin_0","pad_nut_0",d["beam_width"]/2,d["shoe_lug_front"],d["shoe_lug_back"],("front","shoe","back"))):
         tip=parts[key].bounds[1,1]
-        seat=tip-entry
-        clearance=d[home]-seat
-        if not (seat>3 and clearance>.5 and parts[nut].bounds[1,1]<=-entry):
-            raise ValueError(f"Check {key} socket and near nut")
-        seats[key]=dict(engagement_mm=round(seat,3),bottom_gap_mm=round(clearance,3))
+        seat=min(tip,outer)-(outer-rear)
+        if not (seat>3 and parts[nut].bounds[1,1]<=front-outer):
+            raise ValueError(f"Check {key} engagement and near nut")
+        # Check both exits independently of the chosen bolt length.
+        x,_,z=parts[key].bounds.mean(axis=0)
+        gauge=tm.creation.cylinder(radius=3.25,sections=64,
+            segment=[[x,-outer-1,z],[x,outer+1,z]])
+        for host in hosts:
+            if overlaps(dict(gauge=gauge,host=parts[host])):
+                raise ValueError(f"Blocked {key} through hole in {host}")
+        seats[key]=dict(engagement_mm=round(seat,3),tip_from_outer_face_mm=round(tip-outer,3))
     # On closing, the barrel travels towards the wheel. Its reaction pushes
     # the screw in +X, towards the solid annular seat inside the saddle.
     if pose(d,"tube",min(d["tube_range"]))[-1]>=pose(d,"open",0)[-1]:
@@ -357,8 +368,7 @@ def check_joints(folder,d,**kwargs):
 
 def main(folder,d,**kwargs):
     loaded={r["role"]:tm.load_mesh(folder/("3dpr_"+r["role"]+".stl")) for r in d["pieces"]}
-    pins=base_pins(d)
-    downward=down_pins(d)
+    pins={**base_pins(d),**down_pins(d)}
     all_rows=[]
     for kind,limits in (("tube",d["tube_range"]),("desk",d["desk_range"]),("open",[0,0])):
         for size in np.arange(limits[0],limits[1]+.1,.5):
@@ -366,10 +376,9 @@ def main(folder,d,**kwargs):
             body,groups=meshes(folder,d,kind=kind,size=size,loaded=loaded)
             if size:
                 body["work"]=workpiece(d,kind,size)
-                if abs(x)+d["shoe_half"]>d["half_v"] and kind=="desk":raise ValueError("Pad misses table")
+                if abs(x)+d["shoe_half"]>min(d["nose"],d["table_depth"]) and kind=="desk":raise ValueError("Pad misses table")
             issues=overlaps({**body,**pins})
             if issues:raise ValueError((kind,size,issues))
-            check_downward(downward,{k:body[k] for k in ("work","wedge","wedge_screw_0","wedge_nut_0") if k in body})
             radius=m.hypot(d["pivot_x"]-c,d["pivot_z"]-d["axis"])
             if not d["slot_start"]<=radius<=d["slot_end"]:raise ValueError("Pin at slot end")
             all_rows.append([kind,size,*[round(v,4) for v in [m.degrees(a),m.degrees(t),x,z,c,radius]],0])
@@ -383,7 +392,6 @@ def main(folder,d,**kwargs):
     stock=workpiece(d,"desk",board)
     for dx in np.arange(0,d["table_depth"]+d["nose"]+1,.5):
         test=stock.copy().apply_translation([dx,0,1])
-        check_downward(downward,{"board":test})
         issues=overlaps({k:jaws[k] for k in ["near","saddle","shoe","front","far","back","wedge"]}|{"board":test})
         if issues:raise ValueError(("board entry",dx,issues))
     # Sample entry over the rim and down the V using the largest tube.
@@ -393,8 +401,7 @@ def main(folder,d,**kwargs):
     lip=d["half_v"]
     for u in np.arange(0,lip+r+1,.5):
         h=lip+r if u>=lip else lip+m.sqrt(r*r-(lip-u)**2) if u>lip-r/m.sqrt(2) else u+m.sqrt(2)*r
-        entry=pipe.copy().apply_translation([u,0,h-m.sqrt(2)*r])
-        check_downward(downward,{"tube":entry})
+        entry=pipe.copy().apply_translation([u,0,h+d["apex"]-tube_height(d,r)])
         issues=overlaps({k:body[k] for k in ["near","saddle","shoe","front","far","back"]}|{"tube":entry})
         if issues:raise ValueError(issues)
     # A nut must pass its mouth and the parallel escape without spinning.
@@ -402,7 +409,6 @@ def main(folder,d,**kwargs):
                           ("wedge_nut_0","saddle",[1,0,0])]:
         for offset in range(1,32):
             trial=jaws[name].copy().apply_translation(np.array(vec)*offset)
-            check_downward(downward,{"nut":trial})
             if overlaps({"nut":trial,"host":jaws[host]}):raise ValueError((name,offset))
     tip,head=jaws["wedge_screw_0"].bounds[:,2]
     if head>=d["apex"]+d["half_v"] or tip>d["insert_nut_z"]-1:
@@ -412,6 +418,8 @@ def main(folder,d,**kwargs):
     jam_endplay=(d["drive_seat"]-2*d["jam_nut_thickness"])/2
     tip=d["rear"]-d["cover_thickness"]-d["wheel_standoff"]-d["wheel_depth"]+d["wheel_head"]+d["drive_length"]
     margin=tip-jam_endplay-(c+d["barrel_nut_start"]+d["nut_depth"])
+    if margin<1 or tip+jam_endplay>=-d["land_rear"]:
+        raise ValueError(("Drive reach",margin,tip+jam_endplay))
     assert 0<jam_endplay<d["wheel_standoff"] and d["drive_radius"]>10/m.sqrt(3) and margin>0
     motion=check_motion(folder,d,loaded,**kwargs)
     trials=study(folder,d)

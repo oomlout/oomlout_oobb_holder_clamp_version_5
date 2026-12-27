@@ -9,19 +9,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -36,50 +38,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -92,20 +92,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -113,9 +111,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -125,9 +123,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -149,10 +154,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -162,14 +173,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -177,17 +190,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -215,12 +226,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -233,8 +243,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -244,8 +254,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -253,7 +261,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -261,7 +269,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -279,57 +287,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -352,7 +354,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -362,7 +364,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -380,7 +382,7 @@ module retainer(){
     }
 }
 
-translate([47.75,-29.75,0]) frame_side(true);
+translate([0,0,cheek]) rotate([180,0,0]) translate([50.25,-29.75,0]) frame_side(true);
 
 }
 color("#00B1B7") translate([-56,85,0]) print_near();
@@ -395,19 +397,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -422,50 +426,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -478,20 +480,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -499,9 +499,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -511,9 +511,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -535,10 +542,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -548,14 +561,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -563,17 +578,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -601,12 +614,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -619,8 +631,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -630,8 +642,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -639,7 +649,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -647,7 +657,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -665,57 +675,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -738,7 +742,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -748,7 +752,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -766,10 +770,10 @@ module retainer(){
     }
 }
 
-translate([47.75,-29.75,0]) frame_side(false);
+translate([0,0,cheek]) rotate([180,0,0]) mirror([1,0,0]) translate([50.25,-29.75,0]) frame_side(false);
 
 }
-color("#00B1B7") translate([40,85,0]) print_far();
+color("#00B1B7") translate([42,85,0]) print_far();
 module print_saddle() {
 // Dimensions in millimetres. Generated from the part definition.
 apex = 15;
@@ -781,19 +785,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -808,50 +814,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -864,20 +868,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -885,9 +887,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -897,9 +899,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -921,10 +930,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -934,14 +949,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -949,17 +966,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -987,12 +1002,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -1005,8 +1019,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -1016,8 +1030,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -1025,7 +1037,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -1033,7 +1045,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -1051,57 +1063,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -1124,7 +1130,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -1134,7 +1140,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -1152,7 +1158,7 @@ module retainer(){
     }
 }
 
-translate([30.0,23.5,0]) rotate([90,0,0]) fixed_saddle();
+translate([32.25,23.5,0]) rotate([90,0,0]) fixed_saddle();
 
 }
 color("#00B1B7") translate([-42,23,0]) print_saddle();
@@ -1653,19 +1659,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -1680,50 +1688,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -1736,20 +1742,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -1757,9 +1761,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -1769,9 +1773,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -1793,10 +1804,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -1806,14 +1823,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -1821,17 +1840,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -1859,12 +1876,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -1877,8 +1893,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -1888,8 +1904,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -1897,7 +1911,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -1905,7 +1919,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -1923,57 +1937,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -1996,7 +2004,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -2006,7 +2014,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -2024,10 +2032,10 @@ module retainer(){
     }
 }
 
-translate([-16,-11.5,0]) print_jaw(true);
+mirror([1,0,0]) translate([-16,5.5,0]) jaw(true);
 
 }
-color("#00B1B7") translate([-51,-44,0]) print_front();
+color("#00B1B7") translate([-56,-44,0]) print_front();
 module print_back() {
 // Dimensions in millimetres. Generated from the part definition.
 apex = 15;
@@ -2039,19 +2047,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -2066,50 +2076,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -2122,20 +2130,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -2143,9 +2149,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -2155,9 +2161,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -2179,10 +2192,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -2192,14 +2211,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -2207,17 +2228,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -2245,12 +2264,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -2263,8 +2281,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -2274,8 +2292,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -2283,7 +2299,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -2291,7 +2307,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -2309,57 +2325,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -2382,7 +2392,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -2392,7 +2402,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -2410,10 +2420,10 @@ module retainer(){
     }
 }
 
-translate([-16,-11.5,0]) print_jaw(false);
+translate([-16,5.5,0]) jaw(false);
 
 }
-color("#00B1B7") translate([33,-44,0]) print_back();
+color("#00B1B7") translate([24,-44,0]) print_back();
 module print_gate() {
 // Dimensions in millimetres. Generated from the part definition.
 apex = 15;
@@ -2425,19 +2435,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -2452,50 +2464,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -2508,20 +2518,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -2529,9 +2537,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -2541,9 +2549,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -2565,10 +2580,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -2578,14 +2599,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -2593,17 +2616,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -2631,12 +2652,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -2649,8 +2669,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -2660,8 +2680,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -2669,7 +2687,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -2677,7 +2695,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -2695,57 +2713,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -2768,7 +2780,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -2778,7 +2790,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -2811,19 +2823,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -2838,50 +2852,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -2894,20 +2906,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -2915,9 +2925,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -2927,9 +2937,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -2951,10 +2968,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -2964,14 +2987,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -2979,17 +3004,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -3017,12 +3040,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -3035,8 +3057,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -3046,8 +3068,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -3055,7 +3075,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -3063,7 +3083,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -3081,57 +3101,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -3154,7 +3168,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -3164,7 +3178,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -3197,19 +3211,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -3224,50 +3240,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -3280,20 +3294,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -3301,9 +3313,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -3313,9 +3325,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -3337,10 +3356,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -3350,14 +3375,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -3365,17 +3392,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -3403,12 +3428,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -3421,8 +3445,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -3432,8 +3456,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -3441,7 +3463,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -3449,7 +3471,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -3467,57 +3489,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -3540,7 +3556,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -3550,7 +3566,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -3583,19 +3599,21 @@ barrel_centre = 17.2;
 barrel_nut_start = -2.7;
 barrel_pin = 7;
 barrel_radius = 10;
-barrel_span = 45.6;
+barrel_span = 57.6;
+barrel_track_clearance = 0.5;
 base_z = 7.5;
 beam_round = 7;
-beam_width = 35;
+beam_width = 46;
 beam_x = 14.5;
 beam_z = 19;
 bore_r = 3.3;
 boss_depth = 3;
 boss_diameter = 14;
+bridge_layer = 0.3;
 cheek = 13.5;
 cheek_bores = [-67.5, -22.5];
 cheek_end = -3.5;
-cheek_mid = 31;
+cheek_mid = 38;
 cheek_shoulder = -35.5;
 cheek_step = 17.5;
 cheek_top = 58;
@@ -3610,50 +3628,48 @@ cover_width = 64;
 depth = 74;
 display_board = 50;
 display_tube = 50;
-down_head_r = 6.2;
-down_v_seat = 12.5;
 down_v_x = 0;
-down_web_seat = 10.9;
 down_web_x = -45;
-drive_length = 75;
-drive_radius = 7.3;
-drive_seat = 12.6;
+drive_length = 80;
+drive_radius = 7.7;
+drive_seat = 15;
 edge = 1.5;
 fork_clearance = 0.65;
-free_bores = [-75, -60, -45, -30, -15, 15];
-half_v = 20.5;
+free_bores = [-75, -60, -30, -15, 15];
+half_v = 17.5;
 height = 5;
 insert_nut_z = 15.8;
 insert_recess = 0.8;
+insert_tip_gap = 0.5;
 insert_width = 36;
 insert_x = 8.5;
 insert_y = -7.5;
 jam_nut_thickness = 5;
 jaw_stop = 58;
-land_rear = 23;
+land_rear = 22.5;
 load_case_n = 50;
 m3_r = 1.7;
-nose = 22;
+nose = 22.5;
 nut_depth = 5.55;
 nut_flats = 10.5;
-pad_home = 6.5;
-pad_sink = 9.6;
-pin_clearance = 1.8;
+pin_clearance = 3.3;
 pitch = 15;
-pivot_home = 11.5;
 pivot_nut_depth = 5.6;
 pivot_x = -42;
 pivot_z = 47;
 plate = 5;
-rear = -82;
+rear = -87;
 row_mounts = [-52.5, -37.5];
 screen_modulus_mpa = 2000;
 screen_poisson = 0.35;
-shoe_boss = 2.5;
-shoe_counter = 3;
-shoe_drop = 7;
+shoe_counter = 5.6;
+shoe_drop = 9.5;
 shoe_half = 9;
-shoe_width = 12.3;
+shoe_lug_back = 11;
+shoe_lug_front = 13;
+shoe_radius = 6.6;
+shoe_relief_radius = 13.6;
+shoe_width = 20.8;
 shoulder_depth = 0.8;
 shoulder_diameter = 12;
 side_bore_depth = 13.25;
@@ -3666,20 +3682,18 @@ slot_slack = 0.25;
 slot_start = 16.4;
 small_flats = 5.8;
 small_nut_depth = 3;
-table_depth = 22;
+table_depth = 20.5;
 tail_radius = 11.7;
-tie_nut_seat = 8.5;
-tie_sink = 5;
+tie_nut_seat = 14;
+tie_sink = 10.5;
 tip_angle = 55;
-tip_flat = 5.3;
-tip_r = 6.2;
+tip_flat = 7.6;
+tip_r = 8.3;
 tower_end = -63;
 tower_height = 42.5;
-upright_m6_depth = 8;
 upright_top = 52.5;
 upright_x = -75;
 v_edge = 0.4;
-v_floor = 19.25;
 web = 14.1;
 wheel_depth = 13;
 wheel_head = 4.4;
@@ -3687,9 +3701,9 @@ wheel_nut_seat = 7.5;
 wheel_radius = 16;
 wheel_screw_length = 12;
 wheel_screw_x = 10.5;
-wheel_standoff = 1.8;
+wheel_standoff = 4.3;
 width = 7;
-// Local XY is the load plane. Rotate the beam and saddle into their print orientations.
+// Local XY is the load plane. The flat arm faces lie on the bed.
 $fn=64;
 eps=0.04;
 core=depth-2*cheek;
@@ -3699,9 +3713,16 @@ module bore(p,r,h) { translate([p.x,p.y,-1]) cylinder(h=h+2,r=r); }
 module along_x(x,y,z,r,h) { translate([x,y,z]) rotate([0,90,0]) cylinder(r=r,h=h); }
 module along_y(x,y,z,r,h) { translate([x,y,z]) rotate([-90,0,0]) cylinder(r=r,h=h); }
 module hex_pocket(flat,h,overhang=true){
-    // A flat bridge at the roof of a horizontal hex, with no support down the tap.
-    assert(overhang);
     cylinder(h=h,r=flat/sqrt(3),$fn=6);
+    // Same two crossing bridge layers at both ends as OOBB's oobb_overhang.
+    if(overhang){
+        width=flat>8?5.75:3.5;
+        length=flat>8?10:6.5;
+        for(s=[-1,1]) translate([0,0,s>0?h:0]) scale([1,1,s]){
+            translate([-width/2,-length/2,-eps]) cube([width,length,bridge_layer+eps]);
+            translate([-width/2,-width/2,bridge_layer-eps]) cube([width,width,bridge_layer+eps]);
+        }
+    }
 }
 module countersink(x,y,h){
     bore([x,y],m3_r,h);
@@ -3723,10 +3744,16 @@ module upright(){
     }
 }
 module upright_through(h) {
-    for(z=[base_z+pitch:pitch:upright_top])
-        if(abs(z-axis)>pitch/2) bore([upright_x,z],bore_r,h);
+    for(z=[base_z+pitch:pitch:upright_top]) bore([upright_x,z],bore_r,h);
     for(z=[base_z+pitch/2:pitch:upright_top])
         if(z!=axis) bore([upright_x,z],m3_r,h);
+}
+// The barrel slides parallel to the drive. A circular journal sweeps a capsule in each wall.
+module journal_path(extra) {
+    hull() for(a=[0,jaw_stop]){
+        u=pivot_x+(pivot_z-axis)*tan(a-slot_angle);
+        translate([u,axis]) circle(r=barrel_pin+extra);
+    }
 }
 module frame_side(front=true) {
     difference(){
@@ -3736,14 +3763,16 @@ module frame_side(front=true) {
                 [cheek_shoulder,cheek_top],[upright_x,cheek_top],
                 [keeper_front,tower_height+4]]);
             upright();
+            journal_path(2.5);
         }
         // Both rails are open at the underside and stop just above the keeper.
         translate([rear-cover_thickness-slot_slack,-1,-1])
             cube([cover_thickness+2*slot_slack,axis+cover_height/2+slot_slack+1,cover_width/2-mid+slot_slack+1]);
         upright_through(cheek);
+        translate([0,0,-eps]) linear_extrude(barrel_span/2-mid+barrel_track_clearance+eps)
+            journal_path(barrel_track_clearance);
         bore([upright_x,axis],m3_r,cheek);
         translate([upright_x,axis,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
-        for(s=[-1,1]) bore([upright_x,axis+s*pitch/2],bore_r,cheek);
         for(u=row_mounts){
             bore([u,base_z],m3_r,cheek);
             translate([u,base_z,-eps]) hex_pocket(small_flats,small_nut_depth+eps,overhang=true);
@@ -3751,17 +3780,15 @@ module frame_side(front=true) {
         bore([-pitch/2,base_z],m3_r,cheek);
         for (u=cheek_bores) countersink(u,base_z,cheek);
         for (u=free_bores) if (u<cheek_end) bore([u,base_z],bore_r,cheek);
-        translate([pivot_x,pivot_z,-eps]) if(front) {
-            cylinder(r=bore_r,h=cheek+1);
+        bore([pivot_x,pivot_z],bore_r,cheek);
+        if(front) translate([pivot_x,pivot_z,-eps])
             rotate([0,0,30]) hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
-        } else cylinder(r=bore_r,h=pivot_home+eps);
     }
 }
 // The side face is accessible before fitting the cheek. Keep the two
 // half-pitch mounts and the sideways keeper nut separate from the screw.
 module upright_seats(){
     for(s=[-1,1]) translate([upright_x,axis+s*pitch/2,-eps]){
-        cylinder(h=upright_m6_depth+eps,r=bore_r);
         hex_pocket(nut_flats,pivot_nut_depth+eps,overhang=true);
     }
     along_x(rear-1,axis,mid-cover_spacing,m3_r,tower_end-rear+2);
@@ -3789,12 +3816,11 @@ module fork_relief(angle) {
     for (z=[-eps,core-reach])
         translate([u,v,z]) cylinder(r=tail_radius+fork_clearance,h=reach+eps);
 }
-module down_bore(u,y,top){
-    // A straight clearance hole with a level bearing face for a flat-bottomed head.
-    // Stagger the facets so the transverse and vertical cutters share no tangent edges.
-    translate([u,-1,mid-y]) rotate([-90,0,0]) rotate([0,0,180/$fn])
-        cylinder(r=bore_r,h=top+1+eps);
-    along_y(u,top,mid-y,down_head_r,seat-top+1);
+module down_mount(u,y,top){
+    // Drop in from above. The V seats end below the lowest point of both slopes.
+    along_y(u,-1,mid-y,bore_r,top+1);
+    translate([u,top-nut_depth,mid-y]) rotate([-90,0,0])
+        hex_pocket(nut_flats,seat-top+nut_depth+eps,overhang=true);
 }
 module fixed_saddle() {
     difference(){
@@ -3807,8 +3833,8 @@ module fixed_saddle() {
         }
         for(u=free_bores) bore([u,base_z],bore_r,core);
         for(y=[-pitch,0,pitch]){
-            down_bore(down_web_x,y,down_web_seat);
-            down_bore(down_v_x,y,down_v_seat);
+            down_mount(down_web_x,y,web);
+            down_mount(down_v_x,y,apex);
         }
         for(s=[-1,1]) bore([s*pitch/2,base_z],m3_r,core);
         upright_through(core);
@@ -3818,8 +3844,6 @@ module fixed_saddle() {
         fork_relief(jaw_stop);
         translate([pivot_x+(pivot_z-axis)*tan(jaw_stop-slot_angle),axis,-eps])
             cylinder(h=core+2*eps,r=barrel_radius+fork_clearance);
-        // Clearance behind the rear land for the end of the M6 drive.
-        along_x(-land_rear-1,axis,mid,bore_r,5);
         for(u=cheek_bores) {
             cheek_mount(u);
             translate([0,0,core]) mirror([0,0,1]) cheek_mount(u);
@@ -3827,7 +3851,7 @@ module fixed_saddle() {
         along_x(rear-1,axis,mid,drive_radius,drive_seat+1);
         along_x(rear-1,axis,mid,bore_r,tower_end-rear+2);
         // Enter from the nose along the lane between two rows of downward bolts.
-        along_y(insert_x,insert_nut_z-2,mid-insert_y,m3_r,seat);
+        along_y(insert_x,insert_nut_z-5,mid-insert_y,m3_r,seat);
         translate([insert_x,insert_nut_z,mid-insert_y]){
             rotate([-90,0,0]) hex_pocket(small_flats,small_nut_depth,overhang=true);
             translate([0,0,-small_flats/2]) cube([nose-insert_x+eps,small_nut_depth,small_flats]);
@@ -3835,7 +3859,7 @@ module fixed_saddle() {
     }
 }
 module square_profile(){
-    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[v_floor-apex,v_floor],[apex-v_floor,v_floor],[-half_v,seat],
+    polygon([[rear,0],[nose,0],[nose,seat],[half_v,seat],[0,apex],[-half_v,seat],
         [-land_rear,seat],[-land_rear,web],[tower_end,web],[tower_end,tower_height],[rear,tower_height]]);
 }
 module beam_profile() {
@@ -3853,57 +3877,51 @@ module tip_profile() {
         rotate(-tip_angle) translate([-2*tip_r,-tip_flat-2*tip_r]) square([4*tip_r,2*tip_r]);
     }
 }
-module jaw_web(inset) {
-    // Both faces taper together to preserve the thickness of each arm.
-    hi=beam_z-beam_round;
-    lo=hi-inset;
-    span=arm_length+slot_end+2*tail_radius;
-    intersection(){
-        linear_extrude(arm_thickness+inset) union(){
-            beam_profile();
-            rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
-            hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
-            hull(){
-                translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
-                translate([arm_length,0]) tip_profile();
-            }
+module jaw_web() {
+    // A single continuous centre face carries the load between the two pivots.
+    linear_extrude(beam_width/2) union(){
+        beam_profile();
+        rotate(-slot_angle) hull() for(t=[0,slot_end]) translate([0,-t]) circle(r=tail_radius);
+        hull(){circle(r=tail_radius); translate([beam_x,beam_z]) circle(r=beam_round);}
+        hull(){
+            translate([beam_x+2*pitch,beam_z]) circle(r=beam_round);
+            translate([arm_length,0]) tip_profile();
         }
-        translate([-span,0,0]) rotate([90,0,90]) linear_extrude(2*span)
-            polygon([[-span,0],[lo,0],[hi,inset],[span,inset],[span,arm_thickness+inset],
-                     [hi,arm_thickness+inset],[lo,arm_thickness],[-span,arm_thickness]]);
     }
+}
+module drive_sweep() {
+    // Leave room for the stationary M6 shaft as the full-width arm rotates past it.
+    count=ceil(jaw_stop/5);
+    for(i=[0:count-1]) hull() for(j=[i,i+1])
+        rotate(-j*jaw_stop/count)
+            along_x(rear-pivot_x,axis-pivot_z,track,bore_r+fork_clearance/2,-rear-land_rear);
 }
 module jaw(front=true) {
-    inset=track-beam_width/2;
-    assert(inset>=0 && beam_width/2>=arm_thickness && beam_z-beam_round-inset>=tip_r);
+    lug=front?shoe_lug_front:shoe_lug_back;
+    assert(beam_width==2*track && track>=max(lug,arm_thickness));
+    assert(beam_width-shoe_lug_front-shoe_lug_back>shoe_width);
+    assert(shoe_lug_front>shoe_counter);
     difference(){
-        union(){
-            jaw_web(inset);
-            translate([0,0,inset]) linear_extrude(beam_width/2) beam_profile();
-            translate([arm_length,0,arm_thickness-eps])
-                linear_extrude(shoe_boss+eps) tip_profile();
-        }
-        bore([0,0],bore_r,arm_thickness);
-        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,arm_thickness);
+        jaw_web();
+        // Open just the two swept regions on the inside of each half.
+        rotate(-slot_angle) hull() for(t=[pivot_z-axis,slot_end])
+            translate([0,-t,arm_thickness]) cylinder(r=tail_radius+fork_clearance,h=track-arm_thickness+eps);
+        drive_sweep();
+        translate([arm_length,0,lug]) cylinder(r=shoe_relief_radius,h=track-lug+eps);
+        bore([0,0],bore_r,track);
+        rotate(-slot_angle) hull() for(t=[slot_start,slot_end]) bore([0,-t],slot_radius,track);
         for(i=[0:2]) bore([beam_x+i*pitch,beam_z],bore_r,track);
         for(x=[beam_x+.5*pitch,beam_x+1.5*pitch]){
-            if(front) recessed_screw(x,beam_z,inset+tie_sink);
+            if(front) recessed_screw(x,beam_z,tie_sink);
             else {
                 bore([x,beam_z],m3_r,track);
-                translate([x,beam_z,inset-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
+                translate([x,beam_z,-eps]) hex_pocket(small_flats,tie_nut_seat+eps,overhang=true);
             }
         }
-        if(front) {
-            recessed_screw(arm_length,0,pad_sink);
-            translate([arm_length,0,arm_thickness+shoe_boss-shoe_counter])
-                hex_pocket(small_flats,shoe_counter+eps,overhang=true);
-        } else {
-            translate([arm_length,0,arm_thickness+shoe_boss-pad_home]) cylinder(r=pin_clearance,h=pad_home+eps);
-        }
+        bore([arm_length,0],pin_clearance,lug);
+        if(front) translate([arm_length,0,lug-shoe_counter])
+            hex_pocket(nut_flats,shoe_counter+eps,overhang=true);
     }
-}
-module print_jaw(front){
-    translate([0,0,beam_z+beam_round]) rotate([-90,0,0]) jaw(front);
 }
 module barrel() {
     difference(){
@@ -3926,7 +3944,7 @@ module barrel() {
 module shoe(){
     difference(){
         linear_extrude(shoe_width) hull(){
-            circle(r=5.25);
+            circle(r=shoe_radius);
             for(s=[-1,1]) translate([s*(shoe_half-1.2),1.2-shoe_drop])circle(r=1.2);
         }
         bore([0,0],pin_clearance,shoe_width);
@@ -3936,7 +3954,7 @@ module table_insert(){
     difference(){
         linear_extrude(insert_width) intersection(){
             polygon([[-half_v,seat],[0,apex],[half_v,seat]]);
-            translate([-half_v,v_floor+.45]) square([2*half_v,seat-v_floor-.45]);
+            translate([-half_v,apex+insert_tip_gap]) square([2*half_v,half_v-insert_tip_gap]);
         }
         along_y(insert_x,0,insert_width/2-insert_y,m3_r,seat+1);
         translate([insert_x,seat-insert_recess-1.85,insert_width/2-insert_y]) rotate([-90,0,0]){
@@ -3954,7 +3972,7 @@ module retainer(){
     }
 }
 
-translate([0,-25.25,0]) table_insert();
+translate([0,-23.75,0]) table_insert();
 
 }
 color("#00B1B7") translate([52,-91,0]) print_wedge();

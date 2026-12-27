@@ -35,18 +35,18 @@
     "logo_symbol_subpaths": 3,
     "details_title": "Print and assembly",
     "details": [
-      "Print the load-bearing arms on their broad faces. Check the barrel slides freely in both slots.",
-      "Fit optional downward M6 bolts first. Use low heads under the fork. Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
-      "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Leave the bottom row of M6 holes open.",
+      "Print both arms and both cheeks with their outer faces down. Check that the barrel slides freely in both slots.",
+      "Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
+      "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Load both rows of three M6 nuts from above.",
       "Slide one M6 nut down through the barrel slot. Face the thread towards the drive block.",
-      "Press one M3 nut into the inner face of the front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
-      "Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
-      "Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through the near nut into the blind rear seat. Tighten against the near lug. Check the shoe swings freely.",
-      "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut into the blind socket.",
+      "Press one M6 nut into the inner face of the thicker front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
+      "Seat two M3 nuts in the rear pockets. Draw the 46 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
+      "Fit the swivel shoe between the lugs. Turn an M6 x 40 hex set screw through the near nut and into the through hole in the rear lug. Tighten against the near lug. Check the shoe swings freely.",
+      "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut and into the rear cheek's through hole.",
       "Fit two M3 nuts at the shoulder. Seat the hex head of the fully threaded M6 screw in the other face.",
       "Line up the knurls and fit the cap with the two M3 \u00d7 12 screws. Check the head cannot slip.",
-      "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to 27.7 mm from under the screw head. Leave the keeper off.",
-      "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 20 screws.",
+      "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 21.4 to 31.4 mm from under the screw head. Leave the keeper off.",
+      "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 25 screws.",
       "With the V bare, open the jaw only until the tube fits. Centre the pad. Close by hand and stop at first firm contact.",
       "Slide an M3 nut in from the tip below the V. Align the insert hole with the nut. Fit an M3 \u00d7 20 screw from above. Check that the head sits below the flat face.",
       "The 12 mm contact face projects 0.8 mm beyond the standoff. Centre the nut pair and check that the rim clears the retainer through a full turn.",
@@ -261,20 +261,20 @@
     },
     "drive": {
       "key": "drive",
-      "name": "M6 \u00d7 75 hex set screw",
-      "id": "hardware_set_screw_m6_75_mm_length",
+      "name": "M6 \u00d7 80 hex set screw",
+      "id": "hardware_set_screw_m6_80_mm_length",
       "quantity": 1,
-      "md5": "6f45126c6f209394eb152e3718dfb8f1",
-      "md5_6_alpha": "4caoix",
-      "short_url": "https://oom.lt/a/4caoix",
-      "short_label": "oom.lt/a/4caoix",
-      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length"
+      "md5": "d3637ca222636e17bd491971ed18feca",
+      "md5_6_alpha": "88xh8q",
+      "short_url": "https://oom.lt/a/88xh8q",
+      "short_label": "oom.lt/a/88xh8q",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
     },
     "insert": {
       "key": "insert",
       "name": "M3 \u00d7 25 countersunk screw",
       "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
-      "quantity": 7,
+      "quantity": 8,
       "md5": "e3cd4677d5af0362a39b031e37813ee4",
       "md5_6_alpha": "8vzgma",
       "short_url": "https://oom.lt/a/8vzgma",
@@ -285,7 +285,7 @@
       "key": "long",
       "name": "M3 \u00d7 20 countersunk screw",
       "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
-      "quantity": 3,
+      "quantity": 1,
       "md5": "c5188373a5b20a13a3b281d530b25c6a",
       "md5_6_alpha": "7oupvw",
       "short_url": "https://oom.lt/a/7oupvw",
@@ -296,7 +296,7 @@
       "key": "m3",
       "name": "M3 hex nut",
       "id": "hardware_nut_m3",
-      "quantity": 18,
+      "quantity": 17,
       "md5": "632d2f1cf592d38bafebf6dcced02499",
       "md5_6_alpha": "3vb5bz",
       "short_url": "https://oom.lt/a/3vb5bz",
@@ -307,7 +307,7 @@
       "key": "m6",
       "name": "M6 hex nut",
       "id": "hardware_nut_m6",
-      "quantity": 8,
+      "quantity": 15,
       "md5": "0c5aa07f0758332d210758db9c5a2270",
       "md5_6_alpha": "hcpsye",
       "short_url": "https://oom.lt/a/hcpsye",
@@ -325,6 +325,17 @@
       "short_label": "oom.lt/a/11eclq",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_70_mm_length"
     },
+    "shoe_pin": {
+      "key": "shoe_pin",
+      "name": "M6 \u00d7 40 hex set screw",
+      "id": "hardware_set_screw_m6_40_mm_length",
+      "quantity": 1,
+      "md5": "daedfa62768527b72c231b3f960247e6",
+      "md5_6_alpha": "8jit6m",
+      "short_url": "https://oom.lt/a/8jit6m",
+      "short_label": "oom.lt/a/8jit6m",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_40_mm_length"
+    },
     "short": {
       "key": "short",
       "name": "M3 \u00d7 12 countersunk screw",
@@ -339,7 +350,7 @@
   },
   "steps": [
     {
-      "action": "Fit optional downward M6 bolts first. Use low heads under the fork. Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
+      "action": "Seat two M3 nuts low on each cheek and one at wheel height. Fit the front pivot nut.",
       "add": [
         "near",
         "far",
@@ -423,14 +434,20 @@
       }
     },
     {
-      "action": "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Leave the bottom row of M6 holes open.",
+      "action": "Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright and slide one M3 nut between them for the keeper. Load both rows of three M6 nuts from above.",
       "add": [
         "saddle",
         "side_nuts",
         "gate_nuts",
-        "tower_nuts"
+        "tower_nuts",
+        "base_nuts"
       ],
       "offsets": {
+        "base_nuts": [
+          0,
+          0,
+          16
+        ],
         "side_nuts": [
           0,
           0,
@@ -443,7 +460,7 @@
       "loose_parts": {
         "saddle": 1,
         "m3": 6,
-        "m6": 4
+        "m6": 10
       },
       "instances": [
         "saddle",
@@ -461,6 +478,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "side_nuts_-1_0",
         "side_nuts_-1_1",
         "side_nuts_1_0",
@@ -543,6 +566,36 @@
           12,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          16
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          16
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          16
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          16
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          16
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          16
+        ],
         "side_nuts_-1_0": [
           0,
           0,
@@ -607,6 +660,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "side_nuts_-1_0",
         "side_nuts_-1_1",
@@ -695,6 +754,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -728,7 +817,7 @@
       }
     },
     {
-      "action": "Press one M3 nut into the inner face of the front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
+      "action": "Press one M6 nut into the inner face of the thicker front shoe lug. Slip both beam halves over the barrel journals. Bring the flat shoulders together.",
       "add": [
         "front",
         "back",
@@ -757,7 +846,7 @@
       "loose_parts": {
         "front": 1,
         "back": 1,
-        "m3": 1
+        "m6": 1
       },
       "instances": [
         "saddle",
@@ -778,6 +867,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "side_nuts_-1_0",
         "side_nuts_-1_1",
@@ -877,6 +972,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -915,7 +1040,7 @@
       }
     },
     {
-      "action": "Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
+      "action": "Seat two M3 nuts in the rear pockets. Draw the 46 mm beam together evenly with two M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.",
       "add": [
         "ties",
         "tie_nuts"
@@ -958,6 +1083,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "side_nuts_-1_0",
         "side_nuts_-1_1",
@@ -1061,6 +1192,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -1119,7 +1280,7 @@
       }
     },
     {
-      "action": "Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through the near nut into the blind rear seat. Tighten against the near lug. Check the shoe swings freely.",
+      "action": "Fit the swivel shoe between the lugs. Turn an M6 x 40 hex set screw through the near nut and into the through hole in the rear lug. Tighten against the near lug. Check the shoe swings freely.",
       "add": [
         "shoe",
         "padpin"
@@ -1141,7 +1302,7 @@
       "key": "step_06",
       "loose_parts": {
         "shoe": 1,
-        "insert": 1
+        "shoe_pin": 1
       },
       "instances": [
         "saddle",
@@ -1163,6 +1324,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "side_nuts_-1_0",
         "side_nuts_-1_1",
@@ -1272,6 +1439,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -1335,7 +1532,7 @@
       }
     },
     {
-      "action": "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut into the blind socket.",
+      "action": "Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw with the fully threaded M6 x 70 through the near nut and into the rear cheek's through hole.",
       "add": [
         "side_screws",
         "pivot"
@@ -1374,6 +1571,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "side_screws_-1_0",
         "side_nuts_-1_0",
@@ -1484,6 +1687,36 @@
           0
         ],
         "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
           0,
           0,
           0
@@ -1625,6 +1858,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "side_screws_-1_0",
@@ -1751,6 +1990,36 @@
           0
         ],
         "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
           0,
           0,
           0
@@ -1898,6 +2167,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "side_screws_-1_0",
@@ -2043,6 +2318,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -2136,7 +2441,7 @@
       }
     },
     {
-      "action": "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to 27.7 mm from under the screw head. Leave the keeper off.",
+      "action": "Lock two 5 mm M6 nuts together with thin spanners. Set the pair 21.4 to 31.4 mm from under the screw head. Leave the keeper off.",
       "add": [
         "jam"
       ],
@@ -2179,6 +2484,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "jam_0",
@@ -2326,6 +2637,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -2429,7 +2770,7 @@
       }
     },
     {
-      "action": "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 20 screws.",
+      "action": "Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below with the notch facing the shaft. Hold it against the stops and fit two M3 x 25 screws.",
       "add": [
         "gate",
         "long"
@@ -2451,7 +2792,7 @@
       "key": "step_11",
       "loose_parts": {
         "gate": 1,
-        "long": 2
+        "insert": 2
       },
       "instances": [
         "saddle",
@@ -2482,6 +2823,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "jam_0",
@@ -2640,6 +2987,36 @@
           0
         ],
         "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
           0,
           0,
           0
@@ -2783,6 +3160,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "jam_0",
@@ -2941,6 +3324,36 @@
           0
         ],
         "tower_nuts_1_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
           0,
           0,
           0
@@ -3111,6 +3524,12 @@
         "row_nuts_1_1",
         "tower_nuts_1_-1",
         "tower_nuts_1_1",
+        "base_nuts_web_-1",
+        "base_nuts_web_0",
+        "base_nuts_web_1",
+        "base_nuts_v_-1",
+        "base_nuts_v_0",
+        "base_nuts_v_1",
         "carrier_nut_0",
         "drive_0",
         "jam_0",
@@ -3288,6 +3707,36 @@
           0,
           0
         ],
+        "base_nuts_web_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_web_1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_-1": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_0": [
+          0,
+          0,
+          0
+        ],
+        "base_nuts_v_1": [
+          0,
+          0,
+          0
+        ],
         "carrier_nut_0": [
           0,
           0,
@@ -3404,8 +3853,8 @@
     "shoe",
     "wedge"
   ],
-  "physical_item_count": 51,
-  "print_layout_sha256": "a517f8fd48ebd5c1d61fa55eda12ff88a00cca6710e71440b4e70401236b86cf",
+  "physical_item_count": 57,
+  "print_layout_sha256": "f09d069490002c1ac63302e512581e94c672e5fb5ca1bfc3529775b33a44e1be",
   "summary_inventory": {
     "printed": [
       {
@@ -3610,20 +4059,20 @@
     "hardware": [
       {
         "key": "drive",
-        "name": "M6 \u00d7 75 hex set screw",
-        "id": "hardware_set_screw_m6_75_mm_length",
+        "name": "M6 \u00d7 80 hex set screw",
+        "id": "hardware_set_screw_m6_80_mm_length",
         "quantity": 1,
-        "md5": "6f45126c6f209394eb152e3718dfb8f1",
-        "md5_6_alpha": "4caoix",
-        "short_url": "https://oom.lt/a/4caoix",
-        "short_label": "oom.lt/a/4caoix",
-        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_75_mm_length"
+        "md5": "d3637ca222636e17bd491971ed18feca",
+        "md5_6_alpha": "88xh8q",
+        "short_url": "https://oom.lt/a/88xh8q",
+        "short_label": "oom.lt/a/88xh8q",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_80_mm_length"
       },
       {
         "key": "insert",
         "name": "M3 \u00d7 25 countersunk screw",
         "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
-        "quantity": 7,
+        "quantity": 8,
         "md5": "e3cd4677d5af0362a39b031e37813ee4",
         "md5_6_alpha": "8vzgma",
         "short_url": "https://oom.lt/a/8vzgma",
@@ -3634,7 +4083,7 @@
         "key": "long",
         "name": "M3 \u00d7 20 countersunk screw",
         "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
-        "quantity": 3,
+        "quantity": 1,
         "md5": "c5188373a5b20a13a3b281d530b25c6a",
         "md5_6_alpha": "7oupvw",
         "short_url": "https://oom.lt/a/7oupvw",
@@ -3645,7 +4094,7 @@
         "key": "m3",
         "name": "M3 hex nut",
         "id": "hardware_nut_m3",
-        "quantity": 18,
+        "quantity": 17,
         "md5": "632d2f1cf592d38bafebf6dcced02499",
         "md5_6_alpha": "3vb5bz",
         "short_url": "https://oom.lt/a/3vb5bz",
@@ -3656,7 +4105,7 @@
         "key": "m6",
         "name": "M6 hex nut",
         "id": "hardware_nut_m6",
-        "quantity": 8,
+        "quantity": 15,
         "md5": "0c5aa07f0758332d210758db9c5a2270",
         "md5_6_alpha": "hcpsye",
         "short_url": "https://oom.lt/a/hcpsye",
@@ -3673,6 +4122,17 @@
         "short_url": "https://oom.lt/a/11eclq",
         "short_label": "oom.lt/a/11eclq",
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_70_mm_length"
+      },
+      {
+        "key": "shoe_pin",
+        "name": "M6 \u00d7 40 hex set screw",
+        "id": "hardware_set_screw_m6_40_mm_length",
+        "quantity": 1,
+        "md5": "daedfa62768527b72c231b3f960247e6",
+        "md5_6_alpha": "8jit6m",
+        "short_url": "https://oom.lt/a/8jit6m",
+        "short_label": "oom.lt/a/8jit6m",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_40_mm_length"
       },
       {
         "key": "short",

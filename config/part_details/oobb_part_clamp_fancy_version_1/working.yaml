@@ -20,28 +20,28 @@ evidence:
   testing: Bench trials only. Check nut clearances, creep, layer adhesion, slip, insert seating
     and thread engagement.
   exclusions: The two upper half-pitch holes are occupied by beam ties. Two lower ones hold the
-    cheeks. Omit the transverse hole below the V to leave the middle bolt seats solid.
-  iteration: Keep the 14 mm beam halves and hinge pins. Slide the keeper upwards into bottom-open
-    slots. Two M3 x 20 screws engage side-loaded nuts in the saddle.
+    cheeks. Omit transverse holes through the two rows of mounting nuts.
+  iteration: Each arm half meets the centreline along its length except at the moving barrel
+    and pad. Print the arms and both side plates outside down. The thicker pad lug holds
+    the near M6 nut. The keeper slides up and takes two M3 x 25 screws.
   pin_reference: oomlout_oobb_part_hinge_version_5 / concealed six bar / pivots A and B
   side_fixings: Independent M3 x 25 screws at half pitch on both cheeks. Bottom slots accept 5.5
     mm nuts across flats and block their corners.
-  jaw: Flat relief on both upper lugs and two short lands on the V support thick table edges.
+  jaw: Flat relief on both upper lugs and two 5 mm lands on the pointed V support table edges.
     Full screw lengths include the countersunk heads.
   upright: Continue the rear centreline in 7.5 mm steps. Use M3 nuts in the cheeks at drive
-    height and M6 nuts in the saddle immediately above and below the drive.
+    height and M6 nuts in the saddle above and below the drive. Those bores cross the jam pocket.
   base: The floor extends beneath the moving fork. The offset insert screw enters from the top
     and stops above the mounting row.
-  downward: Use flat seats for M6 hex heads under the fork and in the V. Mount before fitting
-    the fork. The rear row shares its crossing with the transverse hole.
+  downward: Insert six M6 nuts from above before fitting the moving jaw. Attach from below.
 width: 7
 height: 5
 depth: 74
 pitch: 15
 edge: 1.5
 corner: 7
-rear: -82
-nose: 22
+rear: -87
+nose: 22.5
 axis: 30
 pivot_x: -42
 pivot_z: 47
@@ -56,7 +56,7 @@ slot_angle: 29
 jaw_stop: 58
 base_z: 7.5
 apex: 15
-half_v: 20.5
+half_v: 17.5
 web: 14.1
 tower_end: -63
 tower_height: 42.5
@@ -75,39 +75,39 @@ nut_depth: 5.55
 small_flats: 5.8
 barrel_radius: 10
 barrel_pin: 7
-barrel_span: 45.6
+barrel_span: 57.6
+barrel_track_clearance: 0.5
 barrel_centre: 17.2
 barrel_nut_start: -2.7
-shoe_width: 12.3
-shoe_drop: 7
+shoe_width: 20.8
+shoe_drop: 9.5
 shoe_half: 9
-shoe_counter: 3
+shoe_counter: 5.6
+shoe_radius: 6.6
 insert_width: 36
 insert_x: 8.5
 insert_y: -7.5
 insert_nut_z: 15.8
 insert_recess: 0.8
-v_floor: 19.25
-down_head_r: 6.2
+insert_tip_gap: 0.5
+bridge_layer: 0.3
 down_web_x: -45
-down_web_seat: 10.9
 down_v_x: 0
-down_v_seat: 12.5
 cheek_top: 58
-cheek_mid: 31
+cheek_mid: 38
 cheek_step: 17.5
 cheek_shoulder: -35.5
 cover_thickness: 6
 cover_height: 24
 cover_spacing: 19.5
 cover_nut_x: -70.5
-drive_length: 75
-drive_radius: 7.3
-drive_seat: 12.6
+drive_length: 80
+drive_radius: 7.7
+drive_seat: 15
 jam_nut_thickness: 5
 wheel_radius: 16
 wheel_depth: 13
-wheel_standoff: 1.8
+wheel_standoff: 4.3
 wheel_head: 4.4
 wheel_nut_seat: 7.5
 wheel_screw_x: 10.5
@@ -148,7 +148,7 @@ pieces:
   role: far
   label: Back cheek
   quantity: 1
-  x: 40
+  x: 42
   y: 85
   slot: 2
 - index: 3
@@ -176,14 +176,14 @@ pieces:
   role: front
   label: Front beam half
   quantity: 1
-  x: -51
+  x: -56
   y: -44
   slot: 2
 - index: 7
   role: back
   label: Rear beam half
   quantity: 1
-  x: 33
+  x: 24
   y: -44
   slot: 2
 - index: 8
@@ -221,14 +221,18 @@ guide_recipe:
     m6:
     - M6 hex nut
     - hardware_nut_m6
-    - 8
+    - 15
     m3:
     - M3 hex nut
     - hardware_nut_m3
-    - 18
+    - 17
     drive:
-    - M6 × 75 hex set screw
-    - hardware_set_screw_m6_75_mm_length
+    - M6 × 80 hex set screw
+    - hardware_set_screw_m6_80_mm_length
+    - 1
+    shoe_pin:
+    - M6 × 40 hex set screw
+    - hardware_set_screw_m6_40_mm_length
     - 1
     short:
     - M3 × 12 countersunk screw
@@ -237,18 +241,18 @@ guide_recipe:
     long:
     - M3 × 20 countersunk screw
     - hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
-    - 3
+    - 1
     insert:
     - M3 × 25 countersunk screw
     - hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length
-    - 7
+    - 8
     pivot:
     - M6 × 70 hex set screw
     - hardware_set_screw_m6_70_mm_length
     - 1
   steps:
   - title: Prepare the cheeks
-    action: Fit optional downward M6 bolts first. Use low heads under the fork. Seat two M3 nuts
+    action: Seat two M3 nuts
       low on each cheek and one at wheel height. Fit the front pivot nut.
     add:
     - near
@@ -263,13 +267,18 @@ guide_recipe:
       - 0
   - title: Load the frame nuts
     action: Push four M3 nuts up into the saddle. On each side seat two M6 nuts in the upright
-      and slide one M3 nut between them for the keeper. Leave the bottom row of M6 holes open.
+      and slide one M3 nut between them for the keeper. Load both rows of three M6 nuts from above.
     add:
     - saddle
     - side_nuts
     - gate_nuts
     - tower_nuts
+    - base_nuts
     offsets:
+      base_nuts:
+      - 0
+      - 0
+      - 16
       side_nuts:
       - 0
       - 0
@@ -285,7 +294,7 @@ guide_recipe:
       - 0
       - 18
   - title: Fit the two halves
-    action: Press one M3 nut into the inner face of the front shoe lug. Slip both beam halves
+    action: Press one M6 nut into the inner face of the thicker front shoe lug. Slip both beam halves
       over the barrel journals. Bring the flat shoulders together.
     add:
     - front
@@ -305,7 +314,7 @@ guide_recipe:
       - -6
       - 0
   - title: Join the beam
-    action: Seat two M3 nuts in the rear pockets. Draw the 35 mm beam together evenly with two
+    action: Seat two M3 nuts in the rear pockets. Draw the 46 mm beam together evenly with two
       M3 x 25 screws. Check both tips pass the nuts. Leave all three M6 bores clear.
     add:
     - ties
@@ -320,8 +329,8 @@ guide_recipe:
       - 16
       - 0
   - title: Pin the shoe
-    action: Fit the swivel shoe between the raised bosses. Turn an M3 x 25 screw through the near
-      nut into the blind rear seat. Tighten against the near lug. Check the shoe swings freely.
+    action: Fit the swivel shoe between the lugs. Turn an M6 x 40 hex set screw through the near
+      nut and into the through hole in the rear lug. Tighten against the near lug. Check the shoe swings freely.
     add:
     - shoe
     - padpin
@@ -336,7 +345,7 @@ guide_recipe:
       - 0
   - title: Fasten both cheeks
     action: Fit two M3 x 25 screws per cheek between the M6 centres. Tighten evenly. Pin the jaw
-      with the fully threaded M6 x 70 through the near nut into the blind socket.
+      with the fully threaded M6 x 70 through the near nut and into the rear cheek's through hole.
     add:
     - side_screws
     - pivot
@@ -377,7 +386,7 @@ guide_recipe:
       - 0
       - 0
   - title: Lock the drive nuts
-    action: Lock two 5 mm M6 nuts together with thin spanners. Set the pair 17.7 to 27.7 mm from
+    action: Lock two 5 mm M6 nuts together with thin spanners. Set the pair 21.4 to 31.4 mm from
       under the screw head. Leave the keeper off.
     add:
     - jam
@@ -388,7 +397,7 @@ guide_recipe:
       - 0
   - title: Slide the keeper up
     action: Thread the drive into the barrel. Seat the jam nuts. Slide the keeper up from below
-      with the notch facing the shaft. Hold it against the stops and fit two M3 x 20 screws.
+      with the notch facing the shaft. Hold it against the stops and fit two M3 x 25 screws.
     add:
     - gate
     - long
@@ -431,45 +440,42 @@ hardware_lengths:
   long: 20
   insert: 25
   pivot: 70
+  shoe_pin: 40
 screen_modulus_mpa: 2000
 screen_poisson: 0.35
 screen_assumption: Hypothetical isotropic material for comparing sections only. No measured material
   properties or capacity.
-drive_evidence: At 70 mm, full opening left only 0.43 mm beyond the nut. The 75 mm drive and 1.8
-  mm wheel gap improve both engagement and end clearance.
+drive_evidence: Check the M6 x 80 drive against both stops of the 15 mm jam-nut pocket.
 cover_width: 64
 cover_land: 4
 slot_slack: 0.25
 beam_x: 14.5
 beam_z: 19
 beam_round: 7
-beam_width: 35
+beam_width: 46
 pivot_nut_depth: 5.6
-pivot_home: 11.5
-pad_sink: 9.6
-pad_home: 6.5
-tie_sink: 5
-tie_nut_seat: 8.5
-pin_clearance: 1.8
+tie_sink: 10.5
+tie_nut_seat: 14
+pin_clearance: 3.3
 v_edge: 0.4
 side_nut_inset: 7.2
 side_nut_depth: 3
 side_bore_depth: 13.25
-tip_r: 6.2
-tip_flat: 5.3
+tip_r: 8.3
+tip_flat: 7.6
 tip_angle: 55
-shoe_boss: 2.5
+shoe_lug_front: 13
+shoe_lug_back: 11
+shoe_relief_radius: 13.6
 free_bores:
 - -75
 - -60
-- -45
 - -30
 - -15
 - 15
-land_rear: 23
-table_depth: 22
+land_rear: 22.5
+table_depth: 20.5
 fork_clearance: 0.65
 upright_x: -75
 upright_top: 52.5
-upright_m6_depth: 8
 small_nut_depth: 3
