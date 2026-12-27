@@ -1,6 +1,10 @@
 # OOBB 7 × 7 adjustable clamp
 
 <!-- workshop:start -->
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

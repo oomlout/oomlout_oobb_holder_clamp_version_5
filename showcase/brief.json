@@ -1,44 +1,6 @@
 {
   "home": "README.md",
-  "id": "oobb_part_holder_clamp_7_width_7_height_15_depth",
-  "example": "an adjustable phone clamp",
-  "purpose": "Grip the edge of an OOBB plate by moving one jaw with a thumbwheel. Select a clamp by its usable opening.",
-  "caption": "The wheel closes a sliding jaw against an iPhone 6 holder. The clamp grips the edge of the holder, leaving the screen clear.",
-  "check": "This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.",
-  "verify": "Check the slider at both stops and measure the travel with the retaining cover installed. Confirm clearance at the screw head.",
-  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
-  "source": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. See [the build entry point]({root}action_make_all.py) for downstream stages. The project publisher also updates related records.",
-  "photo": "",
-  "photo_path": null,
-  "links": [
-    [
-      "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/",
-      "Example design"
-    ],
-    [
-      "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/working.3mf",
-      "Print project"
-    ],
-    [
-      "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.stl",
-      "Print layout"
-    ],
-    [
-      "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.html",
-      "Offline guide"
-    ],
-    [
-      "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.pdf",
-      "Assembly PDF"
-    ],
-    [
-      "navigation_oobb/",
-      "Browse sizes"
-    ]
-  ],
   "mode": "design",
-  "image": "showcase/in-use.jpg",
-  "scene": "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend",
   "render": [
     "blender",
     "-b",
@@ -52,7 +14,6 @@
     "-P",
     "showcase/render.py"
   ],
-  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.",
   "extra": [],
   "exclude": []
 }

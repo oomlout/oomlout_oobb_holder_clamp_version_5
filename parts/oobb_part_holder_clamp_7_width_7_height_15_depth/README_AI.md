@@ -54,7 +54,7 @@ for name in files:
 
 Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. See [the build entry point](../../action_make_all.py) for downstream stages. The project publisher also updates related records.
 
-**Check the result** — Check the slider at both stops and measure the travel with the retaining cover installed. Confirm clearance at the screw head.
+**Check the result** — Check the slider at both stops and measure the travel with the retaining cover installed. Confirm clearance at the screw head. This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
 
 [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 5 indexed pieces](part_1/)
 <!-- workshop:end -->

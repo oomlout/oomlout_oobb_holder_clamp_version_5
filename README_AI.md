@@ -54,13 +54,17 @@ for name in files:
 
 Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. See [the build entry point](action_make_all.py) for downstream stages. The project publisher also updates related records.
 
-**Check the result** — Check the slider at both stops and measure the travel with the retaining cover installed. Confirm clearance at the screw head.
+**Check the result** — Check the slider at both stops and measure the travel with the retaining cover installed. Confirm clearance at the screw head. This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
 
 [Layout SCAD](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.scad) · [Layout STL](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.stl) · [Printer project](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/working.3mf) · [Plate assignments](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/plates.yaml) · [Assembly PDF](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.pdf) · [First of 5 indexed pieces](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/part_1/)
 
 ## Rebuild the documentation
 
-Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift. Run `python working_showcase.py --render` to rebuild the [Blender scene](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend).
+Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.
+
+Edit [working_ai.yaml](working_ai.yaml) for descriptions, links and individual design notes. The [templates](showcase/templates/) control the layout. Install the documentation dependencies with `python -m pip install -r showcase/requirements.txt`.
+
+Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift. Run `python working_showcase.py --render` to rebuild the [Blender scene](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend).
 <!-- workshop:end -->
 
 [Project overview](README.md) · [Tools, scene credits and workflow](presentation/README.md)
