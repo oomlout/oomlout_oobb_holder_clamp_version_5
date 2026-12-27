@@ -6,7 +6,7 @@ import shutil
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 import trimesh as tm
 from working_3mf import ROOT
-from working_showcase import render_scene
+from working_phone_scene import render_scene
 from working_fancy_assembly import scene, meshes, workpiece, fastener, HARDWARE, TABLE, MATERIAL
 
 VIEWS=("assembled","tube","desk","retainer","drive","carrier_detail","3dpr","open","grid_detail","shoe_section",
@@ -209,4 +209,3 @@ def crop(im,path,x,y,w,h):
         fitted=ImageOps.contain(src,(w,h),Image.Resampling.LANCZOS)
         im.paste("#F7F6F2",(x,y,x+w,y+h))
         im.paste(fitted,(x+(w-fitted.width)//2,y+(h-fitted.height)//2))
-

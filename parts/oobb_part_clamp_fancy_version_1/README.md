@@ -1,13 +1,23 @@
 <!-- oomp:readme:start -->
 # OOBB Fancy clamp V1
 
+<!-- workshop:start -->
+Seat round stock in the V or fit the flat insert for a table edge.
+
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — Use Ø25–54 mm tube or an 18–50 mm edge with the insert. Prototype for bench trials only, with no load rating.
+
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
 Use the bare V for Ø25–54 mm tube. For table edges 18–50 mm thick, fasten the flat insert into the V from above. The upper shoe pivots to meet the work. These are simulated fits. Use this prototype for bench trials only. It has no load rating.
 
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Print project](working.3mf) · [Contact sheet](contact_sheet.png)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Print project](working.3mf) · [Contact sheet](contact_sheet.png)
 
 [![Clamp on round stock](tube.png)](tube.png)
 
@@ -129,7 +139,7 @@ Use fully threaded M6 × 75 mm and M6 × 70 mm hex head screws for the drive and
 
 ## Assembly
 
-[Download the offline guide](assembly/assembly_instructions.html) · [Printable PDF](assembly/assembly_instructions.pdf) · [Viewer after publication](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html) · [All pages](assembly/contact_sheet.png)
+[Download the offline guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html) · [Printable PDF](assembly/assembly_instructions.pdf) · [Viewer after publication](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html) · [All pages](assembly/contact_sheet.png)
 
 Print the saddle on its base with the V facing up. Print both arms on the long top edge of the OOBB beam, as arranged in the print project. Clean the recessed holes, keeper grooves and nut pockets. Test both pins without the moving parts first. Each must tighten on its near nut with clearance at the blind end. Load the nuts in steps 1 and 2 before closing the frame. Check that the shoe and jaw swing freely before fitting the drive.
 

@@ -16,7 +16,7 @@ from PIL import Image
 from working_3mf import ROOT, records
 import working_printed_pieces
 from working_assembly import production, steel
-from working_showcase import render_scene
+from working_phone_scene import render_scene
 from presentation import assembly_booklet, assembly_viewer
 
 TYPE = dict(lip="m6",fixed="m6",jam="m6",side="m3",wheel_nuts="m3")

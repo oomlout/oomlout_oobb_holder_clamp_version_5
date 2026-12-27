@@ -2,7 +2,7 @@
 # OOBB 3 × 3 adjustable clamp
 
 <!-- workshop:start -->
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_holder_clamp_3_width_3_height_15_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
 
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
@@ -13,7 +13,7 @@ AI-generated CAD images and instructions. Errors possible.
 
 Hold an OOBB plate between two 15 mm lips. This size opens from 14 to 44 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Cut sheet (PDF)](assembly/cut_sheet.pdf) · [Cut list (CSV)](assembly/cut_list.csv) · [Guide template](assembly/guide.svg)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_holder_clamp_3_width_3_height_15_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Cut sheet (PDF)](assembly/cut_sheet.pdf) · [Cut list (CSV)](assembly/cut_list.csv) · [Guide template](assembly/guide.svg)
 
 [![Assembled clamp](assembled.png)](assembled.png)
 

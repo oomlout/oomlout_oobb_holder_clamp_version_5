@@ -1,6 +1,71 @@
 <!-- oomp:readme:start -->
 # Fancy clamp V1 build notes
 
+<!-- workshop:start -->
+## Recreate this design
+
+[Design](README.md) · [Edit inputs](../../config/part_details/oobb_part_clamp_fancy_version_1/working.yaml) · [Resolved record](working.yaml) · [Populated record](../../parts_source/oobb_part_clamp_fancy_version_1/working.yaml) · [Project workflow](../../README_AI.md)
+
+Full ID `oobb_part_clamp_fancy_version_1`
+
+Input | Value
+---|---
+`plate` | `5`
+`document_oobb_development` | `False`
+`operations` | `['assemble']`
+`material` | `PLA prototype with six wall loops`
+`width` | `7`
+`height` | `5`
+`depth` | `74`
+`pitch` | `15`
+`edge` | `1.5`
+`corner` | `7`
+`rear` | `-82`
+`nose` | `22`
+`axis` | `30`
+`pivot_x` | `-42`
+
+Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
+
+```python
+from pathlib import Path
+import subprocess
+import shutil
+
+part = Path("parts") / "oobb_part_clamp_fancy_version_1"
+output = Path("build") / "recreate" / part.name
+output.mkdir(parents=True, exist_ok=True)
+cad = shutil.which("openscad")
+if not cad:
+    raise FileNotFoundError("OpenSCAD")
+files = [
+    '3dpr.scad',
+    'part_1/3dpr.scad',
+    'part_2/3dpr.scad',
+    'part_3/3dpr.scad',
+    'part_4/3dpr.scad',
+    'part_5/3dpr.scad',
+    'part_6/3dpr.scad',
+    'part_7/3dpr.scad',
+    'part_8/3dpr.scad',
+    'part_9/3dpr.scad',
+    'part_10/3dpr.scad',
+    'part_11/3dpr.scad',
+]
+for name in files:
+    dst = output / Path(name).with_suffix(".stl")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([cad, "-o", str(dst), str(part / name)], check=True)
+    assert dst.stat().st_size > 84, dst
+```
+
+After editing the input record, run `python action_make_all.py --filter oobb_part_clamp_fancy_version_1 --no-movies` from the repository root. Check the tube and flat-insert poses in the resulting assembly book.
+
+**Check the result** — Rotate the shoe on its pin and check contact on both V faces. Verify barrel-nut travel and check the insert screw clears the pivot. Use Ø25–54 mm tube or an 18–50 mm edge with the insert. Prototype for bench trials only, with no load rating.
+
+[Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 11 indexed pieces](part_1/)
+<!-- workshop:end -->
+
 [Guide](README.md) · [Edit the definition](../../config/part_details/oobb_part_clamp_fancy_version_1/working.yaml) · [Build pipeline](../../README_AI.md)
 
 Use `python action_make_all.py --filter oobb_part_clamp_fancy_version_1` for one plate. Run `python action_make_all.py --no-movies` to refresh the full catalogue without encoding the sliding clamp films.

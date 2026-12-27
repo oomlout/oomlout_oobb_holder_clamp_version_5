@@ -37,7 +37,7 @@ def main(**kwargs):
     import working_assembly
     import working_render
     import working_readme
-    import working_showcase
+    import working_phone_scene
     import working_book
     import working_history
     import subprocess
@@ -58,7 +58,7 @@ def main(**kwargs):
         if data["oobb_type"]!="clamp_fancy":
             working_render.main(folder, data)
         if data["oobb_type"]=="clamp" and (data["width"], data["height"]) == (7,7):
-            working_showcase.main(folder, data)
+            working_phone_scene.main(folder, data)
         working_book.main(folder, data)
         if data.get("document_oobb_development", False):
             working_history.main(folder, data)
@@ -72,4 +72,3 @@ def main(**kwargs):
 
 if __name__ == "__main__":
     main()
-

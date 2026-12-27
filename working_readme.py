@@ -269,7 +269,7 @@ def main(**kwargs):
         if data["oobb_type"]=="clamp_fancy":
             opening = "Ø{}–{} mm tube, {}–{} mm board".format(*data["tube_range"],*data["desk_range"])
             plates.append(f"| {len(plates)+1} | [{name}]({path}/) | {opening} | [3MF]({path}/working.3mf) |")
-            rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {opening} | [Build files]({path}/) | [Offline]({path}/assembly/assembly_instructions.html) · [Pages after publication]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
+            rows.append(f"| [![{name}]({path}/studio_thumbnail.png)]({path}/) | [{name}]({path}/) · {opening} | [Build files]({path}/) | [Open guide]({viewer}) | [PDF]({path}/assembly/assembly_instructions.pdf) |")
             highlight = f"""The [{name}]({path}/) uses a pivoting jaw. Seat a tube in the V or bolt in the flat table insert. The screw turns in a double-nut pocket and moves a printed barrel that carries a standard M6 nut.
 
 [![Swing clamp on a tube and table, with the drive and printed parts]({path}/contact_sheet.png)]({path}/contact_sheet.png)"""

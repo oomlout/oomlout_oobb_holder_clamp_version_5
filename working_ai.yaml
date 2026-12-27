@@ -1,20 +1,26 @@
 # Edit descriptions and links here. Dimensions belong in the design records.
 # Project paths start at the root. Part and AI links start at parts/<full-id>/.
 project:
-  title: OOBB adjustable clamp
+  guide_site: https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/
+  title: OOBB adjustable clamps
   featured: oobb_part_holder_clamp_7_width_7_height_15_depth
-  purpose: Grip the edge of an OOBB plate by moving one jaw with a thumbwheel. Select a clamp by its usable opening.
+  purpose: Choose the sliding jaw for a wide flat holder or the pivoting shoe for round stock and table edges.
   photo: null
   scene:
-    alt: an adjustable phone clamp
+    alt: sliding clamp holding a phone and Fancy Clamp V1 on a tube
     image: showcase/in-use.jpg
-    file: parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend
-    caption: The wheel closes a sliding jaw against an iPhone 6 holder. The clamp grips the edge of the holder,
-      leaving the screen clear.
-  check: This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
+    file: showcase/workshop.blend
+    caption: The sliding jaw of the 7 × 7 clamp grips an iPhone 6 holder. Beside it, the pivoting shoe of the Fancy
+      Clamp V1 holds a 50 mm tube in the V jaw.
+  check: The 7 × 7 sliding clamp opens from 74 to 104 mm. The Fancy Clamp V1 takes Ø25–54 mm tube or an 18–50 mm
+    edge with the flat insert. These are simulated fits without a load rating.
   links:
-    - label: Example design
+    - label: Sliding clamp
       path: parts/{id}/
+    - label: Fancy Clamp V1
+      path: parts/oobb_part_clamp_fancy_version_1/
+    - label: Fancy clamp guide
+      path: parts/oobb_part_clamp_fancy_version_1/assembly/assembly_instructions.html
     - label: Print project
       path: parts/{id}/working.3mf
     - label: Print layout
@@ -100,3 +106,11 @@ ai:
 overrides:
   oobb_part_holder_clamp_7_width_7_height_15_depth:
     check: This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
+  oobb_part_clamp_fancy_version_1:
+    use: Seat round stock in the V or fit the flat insert for a table edge.
+    check: Use Ø25–54 mm tube or an 18–50 mm edge with the insert. Prototype for bench trials only, with no load
+      rating.
+    verify: Rotate the shoe on its pin and check contact on both V faces. Verify barrel-nut travel and check the
+      insert screw clears the pivot.
+    source: After editing the input record, run `python action_make_all.py --filter {id} --no-movies` from the repository
+      root. Check the tube and flat-insert poses in the resulting assembly book.

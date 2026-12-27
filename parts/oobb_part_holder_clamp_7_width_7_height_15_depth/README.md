@@ -2,7 +2,7 @@
 # OOBB 7 × 7 adjustable clamp
 
 <!-- workshop:start -->
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
 
 **Before you print** — This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
 
@@ -15,7 +15,7 @@ AI-generated CAD images and instructions. Errors possible.
 
 Hold an OOBB plate between two 15 mm lips. This size opens from 74 to 104 mm. Turn the yellow wheel to move the sliding jaw along the two steel guides.
 
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Cut sheet (PDF)](assembly/cut_sheet.pdf) · [Cut list (CSV)](assembly/cut_list.csv) · [Guide template](assembly/guide.svg)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_clamp_version_5/parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv) · [Cut sheet (PDF)](assembly/cut_sheet.pdf) · [Cut list (CSV)](assembly/cut_list.csv) · [Guide template](assembly/guide.svg)
 
 [![7 × 7 clamp holding an iPhone 6 in its OOBB shell](iphone_6.png)](iphone_6.png)
 

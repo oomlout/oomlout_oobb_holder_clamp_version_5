@@ -10,20 +10,20 @@ Full ID `oobb_part_holder_clamp_3_width_3_height_15_depth`
 
 Input | Value
 ---|---
-`plate` | `4`
-`width` | `3`
-`height` | `3`
-`dimensions.depth` | `15`
-`dimensions.moving_rows` | `1.5`
-`dimensions.deck` | `22`
-`dimensions.cover` | `3`
-`dimensions.lip` | `15`
-`dimensions.axis` | `11`
-`dimensions.guide_x` | `14.2`
-`dimensions.screw_x` | `[-17.6, 17.6]`
-`dimensions.screw_z` | `[-7.2]`
-`dimensions.screw_seat` | `12`
-`dimensions.screw_length` | `16`
+`guide_recipe.explosion_factor` | `1.35`
+`guide_recipe.parking_x` | `60`
+`guide_recipe.description` | `3 × 3 adjustable clamp`
+`guide_recipe.project` | `https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5`
+`guide_recipe.inspiration` | `https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/`
+`guide_recipe.maker` | `https://gubglobal.com/`
+`guide_recipe.holder` | `https://github.com/oomlout/oomlout_oobb_part_holder_phone_version_5`
+`guide_recipe.hardware.m6` | `['M6 hex nut', 'hardware_nut_m6', 6]`
+`guide_recipe.hardware.m3` | `['M3 hex nut', 'hardware_nut_m3', 4]`
+`guide_recipe.hardware.guides` | `['M6 × 100 hex bolt', 'hardware_bolt_m6_100_mm_length', 2]`
+`guide_recipe.hardware.drive` | `['M6 × 75 hex set screw', 'hardware_set_screw_m6_75_mm_length', 1]`
+`guide_recipe.hardware.short` | `['M3 × 12 countersunk hex screw', 'hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length', 2]`
+`guide_recipe.hardware.long` | `['M3 × 16 countersunk hex screw', 'hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length', 2]`
+`document_oobb_development` | `True`
 
 Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
 
