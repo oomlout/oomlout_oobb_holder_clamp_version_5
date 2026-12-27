@@ -1,5 +1,19 @@
 # OOBB adjustable clamp
 
+<!-- workshop:start -->
+Grip the edge of an OOBB plate by moving one jaw with a thumbwheel. Select a clamp by its usable opening.
+
+[Example design](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/) · [Print project](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/working.3mf) · [Print layout](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/3dpr.stl) · [Offline guide](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![an adjustable phone clamp](showcase/in-use.jpg)](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend)
+
+*The wheel closes a sliding jaw against an iPhone 6 holder. The clamp grips the edge of the holder, leaving the screen clear.* [Open the Blender scene](parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — This 7 × 7 clamp opens from 74 to 104 mm. Check the thickness at the grip as well as the total width.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 Hold a plate or phone holder on the 15 mm OOBB grid. A thumbwheel moves one jaw on two steel guides. The rounded stops locate the right end of the plate and the open left side lets longer parts project beyond the clamp. Choose from four sizes covering 14 to 104 mm.
 
 The screw adjustment was inspired by the [Plus 6 phone holder](https://personalelectrictransport.co.uk/shop/electric-scooter-accessories/phone-holders/gub-plus-6-phone-holder/) by [GUB](https://gubglobal.com/).

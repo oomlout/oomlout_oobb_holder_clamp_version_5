@@ -1,0 +1,17 @@
+{
+  "scene": "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend",
+  "image": "showcase/in-use.jpg",
+  "render": [
+    "blender",
+    "-b",
+    "--factory-startup",
+    "--disable-autoexec",
+    "parts/oobb_part_holder_clamp_7_width_7_height_15_depth/iphone_6.blend",
+    "--python-exit-code",
+    "1",
+    "-t",
+    "8",
+    "-P",
+    "showcase/render.py"
+  ]
+}
